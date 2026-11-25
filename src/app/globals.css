@@ -1,0 +1,198 @@
+/* Colours used across the site. Dark is the default: a dark navy background
+   with purple accents. The light set below takes over when the visitor picks
+   it with the theme switch in the top bar. */
+:root {
+  --bg: #070815;
+  --surface: #11132a;
+  --surface-light: #181b38;
+  --border: #262a52;
+  --text: #f4f4fb;
+  --text-muted: #a4a7c8;
+  --accent: #7c4dff;
+  --accent-light: #a78bfa;
+  /* The see-through top bar. */
+  --nav-bg: rgba(7, 8, 21, 0.85);
+  /* The purple glow behind the photo, and around its circle. */
+  --photo-glow: rgba(124, 77, 255, 0.35);
+  --photo-ring-glow: rgba(124, 77, 255, 0.45);
+  /* Cards need no shadow on the dark background. */
+  --card-shadow: none;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f7f7fc;
+  --surface: #ffffff;
+  --surface-light: #f1eefc;
+  --border: #e3e1f2;
+  --text: #15162b;
+  /* A little darker than the dark theme's grey, so small text stays easy to read on white. */
+  --text-muted: #4a4d6b;
+  --accent: #7c4dff;
+  --accent-light: #6a3cf0;
+  --nav-bg: rgba(247, 247, 252, 0.85);
+  /* A lighter glow, as a strong one looks hazy on white. */
+  --photo-glow: rgba(124, 77, 255, 0.16);
+  --photo-ring-glow: rgba(124, 77, 255, 0.25);
+  /* A soft shadow lifts the white cards off the light grey page. */
+  --card-shadow: 0 1px 2px rgba(21, 22, 43, 0.04), 0 8px 24px rgba(21, 22, 43, 0.06);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Shared helpers */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-8 {
+  gap: 8px;
+}
+
+.gap-12 {
+  gap: 12px;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent-light);
+}
+
+/* Buttons: a filled purple one and an outlined one. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-fill {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-fill:hover {
+  background: #6a3cf0;
+}
+
+.btn-outline {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-light);
+}
+
+/* Section headings */
+.section {
+  padding: 72px 0 0;
+}
+
+.footer {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Page opening: the page fades in and slides up a little. Its sections and
+   cards then follow one after another. */
+.page-enter {
+  animation: pageEnter 0.45s ease-out both;
+  margin-bottom: 40px;
+}
+
+.page-enter section {
+  animation: pageEnter 0.5s ease-out both;
+}
+
+.page-enter section:nth-of-type(2) {
+  animation-delay: 0.08s;
+}
+
+.page-enter section:nth-of-type(3) {
+  animation-delay: 0.16s;
+}
+
+.page-enter section:nth-of-type(n + 4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Visitors who ask their device for less motion get no animation. */
+@media (prefers-reduced-motion: reduce) {
+
+  .page-enter,
+  .page-enter section {
+    animation: none;
+  }
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.section-subtitle {
+  margin-top: 8px;
+  text-align: center;
+  color: var(--text-muted);
+}

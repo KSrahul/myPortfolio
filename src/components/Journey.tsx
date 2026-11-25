@@ -1,0 +1,35 @@
+import Link from "next/link";
+import { experience, pages } from "@constant";
+import { ArrowIcon } from "@components/Icons";
+import CompanyLogo from "@components/CompanyLogo";
+import styles from "@components/portfolio.module.css";
+
+// "My Professional Journey": one card per company with the role, the years and
+// the main projects. Each card opens that company's page.
+export default function Journey() {
+  return (
+    <section className="section">
+      <div className="container">
+        <h2 className="section-title">My Professional Journey</h2>
+        <p className="section-subtitle">9+ years of building impactful products, from a startup to leading platforms</p>
+
+        <div className={styles.journeyGrid}>
+          {experience.map((job) => (
+            // prefetch loads the company page's content ahead of the click, so
+            // it opens at once instead of showing the loading blocks.
+            <Link key={job.id} href={pages.company(job.id)} prefetch className={`${styles.card} ${styles.journeyCard}`}>
+              <div className="flex items-center gap-12">
+                <CompanyLogo src={job.logo} name={job.company} />
+                <h3 className={styles.cardTitle}>{job.company}</h3>
+              </div>
+              {/* The role in the same pill as "Frontend Engineer • 9+ Years" on the home page. */}
+              <span className={`${styles.heroTag} ${styles.roleTag}`}>{job.role} • {job.shortPeriod}</span>
+              <p className={`${styles.cardText} text-muted`}>{job.projects.map((project) => project.name).join(" • ")}</p>
+              <span className={`${styles.cardLink} flex items-center gap-8`}>View Projects <ArrowIcon /></span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

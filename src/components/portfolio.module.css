@@ -1,0 +1,1084 @@
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.navName {
+  font-weight: 600;
+}
+
+.navLinks {
+  gap: 32px;
+  font-size: 14px;
+}
+
+.navLinks a:hover {
+  color: var(--accent-light);
+}
+
+/* "Experience" opens its list of companies while hovered or focused. */
+.navDropdown {
+  position: relative;
+}
+
+.navMenu {
+  position: absolute;
+  top: 100%;
+  left: -12px;
+  min-width: 220px;
+  margin-top: 12px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* A gap-bridge, so the menu doesn't close while the mouse moves down to it. */
+.navMenu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.navDropdown:hover .navMenu,
+.navDropdown:focus-within .navMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* After a click the list stays shut, even while the mouse is still over it. */
+.navDropdown .navMenu.navMenuClosed {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+}
+
+.navMenu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.navMenu a:hover {
+  background: var(--surface-light);
+}
+
+.navResume {
+  padding: 9px 16px;
+  font-size: 13px;
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+/* The round light / dark switch next to the resume button. */
+.themeToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.themeToggle:hover {
+  border-color: var(--accent-light);
+  transform: rotate(15deg);
+}
+
+/* Dark mode shows the sun (switch to light), light mode shows the moon. */
+.moonIcon,
+:global([data-theme="light"]) .sunIcon {
+  display: none;
+}
+
+:global([data-theme="light"]) .moonIcon {
+  display: block;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 0;
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: end;
+  gap: 32px;
+}
+
+.heroTag {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+/* The role pill under a company name: the hero pill's look, with a little
+   space above it. */
+.roleTag {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+
+.heroTitle {
+  margin-top: 20px;
+  font-size: clamp(36px, 5.5vw, 60px);
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.heroHighlight {
+  color: var(--accent-light);
+}
+
+.heroStack {
+  margin-top: 20px;
+  font-size: 17px;
+}
+
+.heroButtons {
+  margin: 32px 0 72px;
+  flex-wrap: wrap;
+}
+
+.heroPhotoWrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 380px;
+  /* A soft purple glow behind the photo. "closest-side" makes it fade out
+     completely inside this box, so it never ends in a hard line. */
+  background: radial-gradient(closest-side, var(--photo-glow), transparent);
+}
+
+/* The photo fills the circle, cropped to fit. */
+.heroAvatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroInitials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 280px;
+  margin-bottom: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--accent);
+  font-size: 96px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent), #2b1a6b);
+  box-shadow: 0 0 80px var(--photo-ring-glow);
+}
+
+/* Cards (shared by every section) */
+.card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cardText {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--surface-light);
+  color: var(--accent-light);
+}
+
+/* Experience */
+.journeyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.logoImage {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+/* Skills */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* About */
+.aboutCard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  margin: 32px auto 0;
+  line-height: 1.7;
+}
+
+/* Contact */
+.contactCard {
+  padding: 48px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.18), var(--surface));
+}
+
+/* The contact details on the Contact page: a centred panel with left-aligned text. */
+.contactPanel {
+  max-width: 520px;
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+/* Experience cards on the home and Experience pages: the whole card is a link. */
+.journeyCard {
+  display: flex;
+  flex-direction: column;
+}
+
+/* "View Projects" looks like a button, and fills with purple when the card is
+   hovered, so it's clear the whole card can be opened. */
+.cardLink {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: rgba(124, 77, 255, 0.15);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.2s ease;
+}
+
+.journeyCard .cardText {
+  margin-bottom: 20px;
+}
+
+.journeyCard:hover .cardLink {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* The narrower popup used for contact details, and its rows. */
+.modalNarrow {
+  width: min(460px, 100%);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+/* Your photo, name and a green "open to opportunities" note at the top. */
+.contactProfile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.contactPhoto {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.contactProfile div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.contactProfile strong {
+  font-size: 17px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #22c58b;
+}
+
+.availability::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c58b;
+  box-shadow: 0 0 0 4px rgba(34, 197, 139, 0.2);
+}
+
+/* One way to reach you: an icon, what it is, the detail, and an arrow. */
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-light);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.contactRow:hover {
+  border-color: var(--accent);
+  background: rgba(124, 77, 255, 0.12);
+}
+
+.contactIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(124, 77, 255, 0.18);
+  color: var(--accent-light);
+}
+
+.contactText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.contactText strong {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contactArrow {
+  display: flex;
+  color: var(--text-muted);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.contactRow:hover .contactArrow {
+  color: var(--accent-light);
+  transform: translateX(4px);
+}
+
+.logoLarge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+
+/* Company page: header */
+.companyHead {
+  padding-top: 24px;
+}
+
+/* The sections on a company page sit a little closer together than the
+   home page sections. */
+.companySection {
+  padding-top: 42px;
+}
+
+.backLink {
+  font-size: 14px;
+}
+
+.backLink:hover {
+  color: var(--accent-light);
+}
+
+/* The arrow icon points right, so it's flipped to point back. */
+.backArrow {
+  display: flex;
+  transform: rotate(180deg);
+}
+
+/* Left: name and summary. Right: three headline numbers. */
+.companyHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 280px);
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.companyTitleRow {
+  margin-top: 16px;
+  gap: 16px;
+}
+
+/* One row per number: the number on the left, what it means on the right. */
+.statGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+
+.statCard strong {
+  font-size: 20px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--accent-light);
+}
+
+.companyName {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+}
+
+.companySummary {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+/* Company page: featured projects and walkthrough */
+.sectionHeading {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.showcaseHead {
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.tab {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+/* The text beside the project picture starts at the top, a little below its edge. */
+.featuredInfo {
+  margin-top: 20px;
+}
+
+.featuredTitle {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.featuredButtons {
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.mediaPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--surface-light), var(--surface));
+}
+
+/* The picture box: a row of slides that moves sideways, one slide per view. */
+.slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.sliderTrack {
+  display: flex;
+  transform: translateX(calc(var(--index) * -100%));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+}
+
+.slideMedia {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
+}
+
+/* The big play button that covers the recording until it's pressed. */
+.playButton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: linear-gradient(135deg, var(--surface-light), var(--surface));
+  color: #fff;
+  cursor: pointer;
+}
+
+.playCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px rgba(124, 77, 255, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.playCircle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.playButton:hover .playCircle {
+  transform: scale(1.08);
+}
+
+.slideLabel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+}
+
+/* Arrows and the full screen button show when the mouse is over the box (or
+   a button inside it has focus), and always on touch screens. */
+.sliderArrow,
+.fullScreenButton {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.slider:hover .sliderArrow,
+.slider:hover .fullScreenButton,
+.slider:focus-within .sliderArrow,
+.slider:focus-within .fullScreenButton {
+  opacity: 1;
+}
+
+.sliderArrow:hover,
+.fullScreenButton:hover {
+  background: var(--accent);
+}
+
+.sliderArrow {
+  top: 50%;
+  margin-top: -20px;
+}
+
+.sliderPrev {
+  left: 12px;
+}
+
+.sliderPrev svg {
+  transform: rotate(180deg);
+}
+
+.sliderNext {
+  right: 12px;
+}
+
+.fullScreenButton {
+  top: 12px;
+  right: 12px;
+}
+
+/* In full screen the box fills the whole screen on black. */
+.slider:fullscreen {
+  display: flex;
+  align-items: center;
+  border: none;
+  border-radius: 0;
+  background: #000;
+}
+
+.slider:fullscreen .sliderTrack {
+  width: 100%;
+}
+
+.slider:fullscreen .slide {
+  aspect-ratio: auto;
+  height: 100vh;
+}
+
+.slider:fullscreen .slideMedia {
+  background: #000;
+}
+
+@media (hover: none) {
+
+  .sliderArrow,
+  .fullScreenButton {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliderTrack {
+    transition: none;
+  }
+}
+
+.stackChips {
+  margin-top: 20px;
+}
+
+/* Page Speed: the score and points on the left, the proof on the right. */
+.perfLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* The impact groups sit side by side, and wrap on smaller screens. */
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px 28px;
+}
+
+.checkList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* The tick sits beside the first line of text and keeps its size, even when
+   the text runs to two lines. */
+.checkList li {
+  align-items: flex-start;
+}
+
+.checkList svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Company page: the cards stack, each as wide as the page. */
+.insightGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* The steps sit in a grid that wraps to a second row when there isn't room. */
+.archRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.archBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* The platform name above each group of impact points. */
+.impactTitle {
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-light);
+}
+
+.perfRow {
+  gap: 20px;
+  margin-top: 16px;
+}
+
+/* A ring filled to the score: the coloured part is score% of the circle. */
+.scoreRing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: conic-gradient(#22c58b calc(var(--score) * 1%), var(--surface-light) 0);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* The dark centre that turns the filled circle into a ring. */
+.scoreRing span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+/* Call-to-action strip */
+.ctaBanner {
+  padding: 40px 24px;
+  border-radius: 16px;
+  text-align: center;
+  background: linear-gradient(135deg, #6d3df5, #9b6bff);
+}
+
+.ctaTitle {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+}
+
+.ctaText {
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.ctaButton {
+  margin-top: 24px;
+  background: #fff;
+  color: #2b1a6b;
+}
+
+/* Smaller screens: hide the menu links and stack the columns. */
+@media (max-width: 900px) {
+  .navLinks {
+    display: none;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+
+  .heroPhotoWrap {
+    min-height: 0;
+  }
+
+  .heroInitials {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 40px;
+    font-size: 64px;
+  }
+
+  .heroButtons {
+    margin-bottom: 32px;
+  }
+
+  .journeyGrid,
+  .skillsGrid,
+  .featured,
+  .companyHeader,
+  .perfLayout,
+  .insightGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .navName {
+    display: none;
+  }
+}
+
+/* Loading blocks for the company page, with a soft shimmer. */
+.skeleton {
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-light) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.skeletonTitle {
+  width: 420px;
+  max-width: 100%;
+  height: 48px;
+  margin-top: 28px;
+}
+
+.skeletonLine {
+  width: 640px;
+  max-width: 100%;
+  height: 20px;
+  margin-top: 20px;
+}
+
+.skeletonBlock {
+  height: 320px;
+  margin-top: 56px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* "Read more" link and its popup */
+/* A small outlined button under the summary that opens the popup. */
+.detailsButton {
+  margin-top: 16px;
+  padding: 8px 16px;
+  background: none;
+  font-size: 14px;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  animation: modalFade 0.25s ease-out;
+}
+
+.modal {
+  width: min(680px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  outline: none;
+  animation: modalRise 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* On opening, the dark layer fades in and the popup slides up from the bottom
+   of the screen to the middle, slowing down as it lands. */
+@keyframes modalFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(60vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .modalBackdrop,
+  .modal {
+    animation: none;
+  }
+}
+
+.modalClose {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.modalClose:hover {
+  color: var(--text);
+}
+
+.modalList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 20px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modalItem {
+  display: flex;
+  gap: 10px;
+}
+
+.modalItem svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* The company name is a link: a small arrow points up and right beside it. */
+.companyNameLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.companyNameLink:hover {
+  color: var(--accent-light);
+}
+
+.companyNameArrow {
+  display: flex;
+  opacity: 0.5;
+  transform: rotate(-45deg);
+}
+
+.companyNameLink:hover .companyNameArrow {
+  opacity: 1;
+}
