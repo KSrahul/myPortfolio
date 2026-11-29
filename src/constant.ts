@@ -4,7 +4,7 @@
 export const profile = {
   name: "Rahul Alam",
   initials: "RA",
-  role: "Frontend Engineer",
+  role: "Senior Frontend Engineer",
   years: "9+ Years",
   headline: "Building Scalable",
   headlineHighlight: "Web Experiences",
@@ -12,8 +12,8 @@ export const profile = {
   // Put your photo in /public (e.g. /public/profile.jpg) and set its path here.
   // While it's empty, a circle with your initials shows instead.
   photo: "/profile-linkedin.jpg",
-  // Put your CV in /public/resume.pdf. TODO: add the file.
-  resumeUrl: "/resume.pdf",
+  // Your CV in /public. The file name is what visitors get when they download it.
+  resumeUrl: "/Rahul-Alam-Resume.pdf",
   about: [
     "I'm a frontend engineer with 9+ years of experience building web applications from scratch and leading platform modernization, migration and revamp projects with React and Next.js.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
@@ -40,9 +40,10 @@ export const experience: Company[] = [
   {
     id: "snapdeal",
     company: "Snapdeal (AceVector)",
-    role: "Frontend Engineer",
+    role: "Senior UI Engineer - Frontend",
     period: "Sep 2025 – Present",
     shortPeriod: "2025 – Present",
+    industry: "E-commerce",
     logo: "/logos/snapdeal.jpg",
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
     summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI and deployments across all environments. Rebuilt three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch, about two months each, as modern headless frontends on React, Next.js 16 and TypeScript, making it easier and faster to use, increasing adoption and simplifying seller operations.",
@@ -57,8 +58,8 @@ export const experience: Company[] = [
       "Work with the DevOps team on the frontend DNS and the Jenkins pipelines, and deploy the apps to production across all environments.",
     ],
     stats: [
-      { value: "3", label: "Platforms led" },
-      { value: "~25 → 97+", label: "Lighthouse score" },
+      { value: "3", label: "Platforms led", target: "projects" },
+      { value: "~32 → 97+", label: "Lighthouse score", target: "performance" },
       { value: "10–15 yrs", label: "Old apps replaced" },
     ],
     projects: [
@@ -66,8 +67,36 @@ export const experience: Company[] = [
         id: "seller-panel",
         name: "Seller Panel",
         title: "The seller platform rebuilt from a legacy monolith to a headless frontend.",
-        features: ["Orders, returns, payments and promotions", "Dashboard with ad performance charts", "Server rendering for fast first loads"],
-        stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Context API", "Ant Design", "Recharts"],
+        caseStudy: {
+          challenge: "A legacy monolithic seller app (Ember.js, AngularJS, Java), tied up with a backend codebase on a different tech stack. 10–15 years old.",
+          problems: [
+            "Confusing screens that were tough to use, for existing and new sellers",
+            "Old frontend tech stack that was difficult to change and maintain",
+            "Outdated designs, UI lagging while opening it and slow page loads",
+          ],
+          challenges: [
+            "Migrate and revamp the entire platform in one go, with very limited time: within 2 months",
+            "Keep the existing business logic, impact and revenue untouched, as it had been running for 10–15 years",
+            "Align all team members at the same time: discussions, backend changes for the frontend's needs (following the BFF pattern and tokenization), UI/UX mockups, DevOps for the Jenkins pipeline and frontend DNS, QA and UAT.",
+          ],
+          role: "Migrated it to a new tech stack as a headless frontend, using the existing REST APIs, and revamped the design. Owned the architecture, UI and deployments across all environments, working with backend teams, designers, product managers, business leaders and the CPTO.",
+          decisions: [
+            "Rebuilt it from scratch in about two months as a headless frontend on React, Next.js 16 and TypeScript",
+            "Used SSR, SSG, RSC and CSR with REST APIs, through a BFF pattern and custom tokenization",
+            "Built reusable popups, tabs, accordions, file uploads and select boxes, plus hooks for server and client data fetching, instead of leaning on external libraries",
+            "Added HSTS, CSP, clickjacking protection, secure cookies and XSS prevention",
+            "Added in-app notifications for orders received, cancelled or returned",
+            "Gave the frontend its own DNS and Jenkins pipeline, separate from the backend, working with DevOps",
+          ],
+          result: "It works on desktop, the mobile site or as a PWA, and more sellers are using it, including new ones. Sellers now use the panel more happily. A faster, modern panel.",
+        },
+        features: [
+          "Dashboard with sales, orders and payments",
+          "Orders, catalog, listings and returns",
+          "Promotions, ads, reports and performance",
+          "In-app support to raise and track queries",
+        ],
+        stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Context API", "Ant Design", "Recharts", "SSR / SSG / CSR / RSC"],
         // TODO: replace these three samples with your own recording and screenshots
         video: "/projects/sample-video.mp4",
         image: "/projects/sample-after.png",
@@ -77,6 +106,28 @@ export const experience: Company[] = [
         id: "adtech",
         name: "Ad-tech",
         title: "A self-serve ads platform where sellers create and track campaigns.",
+        caseStudy: {
+          challenge: "The Ads platform ran on a legacy monolithic architecture (Ember.js, AngularJS, Java).",
+          problems: [
+            "Sellers complained that the screens were confusing, and they didn't know how to do their operations",
+            "The panel was difficult to understand and slow to load",
+            "Because of this, sellers asked the Snapdeal team to manage the panel for them",
+          ],
+          challenges: [
+            "Migrate and revamp the entire platform in one go, with very limited time: within 2 months",
+            "Keep the existing business logic, impact and revenue untouched, as it had been running for 10–15 years",
+            "Align all team members at the same time: discussions, backend changes for the frontend's needs (following the BFF pattern and tokenization), UI/UX mockups, DevOps for the Jenkins pipeline and frontend DNS, QA and UAT.",
+          ],
+          role: "Redesigned and migrated it on my own, working with backend teams on the APIs, and with designers, product managers and business leaders on seller pain points.",
+          decisions: [
+            "Rebuilt it from scratch as a headless frontend on React, Next.js and TypeScript",
+            "Designed the APIs with the backend team, using a BFF pattern and custom tokenization to connect users with the frontend",
+            "Drew the KPI charts (clicks, impressions, conversions, sales, spend, ROI) with Recharts",
+            "Used TanStack Virtual so lists with thousands of products stay smooth",
+            "Took payments for ads through Razorpay",
+          ],
+          result: "More individual sellers use the platform, and they run their operations on their own. Sellers happily adopted it, and now create campaigns, add payments to run them, track them and download reports on their own, on a faster, modern panel.",
+        },
         features: ["Campaign creation and management", "KPI tracking: clicks, impressions, conversions, sales, spend and ROI", "Razorpay payments"],
         stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Recharts", "TanStack Virtual", "Razorpay"],
         // TODO: replace these three samples with your own recording and screenshots
@@ -88,7 +139,25 @@ export const experience: Company[] = [
         id: "adops",
         name: "AdOps",
         title: "Tools that make ads operations easier and more digital.",
-        features: ["New features built as micro-frontends", "Inside the existing Ads Operations Portal", "Less manual work for business teams"],
+        caseStudy: {
+          challenge: "An internal legacy panel (the Ads Operations Portal) that the business team uses to run campaign operations on behalf of sellers.",
+          problems: [
+            "For bulk campaign operations, the business team had to go to the product and tech teams",
+            "That meant manual work and waiting on other teams",
+          ],
+          challenges: [
+            "A new page in the latest design had to work inside the old codebase, without touching its core",
+            "Keep adding new features and pages to an old monolithic app, built on a different frontend tech stack and coupled with the backend codebase",
+          ],
+          role: "Built a new page in the latest design with a micro-frontend, and inserted it into the old codebase.",
+          decisions: [
+            "Built it as a micro-frontend with React and Vite",
+            "Inserted it into the old codebase, so the core stayed untouched",
+            "Put all campaign operations on one page, done digitally",
+          ],
+          result: "The business team runs campaign operations on their own, with no manual work and no waiting on other teams.",
+        },
+        features: ["New features built as micro-frontends", "Inside the existing Ads Operations Portal", "Less manual work for business teams, with campaign operations moved from manual to digital"],
         stack: ["React", "Vite", "TypeScript"],
         // TODO: replace these three samples with your own recording and screenshots
         video: "/projects/sample-video.mp4",
@@ -103,10 +172,11 @@ export const experience: Company[] = [
       { name: "APIs", detail: "REST / BFF" },
       { name: "Deploy", detail: "Jenkins, frontend DNS" },
     ],
-    performance: { score: 90, label: "Lighthouse score up from ~32 to 90+", points: ["Faster application load times", "Smoother interactions"], before: "/projects/snapdeal/lighthouse-before.png", after: "/projects/snapdeal/lighthouse-after.png" }, // TODO: replace the sample images
+    performance: { score: 97, label: "Lighthouse score up from ~32 to 97+", points: ["Faster application load times", "Smoother interactions"], before: "/projects/snapdeal/lighthouse-before.png", after: "/projects/snapdeal/lighthouse-after.png" }, // TODO: replace the sample images
     impact: [
       {
         group: "Seller Panel",
+        status: "Live",
         points: [
           "More sellers using it, especially new sellers, with a fast-loading panel and a modern look",
           "Easier business operations on desktop, the mobile site or as a PWA",
@@ -116,20 +186,22 @@ export const experience: Company[] = [
       },
       {
         group: "Ad-tech",
+        status: "Live",
         points: [
-          "Higher adoption among sellers, with a panel that is easy to use and understand",
+          "Higher adoption among sellers and business teams, with a panel that is easy to use and understand",
           "Sellers run their ads on their own: create campaigns and track clicks, sales, spend and ROI",
-          "Smooth product lists, even with thousands of products",
+          "Product lists stay smooth to scroll, even with thousands of products across many pages",
           "Sellers pay for their ads online through Razorpay",
         ],
       },
       {
         group: "AdOps",
+        status: "Live",
         points: [
-          "Internal campaign operations went from manual to digital",
+          "Internal campaign operations went from manual to digital, with less manual work for business teams",
           "Business teams run and track campaign operations in one place",
-          "New features built as micro-frontends with React and Vite",
-          "Delivered inside the existing Ads Operations Portal",
+          "Business operations became easier and more digital for the teams using it every day",
+          "New features arrived without rebuilding or disrupting the existing Ads Operations Portal",
         ],
       },
     ],
@@ -137,9 +209,10 @@ export const experience: Company[] = [
   {
     id: "eazydiner",
     company: "EazyDiner",
-    role: "Frontend Engineer",
-    period: "2019 – Sep 2025",
+    role: "Senior Frontend Engineer",
+    period: "Oct 2019 – Sep 2025",
     shortPeriod: "2019 – 2025",
+    industry: "Food-tech · Dining",
     logo: "/logos/eazydiner.webp",
     link: { url: "https://www.eazydiner.com", label: "Visit website" },
     summary: "Led the frontend of eazydiner.com from scratch across web and mobile, and delivered Postcard Resorts, Livetable and white-label dining platforms for Axis Bank and IndusInd Bank. Migrated the site from a PHP, Laravel and jQuery monolith to headless React and Next.js with SSR, SSG and CSR over REST APIs, focused on SEO and mobile performance, which sped up the site and increased website bookings.",
@@ -155,41 +228,157 @@ export const experience: Company[] = [
     ],
     stats: [
       { value: "55%+", label: "More bookings" },
-      { value: "~21 → 65%+", label: "Core Web Vitals" },
-      { value: "4", label: "Platforms delivered" },
+      { value: "~21 → 99+", label: "Lighthouse score", target: "performance" },
+      { value: "4", label: "Platforms delivered", target: "projects" },
     ],
     projects: [
       {
         id: "eazydiner",
         name: "EazyDiner",
         title: "eazydiner.com for discovering and booking restaurants, built from scratch for web and mobile.",
-        features: ["Web and mobile site (m-Site)", "SEO: schema and meta tags", "Payments with JusPay (India) and Telr (Dubai)"],
-        stack: ["React", "Next.js", "JavaScript"],
-        // TODO: replace these three samples with your own recording and screenshots
-        video: "/projects/sample-video.mp4",
-        image: "/projects/sample-after.png",
-        before: "/projects/sample-before.png",
+        caseStudy: {
+          challenge: "The site ran on a PHP, Laravel and jQuery monolith.",
+          problems: [
+            "Outdated designs, and slow page loads: a Lighthouse score of around 15 on the mobile site and 37 on desktop",
+            "Slow pages meant less visibility on search, which held back daily website bookings",
+            "The mobile site didn't look or feel like the EazyDiner mobile app",
+          ],
+          challenges: [
+            "Migrate and revamp the entire platform in one go",
+            "Keep the existing business logic, impact and revenue untouched",
+            "Keep the existing SEO rankings safe during the move",
+          ],
+          role: "Led the frontend from scratch and migrated it on my own, working with product managers on bookings, marketing and SEO teams on traffic, UI/UX teams on designs and backend teams on APIs.",
+          decisions: [
+            "Moved to a standalone headless frontend on React and Next.js 12, talking to REST APIs",
+            "Mixed SSR, SSG and CSR, with a focus on SEO and mobile speed",
+            "Added schema, meta tags, CSP and HSTS alongside the migration",
+            "Integrated JusPay for India and Telr for Dubai",
+            "Added WebEngage, Google Tag Manager, Clarity and Search Console so product decisions came from real data",
+            "Built reusable components to cut third-party libraries, and reviewed code for interns and junior developers",
+          ],
+          result: "Lighthouse score went from ~21 to 90+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 55%+.",
+        },
+        features: [
+          "Built from scratch for web and mobile site (m-Site)",
+          "Migrated from a PHP / Laravel monolith to headless Next.js",
+          "SEO with schema and meta tags for search visibility",
+          "Payments with JusPay (India) and Telr (Dubai)",
+        ],
+        stack: ["React", "Next.js", "JavaScript", "SSR / SSG / CSR", "REST APIs"],
+        // A screen recording of eazydiner.com, then full pages of the site,
+        // shown scrollable. Its Lighthouse reports are in the Page Speed
+        // section further down, so they aren't repeated here.
+        links: [{ label: "Visit site", url: "https://www.eazydiner.com" }],
+        video: "/projects/eazydiner/eazydiner-demo.mp4",
+        poster: "/projects/eazydiner/eazydiner-demo-poster.jpg",
+        image: "/projects/eazydiner/eazydiner-listing-full-page.jpg",
+        imageLabel: "Restaurant listing",
+        imageFullPage: true,
+        gallery: [
+          { src: "/projects/eazydiner/eazydiner-restaurant-full-page.jpg", label: "Restaurant page", fullPage: true },
+          { src: "/projects/eazydiner/eazydiner-prime-full-page.jpg", label: "Prime membership", fullPage: true },
+        ],
       },
       {
         id: "postcard",
         name: "Postcard Resorts",
         title: "A platform for existing high-profile customers to book hotels online.",
-        features: ["Online hotel and resort bookings", "Built and delivered end to end"],
+        caseStudy: {
+          challenge: "A static site on a PHP, Laravel and jQuery monolith, set up by the backend team. EazyDiner's premium customers had asked for a way to book hotels online.",
+          problems: [
+            "Premium customers had no way to book hotels online",
+            "Every booking was a manual request to the company",
+          ],
+          challenges: [
+            "Deliver both the mobile site and the desktop site within 15 days",
+            "Work within the existing monolithic architecture",
+          ],
+          role: "Led the entire product, kept the same architecture and built the static site, working with product managers on bookings, UI/UX teams on designs and backend teams on APIs.",
+          decisions: [
+            "Built on the same project the backend team had set up, instead of starting a new one",
+            "Kept the frontend tied to that project, since the site was only for a limited group of premium customers",
+          ],
+          result: "The site went live and was sent to each customer, who now book their hotels online on the mobile or desktop site, with no manual requests.",
+        },
+        features: ["Online hotel and resort bookings", "Made for existing high-profile customers", "Owned and delivered end to end"],
         stack: [],
+        // A screen recording of postcardresorts.com, then the whole hotel page
+        // of The Postcard in the Durrung Tea Estate, shown scrollable.
+        links: [{ label: "Visit site", url: "https://www.postcardresorts.com" }],
+        video: "/projects/postcard/postcard-demo.mp4",
+        poster: "/projects/postcard/postcard-demo-poster.jpg",
+        image: "/projects/postcard/postcard-full-page.jpg",
+        imageLabel: "Hotel page",
+        imageFullPage: true,
       },
       {
         id: "livetable",
         name: "Livetable",
         title: "A platform for restaurant owners to manage their business.",
-        features: ["Manage bookings", "Manage deals", "Run day-to-day operations"],
-        stack: ["React"],
+        caseStudy: {
+          challenge: "The site ran on a PHP, Laravel and jQuery monolith.",
+          problems: [
+            "Outdated designs and slow page loads",
+            "Restaurant partners complained that the panel was very slow to load, and every operation took time",
+          ],
+          challenges: [
+            "Migrate and revamp the entire platform in one go",
+            "Keep the existing business logic, impact and revenue untouched",
+            "Add messages and in-app notifications for partners' bookings and reservations",
+          ],
+          role: "Led the entire platform, built it from scratch and migrated it on my own, working with product managers on bookings and reservations, UI/UX teams on designs and backend teams on APIs.",
+          decisions: [
+            "Moved to a standalone headless frontend on React and Next.js 12, talking to REST APIs",
+            "Revamped the design along with the move",
+          ],
+          result: "The platform was rebuilt as a headless frontend, and restaurant owners now do their daily operations faster and more often.",
+        },
+        features: ["Manage restaurant bookings in one place", "Create and manage deals", "Run daily operations from a single panel"],
+        stack: ["React", "Next.js"],
+        links: [{ label: "Visit site", url: "https://www.livetableapp.com/" }],
+        // The whole home page of livetableapp.com, shown scrollable.
+        image: "/projects/livetable/livetable-full-page.jpg",
+        imageLabel: "Home page",
+        imageFullPage: true,
       },
       {
         id: "white-label",
         name: "White-label",
         title: "A quick dining booking platform built for partner banks.",
-        features: ["Built for Axis Bank and IndusInd Bank", "Web and mobile site"],
+        caseStudy: {
+          challenge: "A static site on a PHP, Laravel and jQuery monolith, set up by the backend team. EazyDiner had just partnered with IndusInd Bank and Axis Bank.",
+          problems: [
+            "The banks had no dining platform of their own for their employees",
+            "Employees across India had no single place to pick a city and book a table for dining out",
+          ],
+          challenges: [
+            "Deliver a portal quickly, within a week",
+            "Build it inside the old monolithic setup, on the same frontend and backend as the main EazyDiner website",
+          ],
+          role: "Led these platforms using the same designs, working with UI/UX teams on designs. Built the APIs in Laravel to pass data to the frontend, and created the routes in the PHP / Laravel setup.",
+          decisions: [
+            "Stayed on the same project architecture, for quick delivery",
+          ],
+          result: "Set up a subdomain for each bank, hosted the portals there and shared the links, so bank employees across India now book restaurant tables for dining out.",
+        },
+        features: ["Quick dining bookings for bank customers", "Built for Axis Bank and IndusInd Bank", "Delivered on web and mobile site (m-Site)"],
         stack: ["React", "Next.js"],
+        links: [
+          { label: "Axis Bank", url: "https://dining.eazydiner.com/axisbank" },
+          { label: "IndusInd Bank", url: "https://dining.eazydiner.com/indusind" },
+          { label: "IndusInd dining voucher", url: "https://dining.eazydiner.com/indusind-dining-voucher" },
+        ],
+        // Full pages of the bank portals, shown scrollable.
+        image: "/projects/white-label/white-label-axisbank-full-page.jpg",
+        imageLabel: "Axis Bank",
+        imageFullPage: true,
+        gallery: [
+          { src: "/projects/white-label/white-label-axisbank-search.jpg", label: "Axis Bank · Restaurant search" },
+          { src: "/projects/white-label/white-label-axisbank-book.jpg", label: "Axis Bank · Book a table" },
+          { src: "/projects/white-label/white-label-indusind-full-page.jpg", label: "IndusInd Bank", fullPage: true },
+          { src: "/projects/white-label/white-label-indusind-dining-voucher-full-page.jpg", label: "IndusInd dining voucher", fullPage: true },
+        ],
       },
     ],
     architecture: [
@@ -200,40 +389,45 @@ export const experience: Company[] = [
     ],
     impact: [
       {
-        group: "Eazydiner",
+        group: "EazyDiner",
+        status: "Live",
         points: [
-          "After the migration, performance improved on both mobile and desktop",
-          "Faster pages improved SEO and increased website bookings",
-          "Payments through JusPay in India and Telr in Dubai",
-          "Teams guide decisions with WebEngage, Clarity and Search Console data",
+          "After the migration, pages load much faster on both mobile and desktop, with the Lighthouse score up from ~21 to 99+",
+          "Faster pages and better SEO increased search visibility and lifted website bookings by 55%+",
+          "Diners in India and Dubai pay online through JusPay and Telr, on both the website and the mobile site",
+          "Marketing and SEO teams guide decisions with WebEngage, Clarity and Search Console data on users and traffic",
         ],
       },
       {
         group: "Postcard Resorts",
+        status: "Live",
         points: [
-          "A platform to book hotels online",
-          "Made for existing high-profile customers",
-          "Owned and delivered end to end",
+          "High-profile customers book their stays at hotels and resorts online, directly on the Postcard website",
+          "Guests browse every Postcard hotel across destinations from one site, and pick where to stay",
+          "Each hotel page shows its rooms, experiences, dining and how to get there, so guests can plan the stay",
+          "Owned and delivered end to end, from the first design to the live website",
         ],
       },
       {
         group: "Livetable",
+        status: "Live",
         points: [
-          "Restaurant owners manage their bookings in one place",
-          "Restaurants create and manage their deals",
-          "Daily restaurant operations run from a single panel",
+          "Restaurant owners see and manage all their table bookings in one place, on the Livetable panel",
+          "Restaurants create, update and manage their own deals from the same panel",
+          "Daily restaurant operations, from bookings to deals, run from a single panel",
         ],
       },
       {
         group: "White-label",
+        status: "Live",
         points: [
-          "Quick dining bookings for Axis Bank customers",
-          "Quick dining bookings for IndusInd Bank customers",
-          "Delivered on both web and the mobile site",
+          "Axis Bank customers book restaurant tables quickly, on a dining platform built for the bank",
+          "IndusInd Bank customers get the same quick dining bookings, on a platform made for their bank",
+          "Delivered on both the website and the mobile site, so bank customers can book from any device",
         ],
       },
     ],
-    performance: { score: 65, label: "Core Web Vitals up from ~21% to 65%+", points: ["Better search visibility", "Schema, meta tags, CSP and HSTS added"], before: "/projects/eazydiner/lighthouse-before.png", after: "/projects/eazydiner/lighthouse-after.png" }, // TODO: replace the sample images
+    performance: { score: 99, label: "Lighthouse score up from ~21 to 99+", points: ["Better search visibility", "Schema, meta tags, CSP and HSTS added"], after: "/projects/eazydiner/eazydiner-lighthouse.png", afterLabel: "Lighthouse · Home page", gallery: [{ src: "/projects/eazydiner/eazydiner-lighthouse-listing.png", label: "Lighthouse · Restaurant listing" }, { src: "/projects/eazydiner/eazydiner-lighthouse-restaurant.png", label: "Lighthouse · Restaurant page" }] },
 
   },
   {
@@ -242,6 +436,7 @@ export const experience: Company[] = [
     role: "Frontend Engineer",
     period: "Oct 2017 – Sep 2019",
     shortPeriod: "2017 – 2019",
+    industry: "Design agency",
     logo: "/logos/ampersand.png",
     link: { url: "https://www.linkedin.com/company/ampersand-design.io/", label: "View on LinkedIn" },
     summary: "Built responsive, production-ready brand and marketing websites for clients including Max Life Insurance, TQIW, LivFin, TrueMe and SBI Card, turning designs from the UI/UX team into clean, interactive interfaces. Customized and developed WordPress themes in PHP to fit each client's needs, and worked directly with clients, including at their offices, to deliver websites with accurate design and strong performance.",
@@ -263,10 +458,17 @@ export const experience: Company[] = [
         title: "Responsive brand and marketing websites for clients such as Max Life Insurance, TQIW, LivFin, TrueMe and SBI Card.",
         features: ["Pixel-perfect from design", "Custom WordPress themes in PHP", "Worked with clients directly, including at their offices"],
         stack: ["HTML", "CSS", "JavaScript", "jQuery", "Bootstrap", "PHP", "WordPress"],
-        // TODO: replace these three samples with your own recording and screenshots
-        video: "/projects/sample-video.mp4",
-        image: "/projects/sample-after.png",
-        before: "/projects/sample-before.png",
+        // No recording or screenshots, so the picture box shows a
+        // "View Projects" button that opens this list of live websites.
+        links: [
+          { label: "RJ Corp", url: "https://www.rjcorp.in/" },
+          { label: "TQIW", url: "https://tqiw.org/" },
+          { label: "truMe", url: "https://www.trume.in/" },
+          { label: "LivFin", url: "https://livfin.com/" },
+          { label: "&ratio", url: "https://www.andratio.co.uk/" },
+          { label: "China India Foundation", url: "https://chinaindiafoundation.org/" },
+          { label: "SM", url: "https://ksrahul.github.io/SM/" },
+        ],
       },
     ],
     architecture: [
@@ -278,24 +480,28 @@ export const experience: Company[] = [
       {
         group: "Websites",
         points: [
-          "Responsive, production-ready brand and marketing websites",
-          "Designs turned into clean, interactive pages",
-          "Performance and design accuracy checked on every project",
+          "Brands launched responsive, production-ready websites that work well on desktop and mobile",
+          "Each UI/UX design became a clean, interactive page, pixel-perfect to its mockup",
+          "Every site was checked for performance and design accuracy before it went live for the client",
+          "Visitors get the same brand look and feel on every page, on whatever screen size they use",
         ],
       },
       {
         group: "WordPress themes",
         points: [
-          "Custom themes built in PHP for each client",
-          "Tailored to specific client and business requirements",
+          "Each client got a custom WordPress theme built in PHP, made for their own brand",
+          "Themes were tailored to each client's specific business requirements and content",
+          "Client teams update their own site content through WordPress, using the custom theme",
+          "Every theme followed its design closely, so the site matched what the client approved",
         ],
       },
       {
         group: "Client work",
         points: [
-          "Worked directly with clients, including at their offices",
-          "Delivered for Max Life Insurance, TQIW, LivFin, TrueMe and SBI Card",
-          "Close work with the UI/UX and design teams",
+          "Worked directly with clients, including at their offices, to deliver what they needed",
+          "Delivered websites for Max Life Insurance, SBI Card, TQIW, LivFin and TrueMe",
+          "Close work with the UI/UX and design teams kept every site true to its approved design",
+          "Both internal and customer-facing projects were delivered for each client, on brand",
         ],
       },
     ],
@@ -329,6 +535,8 @@ export interface Company {
   role: string;
   period: string;
   shortPeriod: string;
+  // The kind of business, shown as a small pill on the right of the company name.
+  industry: string;
   logo: string;
   summary: string;
   // A link to the company, shown beside the role. The label is the link's text.
@@ -336,14 +544,20 @@ export interface Company {
   // The full list of what you did here, shown in the "Read more" popup. Optional.
   details?: string[];
   // Up to three headline numbers shown beside the summary. Optional.
-  stats?: { value: string; label: string }[];
+  // A stat with a target scrolls to that section of the page when clicked:
+  // "projects" for Featured Projects, "performance" for Page Speed.
+  stats?: { value: string; label: string; target?: "projects" | "performance" }[];
   projects: Project[];
   architecture: { name: string; detail: string }[];
   // The page speed proof. "before" and "after" are Lighthouse screenshots and
   // "video" is a recording, all files in /public, e.g. "/projects/snapdeal/lighthouse-after.png".
-  performance?: { score: number; label: string; points: string[]; before?: string; after?: string; video?: string };
+  // The Page Speed card. afterLabel and gallery work like a project's
+  // imageLabel and gallery: a caption for "after", and more pictures after it.
+  performance?: { score: number; label: string; points: string[]; before?: string; after?: string; afterLabel?: string; gallery?: { src: string; label?: string }[]; video?: string };
   // What changed for users and the business, grouped by platform. Shown under the build steps. Optional.
-  impact?: { group: string; points: string[] }[];
+  // Impact groups. status shows as a small green dot and word beside the name,
+  // e.g. "Live" for a product that is still running and in use.
+  impact?: { group: string; status?: string; points: string[] }[];
 }
 
 // One project shown as a tab on a company page. The optional links and media
@@ -361,6 +575,20 @@ export interface Project {
   // A recording in /public, e.g. "/projects/snapdeal/seller-panel.mp4". It
   // plays in place of the new screen.
   video?: string;
+  // A still picture shown behind the play button until the recording is played.
+  poster?: string;
+  // A small label on the main picture, e.g. "Home page".
+  imageLabel?: string;
+  // The main picture is a full page capture, shown scrollable inside the box.
+  imageFullPage?: boolean;
+  // More pictures, shown after the main one, each with an optional label.
+  // fullPage marks a full page capture, shown scrollable.
+  gallery?: { src: string; label?: string; fullPage?: boolean }[];
   demoUrl?: string;
-  caseStudyUrl?: string;
+  // Live websites for the project, each shown as a button that opens the site
+  // in a new tab, e.g. { label: "Visit site", url: "https://www.eazydiner.com" }.
+  links?: { label: string; url: string }[];
+  // The story shown in the Case Study panel. The button only shows when this is set.
+  // "problems" is an optional list of what was wrong for the users.
+  caseStudy?: { challenge: string; problems?: string[]; challenges?: string[]; role: string; decisions: string[]; result: string };
 }

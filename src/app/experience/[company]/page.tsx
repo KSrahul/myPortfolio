@@ -46,29 +46,48 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
             <div>
               <div className={`${styles.companyTitleRow} flex items-center`}>
                 <CompanyLogo src={job.logo} name={job.company} large />
-                <div>
+                {/* The name, then the role and dates on a quiet line under it. */}
+                <div className={styles.companyNameBlock}>
                   <h1 className={styles.companyName}>
                     {/* The name opens the company's page in a new tab. */}
                     <a href={job.link.url} target="_blank" rel="noopener noreferrer" title={job.link.label} className={styles.companyNameLink}>
-                      {job.company}
-                      <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                      {/* The last word and the arrow never split, so the arrow
+                          is never left alone on its own line. */}
+                      {job.company.split(" ").slice(0, -1).join(" ")}{" "}
+                      <span className={styles.nameEnd}>
+                        {job.company.split(" ").at(-1)}
+                        <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                      </span>
                     </a>
                   </h1>
-                  <span className={`${styles.heroTag} ${styles.roleTag}`}>{job.role} • {job.period}</span>
+                  <p className={styles.roleLine}>
+                    <strong>{job.role}</strong>
+                    <span className="text-muted">{job.period}</span>
+                  </p>
                 </div>
+                {/* On the right: the kind of business, e.g. "E-commerce". */}
+                <span className={styles.titleBadge}>{job.industry}</span>
               </div>
               <WorkDetails company={job.company} summary={job.summary} details={job.details} />
             </div>
 
-            {/* The headline numbers, filling the right side of the header. */}
+            {/* The headline numbers, filling the right side of the header. A
+                number with a target is a link that scrolls to its section. */}
             {job.stats && (
               <div className={styles.statGrid}>
-                {job.stats.map((stat) => (
-                  <div key={stat.label} className={`${styles.card} ${styles.statCard}`}>
-                    <strong>{stat.value}</strong>
-                    <span className="text-muted">{stat.label}</span>
-                  </div>
-                ))}
+                {job.stats.map((stat) => {
+                  const content = (
+                    <>
+                      <strong>{stat.value}</strong>
+                      <span className="text-muted">{stat.label}</span>
+                    </>
+                  );
+                  return stat.target ? (
+                    <a key={stat.label} href={`#${stat.target}`} className={`${styles.card} ${styles.statCard}`}>{content}</a>
+                  ) : (
+                    <div key={stat.label} className={`${styles.card} ${styles.statCard}`}>{content}</div>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -92,8 +111,11 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
             {job.impact && (
               <div className={styles.impactGrid}>
                 {job.impact.map((item) => (
-                  <div key={item.group}>
-                    <h3 className={styles.impactTitle}>{item.group}</h3>
+                  <div key={item.group} className={styles.impactCard}>
+                    <h3 className={`${styles.impactTitle} flex items-center justify-between gap-12`}>
+                      {item.group}
+                      {item.status && <span className={styles.statusPill}>{item.status}</span>}
+                    </h3>
                     <ul className={styles.checkList}>
                       {item.points.map((point, i) => <li key={i} className="flex items-center gap-8"><CheckIcon /> {point}</li>)}
                     </ul>
@@ -104,7 +126,7 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
           </div>
 
           {job.performance && (
-            <div className={styles.card}>
+            <div id="performance" className={`${styles.card} ${styles.scrollTarget}`}>
               <h2 className={styles.cardTitle}>Page Speed</h2>
               <div className={styles.perfLayout}>
                 <div className={`${styles.perfRow} flex items-center`}>
@@ -118,7 +140,7 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
                     ))}
                   </ul>
                 </div>
-                <MediaSlider before={job.performance.before} after={job.performance.after} video={job.performance.video} name="Page speed" emptyText="Lighthouse screenshots coming soon" />
+                <MediaSlider before={job.performance.before} after={job.performance.after} afterLabel={job.performance.afterLabel} gallery={job.performance.gallery} video={job.performance.video} name="Page speed" emptyText="Lighthouse screenshots coming soon" />
               </div>
             </div>
           )}

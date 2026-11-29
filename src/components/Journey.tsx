@@ -22,8 +22,12 @@ export default function Journey() {
                 <CompanyLogo src={job.logo} name={job.company} />
                 <h3 className={styles.cardTitle}>{job.company}</h3>
               </div>
-              {/* The role in the same pill as "Frontend Engineer • 9+ Years" on the home page. */}
-              <span className={`${styles.heroTag} ${styles.roleTag}`}>{job.role} • {job.shortPeriod}</span>
+              {/* The role in the same pill as "Frontend Engineer • 9+ Years" on the home page.
+                  The role and the years each stay whole, so if the pill is too narrow
+                  it breaks at the dot, never in the middle of "2025 – Present". */}
+              <span className={`${styles.heroTag} ${styles.roleTag}`}>
+                <span className={styles.noWrap}>{job.role}</span> • <span className={styles.noWrap}>{job.shortPeriod}</span>
+              </span>
               <p className={`${styles.cardText} text-muted`}>{job.projects.map((project) => project.name).join(" • ")}</p>
               <span className={`${styles.cardLink} flex items-center gap-8`}>View Projects <ArrowIcon /></span>
             </Link>

@@ -12,7 +12,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The small script sets the saved theme before the page shows, so a visitor
     // who picked light never sees a flash of the dark colours. It changes <html>
     // before React loads, which is why React is told not to warn about it.
-    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+    // data-scroll-behavior="smooth" lets Next.js turn smooth scrolling off while
+    // moving to another page, so a new page always opens at the top at once.
+    <html lang="en" className={manrope.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

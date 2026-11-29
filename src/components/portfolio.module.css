@@ -319,6 +319,18 @@
   margin-bottom: 20px;
 }
 
+/* The role pill on a journey card is a little smaller, so a long title and
+   its years fit on one line. */
+.journeyCard .roleTag {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+/* Text that should never be split across two lines. */
+.noWrap {
+  white-space: nowrap;
+}
+
 .journeyCard:hover .cardLink {
   background: var(--accent);
   color: #fff;
@@ -500,6 +512,12 @@
   font-size: 14px;
 }
 
+/* A section a stat links to. When scrolled to, it stops below the sticky top
+   bar instead of hiding under it. */
+.scrollTarget {
+  scroll-margin-top: 90px;
+}
+
 .statCard strong {
   font-size: 20px;
   font-weight: 800;
@@ -510,6 +528,106 @@
 .companyName {
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 800;
+}
+
+/* The role and dates: one quiet line under the company name, with no box. The
+   role is in the normal text colour and the dates are grey, with a small dot
+   between them. */
+.roleLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.roleLine strong {
+  font-weight: 600;
+}
+
+.roleLine::after {
+  content: "";
+  order: 1;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.roleLine span {
+  order: 2;
+}
+
+/* The company name flows like normal text, so a long name wraps neatly. Its
+   last word and the arrow stay on one line, with the arrow right after it. */
+.companyName .companyNameLink {
+  display: inline;
+}
+
+.nameEnd {
+  white-space: nowrap;
+}
+
+.nameEnd .companyNameArrow {
+  display: inline-flex;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* The name and role take the room beside the logo, so on a phone they stay
+   next to it and only the badge moves to the next line. */
+.companyNameBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The small pill pushed to the right end of the name row, showing the kind of
+   business, e.g. "E-commerce". */
+.titleBadge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-light);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* On a phone the role and dates sit on two lines, so the dot is hidden. The
+   badge drops onto its own line under the name, so it never runs off screen. */
+@media (max-width: 520px) {
+  .companyTitleRow {
+    flex-wrap: wrap;
+  }
+
+  /* The name takes the whole width beside the logo (56px logo + 16px gap),
+     so the badge has to move to the next line. */
+  .companyNameBlock {
+    flex-basis: calc(100% - 72px);
+  }
+
+  /* The badge lines up under the name, not under the logo. */
+  .titleBadge {
+    margin-left: 72px;
+    margin-top: -4px;
+  }
+
+  .roleLine {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 14px;
+  }
+
+  .roleLine::after {
+    display: none;
+  }
 }
 
 .companySummary {
@@ -528,16 +646,34 @@
   flex-wrap: wrap;
 }
 
+/* Project tabs. Every tab is the same width, so the purple pill behind the
+   picked tab can slide one tab width at a time. --tab-count and --tab-index
+   come from ProjectShowcase. */
 .tabs {
-  display: flex;
-  gap: 4px;
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   padding: 4px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
 }
 
+.tabPill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--tab-count));
+  border-radius: 999px;
+  background: var(--accent);
+  transform: translateX(calc(var(--tab-index) * 100%));
+  transition: transform 0.3s ease;
+}
+
 .tab {
+  position: relative;
   padding: 8px 18px;
   border: none;
   border-radius: 999px;
@@ -545,7 +681,9 @@
   color: var(--text-muted);
   font: inherit;
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
+  transition: color 0.3s ease;
 }
 
 .tab:hover {
@@ -554,8 +692,29 @@
 
 .tabActive,
 .tabActive:hover {
-  background: var(--accent);
   color: #fff;
+}
+
+/* Visitors who ask for less motion see the pill jump instead of slide. */
+@media (prefers-reduced-motion: reduce) {
+  .tabPill {
+    transition: none;
+  }
+}
+
+/* On a phone, the tabs fill the width and a long name can go onto two lines,
+   so they always fit the screen and stay the same width. */
+@media (max-width: 600px) {
+  .tabs {
+    width: 100%;
+  }
+
+  .tab {
+    padding: 8px 10px;
+    font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+  }
 }
 
 .featured {
@@ -575,9 +734,64 @@
   font-weight: 700;
 }
 
-.featuredButtons {
-  margin-top: 24px;
+/* The name and the Case Study button share one line. On a narrow screen the
+   button drops under the name. */
+.featuredHead {
   flex-wrap: wrap;
+}
+
+.featuredHead .softBtn {
+  flex-shrink: 0;
+}
+
+/* The project name as a plain button (for projects with more than one site),
+   looking the same as the name link. */
+.titleButton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* One website in the popup: its name and address on the left, the arrow on
+   the right. The whole row is the link. */
+.siteRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.siteRow:hover {
+  border-color: var(--accent);
+}
+
+.siteRow:hover .companyNameArrow {
+  opacity: 1;
+}
+
+.siteUrl {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+/* The site links sit right under the project name. The name is always one
+   line, so they stay in the same place whichever project is picked. */
+.featuredButtons {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.smallBtn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
 }
 
 .media {
@@ -597,6 +811,24 @@
   padding: 24px;
   text-align: center;
   background: linear-gradient(135deg, var(--surface-light), var(--surface));
+}
+
+/* The box shown in place of pictures for a project with only live websites:
+   a big number, a short line and the "View Projects" button, stacked. */
+.sitesBox {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sitesBox button {
+  margin-top: 14px;
+}
+
+.sitesCount {
+  color: var(--accent-light);
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 /* The picture box: a row of slides that moves sideways, one slide per view. */
@@ -623,10 +855,14 @@
   aspect-ratio: 16 / 9;
 }
 
+/* Pictures and the recording fill the whole box, with no empty bands. A
+   picture a little wider than the box loses a thin strip at the sides; in
+   full screen everything shows whole (see .slider:fullscreen below). */
 .slideMedia {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: top;
   background: var(--surface);
 }
 
@@ -664,21 +900,73 @@
   transform: scale(1.08);
 }
 
+/* The still picture behind the play button. It fills the box like the
+   recording will, and dims a little so the play button stands out. */
+.posterImage {
+  object-fit: cover;
+  object-position: top;
+  filter: brightness(0.75);
+  transition: filter 0.2s ease;
+}
+
+.playButton:hover .posterImage {
+  filter: brightness(0.9);
+}
+
+/* Keep the play button above the picture. */
+.playCircle {
+  position: relative;
+}
+
+/* A playing recording can be clicked to pause it. */
+.playingVideo {
+  cursor: pointer;
+}
+
+/* The play icon shown on a paused recording, in the middle of the box. Clicks
+   go through it to the recording, which carries on playing. */
+.pausedIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -24px 0 0 -24px;
+  pointer-events: none;
+}
+
+/* A full page capture: the page fills the box's width and scrolls inside it,
+   like a browser window, so the whole page can be seen. */
+.pageScroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+
+.pageImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The caption on a picture, e.g. "Lighthouse · Home page", in the bottom left
+   corner, away from the full screen button at the top right. */
 .slideLabel {
   position: absolute;
-  top: 12px;
-  left: 12px;
+  bottom: 12px;
+  left: 4px;
   padding: 4px 12px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.6);
   font-size: 12px;
 }
 
-/* Arrows and the full screen button show when the mouse is over the box (or
-   a button inside it has focus), and always on touch screens. */
+/* Arrows and the full screen button, always shown so it's clear there's more
+   to see and that the box can go full screen. They sit above the slides. */
 .sliderArrow,
 .fullScreenButton {
   position: absolute;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -689,16 +977,8 @@
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.6);
   color: #fff;
-  opacity: 0;
   cursor: pointer;
-  transition: opacity 0.2s ease, background 0.2s ease;
-}
-
-.slider:hover .sliderArrow,
-.slider:hover .fullScreenButton,
-.slider:focus-within .sliderArrow,
-.slider:focus-within .fullScreenButton {
-  opacity: 1;
+  transition: background 0.2s ease;
 }
 
 .sliderArrow:hover,
@@ -729,6 +1009,11 @@
 }
 
 /* In full screen the box fills the whole screen on black. */
+/* The box takes the focus when clicked (for the arrow keys), with no outline. */
+.slider:focus {
+  outline: none;
+}
+
 .slider:fullscreen {
   display: flex;
   align-items: center;
@@ -747,15 +1032,19 @@
 }
 
 .slider:fullscreen .slideMedia {
+  object-fit: contain;
   background: #000;
 }
 
-@media (hover: none) {
+/* In full screen a full page capture stays at a normal page width, centred,
+   instead of stretching across the whole screen and looking too big. */
+.slider:fullscreen .pageScroll {
+  background: #000;
+}
 
-  .sliderArrow,
-  .fullScreenButton {
-    opacity: 1;
-  }
+.slider:fullscreen .pageImage {
+  max-width: min(1100px, 100%);
+  margin: 0 auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -777,10 +1066,63 @@
 }
 
 /* The impact groups sit side by side, and wrap on smaller screens. */
+/* The impact groups: one card each, two per row, every card in a row the same
+   height. One column on narrow screens. */
 .impactGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 8px 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+/* One group's card: its name, a line under it, then its points. The border
+   turns purple on hover. */
+.impactCard {
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+  transition: border-color 0.2s ease;
+}
+
+.impactCard:hover {
+  border-color: var(--accent);
+}
+
+/* The big card around the impact cards doesn't light up or lift on hover, so
+   only the card being pointed at gets a purple border (otherwise the two
+   borders run together). */
+.card:has(.impactGrid):hover,
+.card:has(.archRow):hover {
+  border-color: var(--border);
+  transform: none;
+}
+
+/* Three groups sit side by side in one row instead of leaving one alone. */
+.impactGrid:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* With three narrow cards, slightly less padding. */
+.impactGrid:has(> :nth-child(3):last-child) .impactCard {
+  padding: 18px 20px;
+}
+
+/* Three cards get cramped on a tablet, so they stack there. */
+@media (max-width: 900px) {
+  .impactGrid:has(> :nth-child(3):last-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .impactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .impactCard {
+    padding: 20px;
+  }
 }
 
 .checkList {
@@ -831,14 +1173,68 @@
   background: var(--surface-light);
   font-size: 13px;
   text-align: center;
+  transition: border-color 0.2s ease;
+}
+
+/* A step's border turns purple on hover, like the impact cards. */
+.archBox:hover {
+  border-color: var(--accent);
 }
 
 /* The platform name above each group of impact points. */
 .impactTitle {
-  margin-top: 24px;
-  font-size: 15px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
   font-weight: 700;
   color: var(--accent-light);
+}
+
+/* The small status on the right of a card's name: a green dot with a soft
+   pulse, then the word (e.g. "Live"). No box around it, so it stays quiet. */
+.statusPill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #22c58b;
+}
+
+.statusPill::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #22c58b;
+  animation: statusPulse 2s ease-out infinite;
+}
+
+/* A green ring that grows out from the dot and fades, every two seconds. */
+@keyframes statusPulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(34, 197, 139, 0.55);
+  }
+
+  to {
+    box-shadow: 0 0 0 7px rgba(34, 197, 139, 0);
+  }
+}
+
+/* Visitors who ask for less motion see a still dot. */
+@media (prefers-reduced-motion: reduce) {
+  .statusPill::before {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(34, 197, 139, 0.2);
+  }
+}
+
+/* The points inside a card. */
+.impactCard .checkList {
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
 }
 
 .perfRow {
@@ -977,9 +1373,30 @@
 /* A small outlined button under the summary that opens the popup. */
 .detailsButton {
   margin-top: 16px;
+}
+
+/* A soft purple button for things that open a popup ("Case Study",
+   "Key contributions"): a light purple tint, a purple edge and purple text,
+   so it stands apart from the solid purple tabs. It fills in a little more on
+   hover. */
+.softBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 16px;
-  background: none;
-  font-size: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-light);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.softBtn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .modalBackdrop {
@@ -1081,4 +1498,154 @@
 
 .companyNameLink:hover .companyNameArrow {
   opacity: 1;
+}
+
+/* The Case Study popup: a dark blurred page behind, and a popup in the middle.
+   The top (name and close button) and the bottom (the result) stay in place,
+   and only the middle scrolls. */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  animation: modalFade 0.25s ease-out;
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  outline: none;
+  animation: modalRise 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .drawerBackdrop,
+  .drawer {
+    animation: none;
+  }
+}
+
+.drawerHeader {
+  flex-shrink: 0;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawerLabel {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drawerTitle {
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* Each part of the story is its own card with its own colour: a tinted
+   background, a matching border and a thicker bar on the left. */
+.drawerSection {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  /* border-left: 4px solid var(--tone); */
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+
+.drawerHeading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* The heading takes the card's colour, mixed with the text colour so it stays
+   easy to read on both the dark and light themes. */
+.drawerHeading {
+  color: color-mix(in srgb, var(--tone, var(--accent)) 75%, var(--text));
+}
+
+.toneGray {
+  --tone: #94a3b8;
+}
+
+.toneCyan {
+  --tone: #06b6d4;
+}
+
+.toneRed {
+  --tone: #ef4444;
+}
+
+.toneAmber {
+  --tone: #f59e0b;
+}
+
+.tonePurple {
+  --tone: var(--accent);
+}
+
+.toneGreen {
+  --tone: #22c58b;
+}
+
+.drawerText {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Only this top part scrolls. */
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 24px 20px;
+}
+
+/* The result sits below the scrolling part, so it stays in place, edge to
+   edge, and nothing shows behind it. */
+.drawerResult {
+  flex-shrink: 0;
+  padding: 18px 24px;
+  border-top: 1px solid #22c58b;
+  background: linear-gradient(rgba(34, 197, 139, 0.1), rgba(34, 197, 139, 0.1)), var(--surface);
+}
+
+/* A small green dot before "The result", with the same soft pulse as the
+   "Live" dot on the impact cards. */
+.drawerResult .drawerHeading::before {
+  /* content: ""; */
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c58b;
+  animation: statusPulse 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawerResult .drawerHeading::before {
+    animation: none;
+    box-shadow: 0 0 0 3px rgba(34, 197, 139, 0.2);
+  }
+}
+
+.drawerResult .drawerHeading {
+  margin-bottom: 6px;
 }

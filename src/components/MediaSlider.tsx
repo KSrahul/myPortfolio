@@ -5,17 +5,22 @@ import Image from "next/image";
 import { ArrowIcon, ExpandIcon, PlayIcon } from "@components/Icons";
 import styles from "@components/portfolio.module.css";
 
-// A box that shows the recording first, then the pictures. Arrows and a
-// full screen button appear when you hover over it. The recording starts with
-// a big play button, and its controls only show once you press it. The old
-// picture (before) comes last and is labelled, so the new one reads as "After".
-export default function MediaSlider({ before, after, video, name, emptyText }: { before?: string; after?: string; video?: string; name: string; emptyText: string }) {
+// A box that shows the recording first, then the pictures. The arrows and the
+// full screen button always show. The recording starts with a big play button,
+// and its controls only show once you press it. The old picture (before) comes
+// last and is labelled, so the new one reads as "After". A full page capture
+// (fullPage) shows the whole page, scrolled inside the box like a browser.
+export default function MediaSlider({ before, after, afterLabel, afterFullPage, gallery, video, poster, name, emptyText }: MediaSliderProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // Whether the started recording is paused (it shows the play icon then).
+  const [paused, setPaused] = useState(false);
 
   const slides: Slide[] = [];
   if (video) slides.push({ type: "video" });
-  if (after) slides.push({ type: "image", src: after, label: before ? "After" : "" });
+  if (after) slides.push({ type: "image", src: after, label: afterLabel || (before ? "After" : ""), fullPage: afterFullPage });
+  // Any more pictures come next, in the order given.
+  gallery?.forEach((picture) => slides.push({ type: "image", src: picture.src, label: picture.label || "", fullPage: picture.fullPage }));
   if (before) slides.push({ type: "image", src: before, label: "Before" });
 
   if (slides.length === 0) {
@@ -26,6 +31,29 @@ export default function MediaSlider({ before, after, video, name, emptyText }: {
   function goTo(next: number) {
     setIndex(next);
     setPlaying(false);
+    setPaused(false);
+  }
+
+  // Pause the recording, or carry on (from the start again once it has ended).
+  function togglePlay(videoElement: HTMLVideoElement) {
+    if (videoElement.paused) videoElement.play();
+    else videoElement.pause();
+  }
+
+  // The ← and → keys go to the previous and next slide, once the box has been
+  // clicked or is in full screen.
+  function handleKeys(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowLeft" && index > 0) goTo(index - 1);
+    else if (event.key === "ArrowRight" && index < slides.length - 1) goTo(index + 1);
+    else return;
+    event.preventDefault();
+  }
+
+  // An arrow button can disappear at the first or last slide, so the box takes
+  // the focus back. That way the keys still work after clicking the arrows.
+  function clickArrow(event: React.MouseEvent<HTMLButtonElement>, next: number) {
+    event.currentTarget.parentElement?.focus();
+    goTo(next);
   }
 
   // Full screen for the whole box, or back out of it.
@@ -35,18 +63,52 @@ export default function MediaSlider({ before, after, video, name, emptyText }: {
   }
 
   return (
-    <div className={styles.slider}>
+    // tabIndex -1 lets a click anywhere in the box give it the focus, so the
+    // arrow keys work, without adding an extra stop when tabbing.
+    <div className={styles.slider} tabIndex={-1} onKeyDown={handleKeys}>
       <div className={styles.sliderTrack} style={{ "--index": index } as React.CSSProperties}>
         {slides.map((slide, i) => (
           <div key={i} className={styles.slide}>
             {slide.type === "video" ? (
               playing && i === index ? (
-                <video className={styles.slideMedia} src={video} controls autoPlay />
+                // No controls bar: clicking the recording pauses it and shows
+                // the play icon; clicking again carries on. The play icon lets
+                // clicks pass through to the recording.
+                <>
+                  <video
+                    className={`${styles.slideMedia} ${styles.playingVideo}`}
+                    src={video}
+                    poster={poster}
+                    autoPlay
+                    playsInline
+                    tabIndex={0}
+                    aria-label={`${name} recording, ${paused ? "paused" : "playing"}. Press to ${paused ? "play" : "pause"}.`}
+                    onClick={(e) => togglePlay(e.currentTarget)}
+                    onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlay(e.currentTarget); } }}
+                    onPlay={() => setPaused(false)}
+                    onPause={() => setPaused(true)}
+                  />
+                  {paused && <span className={`${styles.playCircle} ${styles.pausedIcon}`} aria-hidden><PlayIcon /></span>}
+                </>
               ) : (
+                // The recording's first frame (when given) sits behind the play
+                // button, so the box isn't empty before it's played.
                 <button type="button" className={styles.playButton} aria-label={`Play the ${name} recording`} onClick={() => setPlaying(true)}>
+                  {poster && <Image src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 640px" className={styles.posterImage} />}
                   <span className={styles.playCircle}><PlayIcon /></span>
                 </button>
               )
+            ) : slide.fullPage ? (
+              // The whole page at the box's width; scroll inside the box to see
+              // all of it.
+              <>
+                <div className={styles.pageScroll} tabIndex={0} aria-label={`${name} ${slide.label} (scroll to see the full page)`.trim()}>
+                  {/* Served as is (not resized), so the page's text stays sharp,
+                      also in full screen. The real size comes from the file. */}
+                  <Image src={slide.src} alt={`${name} ${slide.label}`.trim()} width={2280} height={9000} unoptimized className={styles.pageImage} />
+                </div>
+                <span className={styles.slideLabel}>{slide.label ? `${slide.label} · Scroll ↓` : "Scroll ↓"}</span>
+              </>
             ) : (
               <>
                 <Image src={slide.src} alt={`${name} ${slide.label}`.trim()} width={960} height={540} className={styles.slideMedia} />
@@ -61,12 +123,28 @@ export default function MediaSlider({ before, after, video, name, emptyText }: {
 
       {slides.length > 1 && (
         <>
-          {index > 0 && <button type="button" className={`${styles.sliderArrow} ${styles.sliderPrev}`} aria-label="Previous" onClick={() => goTo(index - 1)}><ArrowIcon /></button>}
-          {index < slides.length - 1 && <button type="button" className={`${styles.sliderArrow} ${styles.sliderNext}`} aria-label="Next" onClick={() => goTo(index + 1)}><ArrowIcon /></button>}
+          {index > 0 && <button type="button" className={`${styles.sliderArrow} ${styles.sliderPrev}`} aria-label="Previous" onClick={(e) => clickArrow(e, index - 1)}><ArrowIcon /></button>}
+          {index < slides.length - 1 && <button type="button" className={`${styles.sliderArrow} ${styles.sliderNext}`} aria-label="Next" onClick={(e) => clickArrow(e, index + 1)}><ArrowIcon /></button>}
         </>
       )}
     </div>
   );
 }
 
-type Slide = { type: "video" } | { type: "image"; src: string; label: string };
+type Slide = { type: "video" } | { type: "image"; src: string; label: string; fullPage?: boolean };
+
+interface MediaSliderProps {
+  before?: string;
+  after?: string;
+  // A label for the "after" picture in place of "After", e.g. "Home page".
+  afterLabel?: string;
+  // The "after" picture is a full page capture, shown scrollable.
+  afterFullPage?: boolean;
+  // More pictures, shown after the "after" one. fullPage marks a full page
+  // capture, shown scrollable.
+  gallery?: { src: string; label?: string; fullPage?: boolean }[];
+  video?: string;
+  poster?: string;
+  name: string;
+  emptyText: string;
+}

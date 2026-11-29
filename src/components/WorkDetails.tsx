@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Modal from "@components/Modal";
-import { ArrowIcon, CheckIcon } from "@components/Icons";
+import { CheckIcon, ListIcon } from "@components/Icons";
 import styles from "@components/portfolio.module.css";
 
 // The company summary with a "Key contributions" button under it. The button
@@ -15,8 +15,8 @@ export default function WorkDetails({ company, summary, details }: { company: st
     <>
       <p className={`${styles.companySummary} text-muted`}>{summary}</p>
       {details && (
-        <button type="button" className={`btn btn-outline ${styles.detailsButton}`} onClick={() => setOpen(true)}>
-          Key contributions <ArrowIcon />
+        <button type="button" className={`${styles.softBtn} ${styles.detailsButton}`} onClick={() => setOpen(true)}>
+          <ListIcon /> Key contributions
         </button>
       )}
       {open && details && (

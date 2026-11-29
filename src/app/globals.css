@@ -45,6 +45,12 @@
   padding: 0;
 }
 
+/* Links to a section on the same page (like the company stats) glide there.
+   Moving to another page still jumps straight to the top (see layout.tsx). */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -61,7 +67,7 @@ a {
 /* Shared helpers */
 .container {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1152px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -178,6 +184,9 @@ a {
 
 /* Visitors who ask their device for less motion get no animation. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
   .page-enter,
   .page-enter section {

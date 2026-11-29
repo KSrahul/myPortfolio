@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import MediaSlider from "@components/MediaSlider";
-import { CheckIcon, PlayIcon } from "@components/Icons";
+import { ArrowIcon, CheckIcon, DocIcon, PlayIcon } from "@components/Icons";
+import CaseStudyDrawer from "@components/CaseStudyDrawer";
+import Modal from "@components/Modal";
 import type { Project } from "@constant";
 import styles from "@components/portfolio.module.css";
 
@@ -11,17 +13,24 @@ import styles from "@components/portfolio.module.css";
 // and tech stack.
 export default function ProjectShowcase({ projects }: { projects: Project[] }) {
   const [activeId, setActiveId] = useState(projects[0]?.id);
+  const [caseStudyOpen, setCaseStudyOpen] = useState(false);
+  const [sitesOpen, setSitesOpen] = useState(false);
   const index = Math.max(0, projects.findIndex((project) => project.id === activeId));
   const project = projects[index];
   if (!project) return null;
+  const links = project.links ?? [];
+  const name = `${String(index + 1).padStart(2, "0")}. ${project.name}`;
 
   return (
-    <section className={`section ${styles.companySection}`}>
+    <section id="projects" className={`section ${styles.companySection} ${styles.scrollTarget}`}>
       <div className="container">
         <div className={`${styles.showcaseHead} flex items-center justify-between`}>
           <h2 className={styles.sectionHeading}>Featured Projects</h2>
           {projects.length > 1 && (
-            <div className={styles.tabs} role="tablist">
+            // The purple pill slides under the picked tab. The tabs are all the
+            // same width, so it moves one tab width for each step.
+            <div className={styles.tabs} role="tablist" style={{ "--tab-count": projects.length, "--tab-index": index } as React.CSSProperties}>
+              <span className={styles.tabPill} aria-hidden />
               {projects.map((item) => (
                 <button
                   key={item.id}
@@ -39,9 +48,42 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
         </div>
 
         <div className={styles.featured}>
-          <MediaSlider key={project.id} before={project.before} after={project.image} video={project.video} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
+          {/* A project with no pictures but several live sites shows a box
+              with a "View Projects" button that opens the list of sites. */}
+          {!project.video && !project.image && !project.gallery && links.length > 1 ? (
+            <div className={`${styles.media} ${styles.mediaPlaceholder} ${styles.sitesBox}`}>
+              <strong className={styles.sitesCount}>{links.length}</strong>
+              <span className="text-muted">brand websites</span>
+              <button type="button" className="btn btn-fill" onClick={() => setSitesOpen(true)}>
+                View Projects <span className={styles.companyNameArrow}><ArrowIcon /></span>
+              </button>
+            </div>
+          ) : (
+            <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
+          )}
           <div className={styles.featuredInfo}>
-            <h3 className={styles.featuredTitle}>{String(index + 1).padStart(2, "0")}. {project.name}</h3>
+            {/* The name on the left and the Case Study button on the right, on one line. */}
+            <div className={`${styles.featuredHead} flex items-center justify-between gap-12`}>
+              {/* With a live site, the name is a link with a small arrow beside it.
+                  With more than one site, it opens a popup listing them. */}
+              <h3 className={styles.featuredTitle}>
+                {links.length === 1 ? (
+                  <a href={links[0].url} target="_blank" rel="noopener noreferrer" title={links[0].label} className={styles.companyNameLink}>
+                    {name} <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                  </a>
+                ) : links.length > 1 ? (
+                  <button type="button" className={`${styles.companyNameLink} ${styles.titleButton}`} onClick={() => setSitesOpen(true)}>
+                    {name} <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                  </button>
+                ) : name}
+              </h3>
+              {project.caseStudy && <button type="button" className={styles.softBtn} onClick={() => setCaseStudyOpen(true)}><DocIcon /> Case Study</button>}
+            </div>
+            {project.demoUrl && (
+              <div className={`${styles.featuredButtons} flex gap-8`}>
+                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-outline ${styles.smallBtn}`}>Watch Demo <PlayIcon /></a>
+              </div>
+            )}
             <p className={`${styles.cardText} text-muted`}>{project.title}</p>
             <ul className={styles.checkList}>
               {/* Keyed by position: the text can repeat. */}
@@ -52,15 +94,27 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
                 {project.stack.map((item, i) => <span key={i} className={styles.chip}>{item}</span>)}
               </div>
             )}
-            {(project.demoUrl || project.caseStudyUrl) && (
-              <div className={`${styles.featuredButtons} flex gap-12`}>
-                {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-fill">Watch Demo <PlayIcon /></a>}
-                {project.caseStudyUrl && <a href={project.caseStudyUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Read Case Study</a>}
-              </div>
-            )}
           </div>
         </div>
       </div>
+      {caseStudyOpen && <CaseStudyDrawer project={project} onClose={() => setCaseStudyOpen(false)} />}
+      {sitesOpen && links.length > 1 && (
+        <Modal title={`${project.name} · live sites`} narrow onClose={() => setSitesOpen(false)}>
+          <ul className={styles.modalList}>
+            {links.map((link) => (
+              <li key={link.url}>
+                <a href={link.url} target="_blank" rel="noopener noreferrer" className={styles.siteRow}>
+                  <span>
+                    <strong>{link.label}</strong>
+                    <span className={`${styles.siteUrl} text-muted`}>{link.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                  </span>
+                  <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Modal>
+      )}
     </section>
   );
 }

@@ -19,7 +19,7 @@ export default function ContactDetails() {
         <div>
           <strong>{profile.name}</strong>
           <span className="text-muted">{profile.role} • {profile.years}</span>
-          {/* <span className={styles.availability}>Open to opportunities</span> */}
+          <span className={styles.availability}>Open to opportunities</span>
         </div>
       </div>
       <ul className={styles.contactList}>
