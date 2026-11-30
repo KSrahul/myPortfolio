@@ -94,13 +94,27 @@ export const experience: Company[] = [
           "Dashboard with sales, orders and payments",
           "Orders, catalog, listings and returns",
           "Promotions, ads, reports and performance",
-          "In-app support to raise and track queries",
+          "In-app notifications, and support to raise and track queries",
         ],
         stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Context API", "Ant Design", "Recharts", "SSR / SSG / CSR / RSC"],
-        // TODO: replace these three samples with your own recording and screenshots
-        video: "/projects/sample-video.mp4",
-        image: "/projects/sample-after.png",
-        before: "/projects/sample-before.png",
+        // A screen recording of the seller panel, shown with test data.
+        video: "/projects/snapdeal/seller-panel.mp4",
+        poster: "/projects/snapdeal/seller-panel-thumb.jpg",
+        // The recording is a little wider than 16:9, so the box takes its shape.
+        mediaRatio: "3456 / 1812",
+        // After the recording: the panel's pages, all with test data. Full
+        // pages scroll inside the box.
+        gallery: [
+          { src: "/projects/snapdeal/seller-panel-dashboard-full-page.jpg", label: "Dashboard", fullPage: true },
+          { src: "/projects/snapdeal/seller-panel-orders.jpg", label: "Orders" },
+          { src: "/projects/snapdeal/seller-panel-payments-full-page.jpg", label: "Payments", fullPage: true },
+          { src: "/projects/snapdeal/seller-panel-reports-full-page.jpg", label: "Reports", fullPage: true },
+          { src: "/projects/snapdeal/seller-panel-performance-full-page.jpg", label: "Performance", fullPage: true },
+          { src: "/projects/snapdeal/seller-panel-support-full-page.jpg", label: "Support", fullPage: true },
+          { src: "/projects/snapdeal/seller-panel-support-query.jpg", label: "Support query" },
+          { src: "/projects/snapdeal/seller-panel-support-chat.jpg", label: "Support chat" },
+          { src: "/projects/snapdeal/seller-panel-support-faq-full-page.jpg", label: "Support FAQ", fullPage: true },
+        ],
       },
       {
         id: "adtech",
@@ -130,10 +144,15 @@ export const experience: Company[] = [
         },
         features: ["Campaign creation and management", "KPI tracking: clicks, impressions, conversions, sales, spend and ROI", "Razorpay payments"],
         stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Recharts", "TanStack Virtual", "Razorpay"],
-        // TODO: replace these three samples with your own recording and screenshots
-        video: "/projects/sample-video.mp4",
-        image: "/projects/sample-after.png",
-        before: "/projects/sample-before.png",
+        // A screen recording of the ads panel, shown with test data.
+        video: "/projects/snapdeal/adtech.mp4",
+        poster: "/projects/snapdeal/adtech-thumb.jpg",
+        // The recording is a little wider than 16:9, so the box takes its shape.
+        mediaRatio: "3456 / 1810",
+        gallery: [
+          { src: "/projects/snapdeal/adtech-create-campaign.jpg", label: "Create campaign" },
+          { src: "/projects/snapdeal/adtech-select-products.jpg", label: "Select catalog" },
+        ],
       },
       {
         id: "adops",
@@ -159,10 +178,12 @@ export const experience: Company[] = [
         },
         features: ["New features built as micro-frontends", "Inside the existing Ads Operations Portal", "Less manual work for business teams, with campaign operations moved from manual to digital"],
         stack: ["React", "Vite", "TypeScript"],
-        // TODO: replace these three samples with your own recording and screenshots
-        video: "/projects/sample-video.mp4",
-        image: "/projects/sample-after.png",
-        before: "/projects/sample-before.png",
+        // The bulk campaign page inside the Ads Operations Portal. The
+        // portal's totals and user name at the top right are hidden.
+        image: "/projects/snapdeal/adops-bulk-campaign.jpg",
+        imageLabel: "Bulk create campaigns",
+        // The screenshot is a little wider than 16:9, so the box takes its shape.
+        mediaRatio: "3452 / 1810",
       },
     ],
     architecture: [
@@ -172,7 +193,28 @@ export const experience: Company[] = [
       { name: "APIs", detail: "REST / BFF" },
       { name: "Deploy", detail: "Jenkins, frontend DNS" },
     ],
-    performance: { score: 97, label: "Lighthouse score up from ~32 to 97+", points: ["Faster application load times", "Smoother interactions"], before: "/projects/snapdeal/lighthouse-before.png", after: "/projects/snapdeal/lighthouse-after.png" }, // TODO: replace the sample images
+    // Lighthouse reports for six seller panel pages, one slide each.
+    performance: {
+      score: 97,
+      label: "Lighthouse score up from ~32 to 97+",
+      points: ["Faster application load times", "Smoother interactions"],
+      // The full Lighthouse report for each seller panel page, scrollable.
+      // The page address at the top of each report is hidden.
+      gallery: [
+        { src: "/projects/snapdeal/lighthouse-report-dashboard.jpg", label: "Lighthouse · Dashboard", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-orders.jpg", label: "Lighthouse · Orders", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-catalog.jpg", label: "Lighthouse · Catalog", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-promotions.jpg", label: "Lighthouse · Promotions", fullPage: true },
+        // The old ads panel (30) above the new one (97). The account name is
+        // blurred, and the Mac's menu bar (date and time) is cut off.
+        { src: "/projects/snapdeal/lighthouse-ads-before-after.jpg", label: "Lighthouse · Ads, old vs new", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-payments.jpg", label: "Lighthouse · Payments", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-reports.jpg", label: "Lighthouse · Reports", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-performance.jpg", label: "Lighthouse · Performance", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-support.jpg", label: "Lighthouse · Support", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-faq.jpg", label: "Lighthouse · FAQ", fullPage: true },
+      ],
+    },
     impact: [
       {
         group: "Seller Panel",
@@ -553,7 +595,7 @@ export interface Company {
   // "video" is a recording, all files in /public, e.g. "/projects/snapdeal/lighthouse-after.png".
   // The Page Speed card. afterLabel and gallery work like a project's
   // imageLabel and gallery: a caption for "after", and more pictures after it.
-  performance?: { score: number; label: string; points: string[]; before?: string; after?: string; afterLabel?: string; gallery?: { src: string; label?: string }[]; video?: string };
+  performance?: { score: number; label: string; points: string[]; before?: string; after?: string; afterLabel?: string; gallery?: { src: string; label?: string; fullPage?: boolean }[]; video?: string };
   // What changed for users and the business, grouped by platform. Shown under the build steps. Optional.
   // Impact groups. status shows as a small green dot and word beside the name,
   // e.g. "Live" for a product that is still running and in use.
@@ -577,6 +619,9 @@ export interface Project {
   video?: string;
   // A still picture shown behind the play button until the recording is played.
   poster?: string;
+  // The picture box's shape when the recording isn't 16:9, e.g. "3456 / 1812"
+  // (its width / height), so it fills the box with no empty band.
+  mediaRatio?: string;
   // A small label on the main picture, e.g. "Home page".
   imageLabel?: string;
   // The main picture is a full page capture, shown scrollable inside the box.

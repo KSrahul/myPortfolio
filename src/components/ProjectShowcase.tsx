@@ -59,7 +59,7 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
               </button>
             </div>
           ) : (
-            <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
+            <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} ratio={project.mediaRatio} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
           )}
           <div className={styles.featuredInfo}>
             {/* The name on the left and the Case Study button on the right, on one line. */}

@@ -10,7 +10,7 @@ import styles from "@components/portfolio.module.css";
 // and its controls only show once you press it. The old picture (before) comes
 // last and is labelled, so the new one reads as "After". A full page capture
 // (fullPage) shows the whole page, scrolled inside the box like a browser.
-export default function MediaSlider({ before, after, afterLabel, afterFullPage, gallery, video, poster, name, emptyText }: MediaSliderProps) {
+export default function MediaSlider({ before, after, afterLabel, afterFullPage, gallery, video, poster, ratio, name, emptyText }: MediaSliderProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   // Whether the started recording is paused (it shows the play icon then).
@@ -65,7 +65,7 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   return (
     // tabIndex -1 lets a click anywhere in the box give it the focus, so the
     // arrow keys work, without adding an extra stop when tabbing.
-    <div className={styles.slider} tabIndex={-1} onKeyDown={handleKeys}>
+    <div className={styles.slider} tabIndex={-1} onKeyDown={handleKeys} style={ratio ? ({ "--ratio": ratio } as React.CSSProperties) : undefined}>
       <div className={styles.sliderTrack} style={{ "--index": index } as React.CSSProperties}>
         {slides.map((slide, i) => (
           <div key={i} className={styles.slide}>
@@ -105,13 +105,25 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
                 <div className={styles.pageScroll} tabIndex={0} aria-label={`${name} ${slide.label} (scroll to see the full page)`.trim()}>
                   {/* Served as is (not resized), so the page's text stays sharp,
                       also in full screen. The real size comes from the file. */}
-                  <Image src={slide.src} alt={`${name} ${slide.label}`.trim()} width={2280} height={9000} unoptimized className={styles.pageImage} />
+                  {/* Once loaded, the picture's shape is kept on it, so full
+                      screen can size a short capture to fill the screen. */}
+                  <Image
+                    src={slide.src}
+                    alt={`${name} ${slide.label}`.trim()}
+                    width={2280}
+                    height={9000}
+                    unoptimized
+                    className={styles.pageImage}
+                    onLoad={(e) => e.currentTarget.style.setProperty("--page-ratio", String(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight))}
+                  />
                 </div>
                 <span className={styles.slideLabel}>{slide.label ? `${slide.label} · Scroll ↓` : "Scroll ↓"}</span>
               </>
             ) : (
               <>
-                <Image src={slide.src} alt={`${name} ${slide.label}`.trim()} width={960} height={540} className={styles.slideMedia} />
+                {/* Served as is (not shrunk), so small text in screenshots
+                    stays sharp, also in full screen. */}
+                <Image src={slide.src} alt={`${name} ${slide.label}`.trim()} width={2400} height={1260} unoptimized className={styles.slideMedia} />
                 {slide.label && <span className={styles.slideLabel}>{slide.label}</span>}
               </>
             )}
@@ -145,6 +157,8 @@ interface MediaSliderProps {
   gallery?: { src: string; label?: string; fullPage?: boolean }[];
   video?: string;
   poster?: string;
+  // The box's shape, e.g. "3456 / 1812", when the recording isn't 16:9.
+  ratio?: string;
   name: string;
   emptyText: string;
 }

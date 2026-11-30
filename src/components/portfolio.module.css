@@ -852,7 +852,9 @@
   flex: 0 0 100%;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 16 / 9;
+  /* 16:9, unless the project gives its recording's own shape (--ratio), so
+     the recording fills the box exactly with no band. */
+  aspect-ratio: var(--ratio, 16 / 9);
 }
 
 /* Pictures and the recording fill the whole box, with no empty bands. A
@@ -900,11 +902,13 @@
   transform: scale(1.08);
 }
 
-/* The still picture behind the play button. It fills the box like the
-   recording will, and dims a little so the play button stands out. */
+/* The still picture behind the play button. Like the recording, it shows
+   whole, never cut at the edges, and dims a little so the play button stands
+   out. */
 .posterImage {
-  object-fit: cover;
+  object-fit: contain;
   object-position: top;
+  background: #fff;
   filter: brightness(0.75);
   transition: filter 0.2s ease;
 }
@@ -918,9 +922,15 @@
   position: relative;
 }
 
-/* A playing recording can be clicked to pause it. */
+/* A playing recording can be clicked to pause it. It always shows whole and
+   starts at the top edge of the box, so a recording wider than the box keeps
+   its side menu, right edge and top. The thin band left at the bottom is
+   white, to blend with the white pages recorded. */
 .playingVideo {
   cursor: pointer;
+  object-fit: contain;
+  object-position: top;
+  background: #fff;
 }
 
 /* The play icon shown on a paused recording, in the middle of the box. Clicks
@@ -1031,20 +1041,30 @@
   height: 100vh;
 }
 
-.slider:fullscreen .slideMedia {
+/* In full screen a picture or recording shows whole, in the middle of the
+   screen, with black around it. */
+.slider:fullscreen .slideMedia,
+.slider:fullscreen .playingVideo {
   object-fit: contain;
+  object-position: center;
   background: #000;
 }
 
-/* In full screen a full page capture stays at a normal page width, centred,
-   instead of stretching across the whole screen and looking too big. */
+/* In full screen a long page capture stays at a normal page width (1100px),
+   centred, instead of stretching across the whole screen. A short capture
+   (only a little taller than the box) grows until it fills the screen's
+   height, and sits in the middle, so it isn't left small at the top.
+   --page-ratio is the picture's width / height, set when it loads. */
 .slider:fullscreen .pageScroll {
+  display: flex;
+  flex-direction: column;
   background: #000;
 }
 
 .slider:fullscreen .pageImage {
-  max-width: min(1100px, 100%);
-  margin: 0 auto;
+  width: min(100%, max(1100px, 100vh * var(--page-ratio, 0)));
+  max-width: none;
+  margin: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
