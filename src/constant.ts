@@ -281,7 +281,7 @@ export const experience: Company[] = [
         caseStudy: {
           challenge: "The site ran on a PHP, Laravel and jQuery monolith.",
           problems: [
-            "Outdated designs, and slow page loads: a Lighthouse score of around 15 on the mobile site and 37 on desktop",
+            "Outdated designs, and slow page loads, with a Lighthouse score of only ~21",
             "Slow pages meant less visibility on search, which held back daily website bookings",
             "The mobile site didn't look or feel like the EazyDiner mobile app",
           ],
@@ -299,7 +299,7 @@ export const experience: Company[] = [
             "Added WebEngage, Google Tag Manager, Clarity and Search Console so product decisions came from real data",
             "Built reusable components to cut third-party libraries, and reviewed code for interns and junior developers",
           ],
-          result: "Lighthouse score went from ~21 to 90+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 55%+.",
+          result: "Lighthouse score went from ~21 to 99+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 55%+.",
         },
         features: [
           "Built from scratch for web and mobile site (m-Site)",
