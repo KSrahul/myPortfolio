@@ -270,7 +270,7 @@ export const experience: Company[] = [
     ],
     stats: [
       { value: "55%+", label: "More bookings" },
-      { value: "~21 → 99+", label: "Lighthouse score", target: "performance" },
+      { value: "~21 → 96+", label: "Lighthouse score", target: "performance" },
       { value: "4", label: "Platforms delivered", target: "projects" },
     ],
     projects: [
@@ -299,7 +299,7 @@ export const experience: Company[] = [
             "Added WebEngage, Google Tag Manager, Clarity and Search Console so product decisions came from real data",
             "Built reusable components to cut third-party libraries, and reviewed code for interns and junior developers",
           ],
-          result: "Lighthouse score went from ~21 to 99+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 55%+.",
+          result: "Lighthouse score went from ~21 to 96+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 55%+.",
         },
         features: [
           "Built from scratch for web and mobile site (m-Site)",
@@ -434,7 +434,7 @@ export const experience: Company[] = [
         group: "EazyDiner",
         status: "Live",
         points: [
-          "After the migration, pages load much faster on both mobile and desktop, with the Lighthouse score up from ~21 to 99+",
+          "After the migration, pages load much faster on both mobile and desktop, with the Lighthouse score up from ~21 to 96+",
           "Faster pages and better SEO increased search visibility and lifted website bookings by 55%+",
           "Diners in India and Dubai pay online through JusPay and Telr, on both the website and the mobile site",
           "Marketing and SEO teams guide decisions with WebEngage, Clarity and Search Console data on users and traffic",
@@ -469,7 +469,7 @@ export const experience: Company[] = [
         ],
       },
     ],
-    performance: { score: 99, label: "Lighthouse score up from ~21 to 99+", points: ["Better search visibility", "Schema, meta tags, CSP and HSTS added"], after: "/projects/eazydiner/eazydiner-lighthouse.png", afterLabel: "Lighthouse · Home page", gallery: [{ src: "/projects/eazydiner/eazydiner-lighthouse-listing.png", label: "Lighthouse · Restaurant listing" }, { src: "/projects/eazydiner/eazydiner-lighthouse-restaurant.png", label: "Lighthouse · Restaurant page" }] },
+    performance: { score: 96, label: "Lighthouse score up from ~21 to 96+", points: ["Better search visibility", "Schema, meta tags, CSP and HSTS added"], after: "/projects/eazydiner/eazydiner-lighthouse.png", afterLabel: "Lighthouse · Home page", gallery: [{ src: "/projects/eazydiner/eazydiner-lighthouse-listing.png", label: "Lighthouse · Restaurant listing" }, { src: "/projects/eazydiner/eazydiner-lighthouse-restaurant.png", label: "Lighthouse · Restaurant page" }] },
 
   },
   {
