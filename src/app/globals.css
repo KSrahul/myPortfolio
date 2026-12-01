@@ -17,6 +17,8 @@
   --photo-ring-glow: rgba(124, 77, 255, 0.45);
   /* Cards need no shadow on the dark background. */
   --card-shadow: none;
+  /* Green words like "Live" and "Open to opportunities". */
+  --green-text: #22c58b;
   color-scheme: dark;
 }
 
@@ -36,6 +38,8 @@
   --photo-ring-glow: rgba(124, 77, 255, 0.25);
   /* A soft shadow lifts the white cards off the light grey page. */
   --card-shadow: 0 1px 2px rgba(21, 22, 43, 0.04), 0 8px 24px rgba(21, 22, 43, 0.06);
+  /* A darker green, as the bright one is too faint to read on white. */
+  --green-text: #0b7a50;
   color-scheme: light;
 }
 
