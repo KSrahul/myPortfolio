@@ -15,6 +15,8 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   const [playing, setPlaying] = useState(false);
   // Whether the started recording is paused (it shows the play icon then).
   const [paused, setPaused] = useState(false);
+  // Whether the box is in full screen, where the recording shows its controls.
+  const [fullScreen, setFullScreen] = useState(false);
 
   const slides: Slide[] = [];
   if (video) slides.push({ type: "video" });
@@ -65,15 +67,23 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   return (
     // tabIndex -1 lets a click anywhere in the box give it the focus, so the
     // arrow keys work, without adding an extra stop when tabbing.
-    <div className={styles.slider} tabIndex={-1} onKeyDown={handleKeys} style={ratio ? ({ "--ratio": ratio } as React.CSSProperties) : undefined}>
+    // The box notes when it goes in or out of full screen, also when Esc is
+    // pressed, so the recording's controls show only in full screen.
+    <div
+      className={styles.slider}
+      tabIndex={-1}
+      onKeyDown={handleKeys}
+      ref={(element) => { if (element) element.onfullscreenchange = () => setFullScreen(document.fullscreenElement === element); }}
+      style={ratio ? ({ "--ratio": ratio } as React.CSSProperties) : undefined}>
       <div className={styles.sliderTrack} style={{ "--index": index } as React.CSSProperties}>
         {slides.map((slide, i) => (
           <div key={i} className={styles.slide}>
             {slide.type === "video" ? (
               playing && i === index ? (
-                // No controls bar: clicking the recording pauses it and shows
-                // the play icon; clicking again carries on. The play icon lets
-                // clicks pass through to the recording.
+                // In the box there's no controls bar: clicking the recording
+                // pauses it and shows the play icon; clicking again carries on.
+                // In full screen the usual controls show (play, progress bar,
+                // time, sound), and they handle clicks themselves.
                 <>
                   <video
                     className={`${styles.slideMedia} ${styles.playingVideo}`}
@@ -81,14 +91,15 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
                     poster={poster}
                     autoPlay
                     playsInline
+                    controls={fullScreen}
                     tabIndex={0}
                     aria-label={`${name} recording, ${paused ? "paused" : "playing"}. Press to ${paused ? "play" : "pause"}.`}
-                    onClick={(e) => togglePlay(e.currentTarget)}
+                    onClick={(e) => { if (!fullScreen) togglePlay(e.currentTarget); }}
                     onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlay(e.currentTarget); } }}
                     onPlay={() => setPaused(false)}
                     onPause={() => setPaused(true)}
                   />
-                  {paused && <span className={`${styles.playCircle} ${styles.pausedIcon}`} aria-hidden><PlayIcon /></span>}
+                  {paused && !fullScreen && <span className={`${styles.playCircle} ${styles.pausedIcon}`} aria-hidden><PlayIcon /></span>}
                 </>
               ) : (
                 // The recording's first frame (when given) sits behind the play

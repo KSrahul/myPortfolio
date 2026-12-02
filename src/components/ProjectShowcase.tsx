@@ -19,7 +19,6 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
   const project = projects[index];
   if (!project) return null;
   const links = project.links ?? [];
-  const name = `${String(index + 1).padStart(2, "0")}. ${project.name}`;
 
   return (
     <section id="projects" className={`section ${styles.companySection} ${styles.scrollTarget}`}>
@@ -50,50 +49,70 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
         <div className={styles.featured}>
           {/* A project with no pictures but several live sites shows a box
               with a "View Projects" button that opens the list of sites. */}
-          {!project.video && !project.image && !project.gallery && links.length > 1 ? (
-            <div className={`${styles.media} ${styles.mediaPlaceholder} ${styles.sitesBox}`}>
-              <strong className={styles.sitesCount}>{links.length}</strong>
-              <span className="text-muted">brand websites</span>
-              <button type="button" className="btn btn-fill" onClick={() => setSitesOpen(true)}>
-                View Projects <span className={styles.companyNameArrow}><ArrowIcon /></span>
-              </button>
-            </div>
-          ) : (
-            <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} ratio={project.mediaRatio} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
-          )}
-          <div className={styles.featuredInfo}>
-            {/* The name on the left and the Case Study button on the right, on one line. */}
-            <div className={`${styles.featuredHead} flex items-center justify-between gap-12`}>
-              {/* With a live site, the name is a link with a small arrow beside it.
-                  With more than one site, it opens a popup listing them. */}
-              <h3 className={styles.featuredTitle}>
-                {links.length === 1 ? (
-                  <a href={links[0].url} target="_blank" rel="noopener noreferrer" title={links[0].label} className={styles.companyNameLink}>
-                    {name} <span className={styles.companyNameArrow}><ArrowIcon /></span>
-                  </a>
-                ) : links.length > 1 ? (
-                  <button type="button" className={`${styles.companyNameLink} ${styles.titleButton}`} onClick={() => setSitesOpen(true)}>
-                    {name} <span className={styles.companyNameArrow}><ArrowIcon /></span>
+          {/* The screen sits inside a drawn laptop: a dark frame with a camera
+              dot on top, and the thin base below. */}
+          <div className={styles.laptop}>
+            <div className={styles.laptopScreen}>
+              {!project.video && !project.image && !project.gallery && links.length > 1 ? (
+                <div className={`${styles.media} ${styles.mediaPlaceholder} ${styles.sitesBox}`}>
+                  <strong className={styles.sitesCount}>{links.length}</strong>
+                  <span className="text-muted">brand websites</span>
+                  <button type="button" className="btn btn-fill" onClick={() => setSitesOpen(true)}>
+                    View Projects <span className={styles.companyNameArrow}><ArrowIcon /></span>
                   </button>
-                ) : name}
-              </h3>
-              {project.caseStudy && <button type="button" className={styles.softBtn} onClick={() => setCaseStudyOpen(true)}><DocIcon /> Case Study</button>}
+                </div>
+              ) : (
+                <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} ratio={project.mediaRatio} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
+              )}
             </div>
-            {project.demoUrl && (
-              <div className={`${styles.featuredButtons} flex gap-8`}>
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-outline ${styles.smallBtn}`}>Watch Demo <PlayIcon /></a>
-              </div>
-            )}
-            <p className={`${styles.cardText} text-muted`}>{project.title}</p>
-            <ul className={styles.checkList}>
-              {/* Keyed by position: the text can repeat. */}
-              {project.features.map((feature, i) => <li key={i} className="flex items-center gap-8"><CheckIcon /> {feature}</li>)}
-            </ul>
-            {project.stack.length > 0 && (
-              <div className={`${styles.chips} ${styles.stackChips}`}>
-                {project.stack.map((item, i) => <span key={i} className={styles.chip}>{item}</span>)}
-              </div>
-            )}
+            <div className={styles.laptopBase} aria-hidden />
+          </div>
+          {/* Every project's text sits in the same spot, with only the picked one
+              showing. The column is then as tall as the longest text, so the
+              page below doesn't move when another tab is picked. The hidden
+              ones can't be clicked or reached with the keyboard. */}
+          <div className={styles.infoStack}>
+            {projects.map((item, i) => {
+              const active = item.id === project.id;
+              const itemLinks = item.links ?? [];
+              const itemName = `${String(i + 1).padStart(2, "0")}. ${item.name}`;
+              return (
+                <div key={item.id} className={`${styles.featuredInfo} ${active ? "" : styles.infoHidden}`} aria-hidden={!active} inert={!active}>
+                  {/* The name on the left and the Case Study button on the right, on one line. */}
+                  <div className={`${styles.featuredHead} flex items-center justify-between gap-12`}>
+                    {/* With a live site, the name is a link with a small arrow beside it.
+                        With more than one site, it opens a popup listing them. */}
+                    <h3 className={styles.featuredTitle}>
+                      {itemLinks.length === 1 ? (
+                        <a href={itemLinks[0].url} target="_blank" rel="noopener noreferrer" title={itemLinks[0].label} className={styles.companyNameLink}>
+                          {itemName} <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                        </a>
+                      ) : itemLinks.length > 1 ? (
+                        <button type="button" className={`${styles.companyNameLink} ${styles.titleButton}`} onClick={() => setSitesOpen(true)}>
+                          {itemName} <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                        </button>
+                      ) : itemName}
+                    </h3>
+                    {item.caseStudy && <button type="button" className={styles.softBtn} onClick={() => setCaseStudyOpen(true)}><DocIcon /> Case Study</button>}
+                  </div>
+                  {item.demoUrl && (
+                    <div className={`${styles.featuredButtons} flex gap-8`}>
+                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-outline ${styles.smallBtn}`}>Watch Demo <PlayIcon /></a>
+                    </div>
+                  )}
+                  <p className={`${styles.cardText} text-muted`}>{item.title}</p>
+                  <ul className={styles.checkList}>
+                    {/* Keyed by position: the text can repeat. */}
+                    {item.features.map((feature, f) => <li key={f} className="flex items-center gap-8"><CheckIcon /> {feature}</li>)}
+                  </ul>
+                  {item.stack.length > 0 && (
+                    <div className={`${styles.chips} ${styles.stackChips}`}>
+                      {item.stack.map((chip, c) => <span key={c} className={styles.chip}>{chip}</span>)}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

@@ -140,7 +140,13 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
                     ))}
                   </ul>
                 </div>
-                <MediaSlider before={job.performance.before} after={job.performance.after} afterLabel={job.performance.afterLabel} gallery={job.performance.gallery} video={job.performance.video} name="Page speed" emptyText="Lighthouse screenshots coming soon" />
+                {/* The Lighthouse reports on the same drawn laptop as Featured Projects. */}
+                <div className={`${styles.laptop} ${styles.speedLaptop}`}>
+                  <div className={styles.laptopScreen}>
+                    <MediaSlider before={job.performance.before} after={job.performance.after} afterLabel={job.performance.afterLabel} gallery={job.performance.gallery} video={job.performance.video} name="Page speed" emptyText="Lighthouse screenshots coming soon" />
+                  </div>
+                  <div className={styles.laptopBase} aria-hidden />
+                </div>
               </div>
             </div>
           )}

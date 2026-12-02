@@ -98,12 +98,12 @@ export const experience: Company[] = [
           "Promotions, ads, reports and performance.",
           "In-app notifications, and support to raise and track queries.",
         ],
-        stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Context API", "Ant Design", "Recharts", "SSR / SSG / CSR / RSC"],
+        stack: ["React", "Next.js", "TypeScript", "TanStack Virtual", "Context API", "SSR / SSG / CSR / RSC", "Ant Design", "Recharts"],
         // A screen recording of the seller panel, shown with test data.
-        video: "/projects/snapdeal/seller-panel-v2.mp4",
-        poster: "/projects/snapdeal/seller-panel-cover.jpg",
+        video: "/projects/snapdeal/seller-panel-v3.mp4",
+        poster: "/projects/snapdeal/seller-panel-cover-v3.jpg",
         // The recording is a little wider than 16:9, so the box takes its shape.
-        mediaRatio: "3456 / 1760",
+        mediaRatio: "3456 / 1812",
         // After the recording: the panel's pages, all with test data. Full
         // pages scroll inside the box.
         gallery: [
@@ -144,8 +144,8 @@ export const experience: Company[] = [
           ],
           result: "More individual sellers use the platform, and they run their operations on their own. Sellers happily adopted it, and now create campaigns, add payments to run them, track them and download reports on their own, on a faster, modern panel.",
         },
-        features: ["Campaign creation and management.", "KPI tracking: clicks, impressions, conversions, sales, spend and ROI.", "Razorpay payments."],
-        stack: ["React", "Next.js", "TypeScript", "TanStack Query", "Recharts", "TanStack Virtual", "Razorpay"],
+        features: ["Campaign creation and management.", "KPI tracking: clicks, impressions, conversions, sales, spend and ROI.", "Smooth product lists, even with thousands of products.", "Razorpay payments to top up the ad balance."],
+        stack: ["React", "Next.js", "TypeScript", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Razorpay", "SSR / SSG / CSR / RSC"],
         // A screen recording of the ads panel, shown with test data.
         video: "/projects/snapdeal/adtech.mp4",
         poster: "/projects/snapdeal/adtech-thumb.jpg",
@@ -180,7 +180,7 @@ export const experience: Company[] = [
           ],
           result: "The business team runs campaign operations on their own, with no manual work and no waiting on other teams.",
         },
-        features: ["New features built as micro-frontends.", "Inside the existing Ads Operations Portal.", "Less manual work for business teams, with campaign operations moved from manual to digital."],
+        features: ["New features built as micro-frontends.", "Inside the existing Ads Operations Portal.", "Bulk campaign creation and tracking in one place.", "Less manual work for business teams, with campaign operations moved from manual to digital."],
         stack: ["React", "Vite", "TypeScript", "Micro-frontends"],
         // The bulk campaign page inside the Ads Operations Portal. The
         // portal's totals and user name at the top right are hidden.
@@ -316,8 +316,10 @@ export const experience: Company[] = [
         // shown scrollable. Its Lighthouse reports are in the Page Speed
         // section further down, so they aren't repeated here.
         links: [{ label: "Visit site", url: "https://www.eazydiner.com" }],
-        video: "/projects/eazydiner/eazydiner-demo.mp4",
-        poster: "/projects/eazydiner/eazydiner-demo-poster.jpg",
+        video: "/projects/eazydiner/eazydiner-demo-v2.mp4",
+        poster: "/projects/eazydiner/eazydiner-cover-v2.jpg",
+        // The recording is a little taller than 16:9, so the box takes its shape.
+        mediaRatio: "3456 / 1904",
         image: "/projects/eazydiner/eazydiner-listing-full-page.jpg",
         imageLabel: "Restaurant listing",
         imageFullPage: true,
@@ -325,68 +327,6 @@ export const experience: Company[] = [
           { src: "/projects/eazydiner/eazydiner-restaurant-full-page.jpg", label: "Restaurant page", fullPage: true },
           { src: "/projects/eazydiner/eazydiner-prime-full-page.jpg", label: "Prime membership", fullPage: true },
         ],
-      },
-      {
-        id: "postcard",
-        name: "Postcard Resorts",
-        title: "A platform for existing high-profile customers to book hotels online.",
-        caseStudy: {
-          challenge: "A static site on a PHP, Laravel and jQuery monolith, set up by the backend team. EazyDiner's premium customers had asked for a way to book hotels online.",
-          problems: [
-            "Premium customers had no way to book hotels online.",
-            "Every booking was a manual request to the company.",
-          ],
-          challenges: [
-            "Deliver both the mobile site and the desktop site within 15 days.",
-            "Work within the existing monolithic architecture.",
-          ],
-          role: "Led the entire product, kept the same architecture and built the static site, working with product managers on bookings, UI/UX teams on designs and backend teams on APIs.",
-          decisions: [
-            "Built on the same project the backend team had set up, instead of starting a new one.",
-            "Kept the frontend tied to that project, since the site was only for a limited group of premium customers.",
-          ],
-          result: "The site went live and was sent to each customer, who now book their hotels online on the mobile or desktop site, with no manual requests.",
-        },
-        features: ["Online hotel and resort bookings.", "Made for existing high-profile customers.", "Owned and delivered end to end."],
-        stack: [],
-        // A screen recording of postcardresorts.com, then the whole hotel page
-        // of The Postcard in the Durrung Tea Estate, shown scrollable.
-        links: [{ label: "Visit site", url: "https://www.postcardresorts.com" }],
-        video: "/projects/postcard/postcard-demo.mp4",
-        poster: "/projects/postcard/postcard-demo-poster.jpg",
-        image: "/projects/postcard/postcard-full-page.jpg",
-        imageLabel: "Hotel page",
-        imageFullPage: true,
-      },
-      {
-        id: "livetable",
-        name: "Livetable",
-        title: "A platform for restaurant owners to manage their business.",
-        caseStudy: {
-          challenge: "The site ran on a PHP, Laravel and jQuery monolith.",
-          problems: [
-            "Outdated designs and slow page loads.",
-            "Restaurant partners complained that the panel was very slow to load, and every operation took time.",
-          ],
-          challenges: [
-            "Migrate and revamp the entire platform in one go.",
-            "Keep the existing business logic, impact and revenue untouched.",
-            "Add messages and in-app notifications for partners' bookings and reservations.",
-          ],
-          role: "Led the entire platform, built it from scratch and migrated it on my own, working with product managers on bookings and reservations, UI/UX teams on designs and backend teams on APIs.",
-          decisions: [
-            "Moved to a standalone headless frontend on React and Next.js 12, talking to REST APIs.",
-            "Revamped the design along with the move.",
-          ],
-          result: "The platform was rebuilt as a headless frontend, and restaurant owners now do their daily operations faster and more often.",
-        },
-        features: ["Manage restaurant bookings in one place.", "Create and manage deals.", "Run daily operations from a single panel."],
-        stack: ["React", "Next.js"],
-        links: [{ label: "Visit site", url: "https://www.livetableapp.com/" }],
-        // The whole home page of livetableapp.com, shown scrollable.
-        image: "/projects/livetable/livetable-full-page.jpg",
-        imageLabel: "Home page",
-        imageFullPage: true,
       },
       {
         id: "white-label",
@@ -417,6 +357,9 @@ export const experience: Company[] = [
         ],
         // Full pages of the bank portals, shown scrollable.
         image: "/projects/white-label/white-label-axisbank-full-page.jpg",
+        // Same box shape as the EazyDiner and Postcard recordings, so the page
+        // doesn't move when switching tabs.
+        mediaRatio: "3456 / 1904",
         imageLabel: "Axis Bank",
         imageFullPage: true,
         gallery: [
@@ -425,6 +368,73 @@ export const experience: Company[] = [
           { src: "/projects/white-label/white-label-indusind-full-page.jpg", label: "IndusInd Bank", fullPage: true },
           { src: "/projects/white-label/white-label-indusind-dining-voucher-full-page.jpg", label: "IndusInd dining voucher", fullPage: true },
         ],
+      },
+      {
+        id: "livetable",
+        name: "Livetable",
+        title: "A platform for restaurant owners to manage their business.",
+        caseStudy: {
+          challenge: "The site ran on a PHP, Laravel and jQuery monolith.",
+          problems: [
+            "Outdated designs and slow page loads.",
+            "Restaurant partners complained that the panel was very slow to load, and every operation took time.",
+          ],
+          challenges: [
+            "Migrate and revamp the entire platform in one go.",
+            "Keep the existing business logic, impact and revenue untouched.",
+            "Add messages and in-app notifications for partners' bookings and reservations.",
+          ],
+          role: "Led the entire platform, built it from scratch and migrated it on my own, working with product managers on bookings and reservations, UI/UX teams on designs and backend teams on APIs.",
+          decisions: [
+            "Moved to a standalone headless frontend on React and Next.js 12, talking to REST APIs.",
+            "Revamped the design along with the move.",
+          ],
+          result: "The platform was rebuilt as a headless frontend, and restaurant owners now do their daily operations faster and more often.",
+        },
+        features: ["Manage restaurant bookings in one place.", "Create and manage deals.", "Run daily operations from a single panel."],
+        stack: ["React", "Next.js"],
+        links: [{ label: "Visit site", url: "https://www.livetableapp.com/" }],
+        // The whole home page of livetableapp.com, shown scrollable.
+        image: "/projects/livetable/livetable-full-page.jpg",
+        // Same box shape as the EazyDiner and Postcard recordings, so the page
+        // doesn't move when switching tabs.
+        mediaRatio: "3456 / 1904",
+        imageLabel: "Home page",
+        imageFullPage: true,
+      },
+      {
+        id: "postcard",
+        name: "Postcard Resorts",
+        title: "A platform for existing high-profile customers to book hotels online.",
+        caseStudy: {
+          challenge: "A static site on a PHP, Laravel and jQuery monolith, set up by the backend team. EazyDiner's premium customers had asked for a way to book hotels online.",
+          problems: [
+            "Premium customers had no way to book hotels online.",
+            "Every booking was a manual request to the company.",
+          ],
+          challenges: [
+            "Deliver both the mobile site and the desktop site within 15 days.",
+            "Work within the existing monolithic architecture.",
+          ],
+          role: "Led the entire product, kept the same architecture and built the static site, working with product managers on bookings, UI/UX teams on designs and backend teams on APIs.",
+          decisions: [
+            "Built on the same project the backend team had set up, instead of starting a new one.",
+            "Kept the frontend tied to that project, since the site was only for a limited group of premium customers.",
+          ],
+          result: "The site went live and was sent to each customer, who now book their hotels online on the mobile or desktop site, with no manual requests.",
+        },
+        features: ["Online hotel and resort bookings.", "Made for existing high-profile customers.", "Owned and delivered end to end."],
+        stack: ["PHP", "Laravel", "jQuery", "Vue.js"],
+        // A screen recording of postcardresorts.com, then the whole hotel page
+        // of The Postcard in the Durrung Tea Estate, shown scrollable.
+        links: [{ label: "Visit site", url: "https://www.postcardresorts.com" }],
+        video: "/projects/postcard/postcard-demo-v2.mp4",
+        poster: "/projects/postcard/postcard-cover-v2.jpg",
+        // The recording is a little taller than 16:9, so the box takes its shape.
+        mediaRatio: "3456 / 1904",
+        image: "/projects/postcard/postcard-full-page.jpg",
+        imageLabel: "Hotel page",
+        imageFullPage: true,
       },
     ],
     architecture: [
@@ -556,7 +566,7 @@ export const experience: Company[] = [
 
 // Skills, grouped.
 export const skills = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "jQuery", "Ant Design", "Recharts", "TanStack Query", "TanStack Virtual", "Context API", "Jest"] },
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "jQuery", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Jest"] },
   { group: "Architecture & Performance", items: ["Headless architecture", "Micro-frontends", "REST API integration", "SSR / SSG / RSC / CSR", "Core Web Vitals", "Lighthouse"] },
   { group: "Frontend Security", items: ["HSTS", "CSP", "Clickjacking protection", "HttpOnly and secure cookies", "XSS prevention"] },
   { group: "Analytics", items: ["WebEngage", "Microsoft Clarity", "Google Search Console", "Google Tag Manager"] },

@@ -1,6 +1,7 @@
-/* Colours used across the site. Dark is the default: a dark navy background
-   with purple accents. The light set below takes over when the visitor picks
-   it with the theme switch in the top bar. */
+/* Colours used across the site. These are the dark set: a dark navy
+   background with purple accents. The page opens in light mode (data-theme
+   "light" on <html>, see layout.tsx), so the light set below shows unless the
+   visitor picks dark with the theme switch in the top bar. */
 :root {
   --bg: #070815;
   --surface: #11132a;
@@ -142,7 +143,7 @@ a {
 
 /* Section headings */
 .section {
-  padding: 72px 0 0;
+  padding: 70px 0 0;
 }
 
 .footer {

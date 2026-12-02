@@ -135,7 +135,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 72px 0 0;
+  padding: 54px 0 0;
 }
 
 .heroInner {
@@ -728,14 +728,30 @@
   }
 }
 
+/* The laptop takes the wider side of the row, so the screen inside it is big
+   enough to read. */
 .featured {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1.6fr 1fr;
   gap: 32px;
   margin-top: 40px;
 }
 
 /* The text beside the project picture starts at the top, a little below its edge. */
+/* Every project's text in one spot, stacked on top of each other, so the
+   column is always as tall as the longest one. Only the picked one shows. */
+.infoStack {
+  display: grid;
+}
+
+.infoStack>* {
+  grid-area: 1 / 1;
+}
+
+.infoHidden {
+  visibility: hidden;
+}
+
 .featuredInfo {
   margin-top: 20px;
 }
@@ -851,6 +867,98 @@
   background: var(--surface);
 }
 
+/* The drawn MacBook around a project's screen. Dark mode uses Space Grey
+   metal, so it stands out from the navy page; light mode uses Silver. */
+.laptop {
+  --metal-edge: #5b5e69;
+  --metal-light: #6e717c;
+  --metal-mid: #4a4c56;
+  --metal-dark: #2e3037;
+  align-self: start;
+  padding: 0 4%;
+}
+
+:global([data-theme="light"]) .laptop {
+  --metal-edge: #b8bbc5;
+  --metal-light: #eceef2;
+  --metal-mid: #c9ccd4;
+  --metal-dark: #9a9daa;
+}
+
+/* The lid: a thin metal edge around a black glass frame, with a soft purple
+   glow behind it so it lifts off the dark page. */
+.laptopScreen {
+  position: relative;
+  padding: 2.6% 1.6% 1.6%;
+  border-radius: 20px 20px 8px 8px;
+  background: #050507;
+  box-shadow:
+    0 0 0 2px var(--metal-edge),
+    0 0 0 3px rgba(0, 0, 0, 0.35),
+    0 30px 60px -28px rgba(0, 0, 0, 0.7),
+    0 0 60px -10px rgba(124, 77, 255, 0.18);
+}
+
+/* The camera notch at the top middle of the frame, with the lens inside it. */
+.laptopScreen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 13%;
+  height: 2.6%;
+  min-height: 9px;
+  transform: translateX(-50%);
+  border-radius: 0 0 8px 8px;
+  background: #050507;
+  z-index: 3;
+}
+
+.laptopScreen::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3b4a6b, #101218 70%);
+  z-index: 4;
+}
+
+/* Inside the frame the picture box loses its own border and rounding, so it
+   looks like the laptop's screen. Full screen still uses the whole box. */
+.laptopScreen .slider,
+.laptopScreen .media {
+  border: none;
+  border-radius: 4px;
+}
+
+/* The base: a dark hinge line, then the metal body a little wider than the
+   lid, with rounded front corners and the thumb notch in the middle. */
+.laptopBase {
+  position: relative;
+  height: 16px;
+  margin: 0 -4.5%;
+  border-top: 3px solid var(--metal-dark);
+  border-radius: 2px 2px 18px 18px / 2px 2px 12px 12px;
+  background: linear-gradient(var(--metal-light), var(--metal-mid) 55%, var(--metal-dark));
+  box-shadow: 0 16px 24px -12px rgba(0, 0, 0, 0.7);
+}
+
+.laptopBase::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 17%;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(var(--metal-dark), var(--metal-mid));
+}
+
 .sliderTrack {
   display: flex;
   transform: translateX(calc(var(--index) * -100%));
@@ -901,6 +1009,8 @@
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 6px rgba(124, 77, 255, 0.2);
+  /* The triangle is always white, also on a paused recording. */
+  color: #fff;
   transition: transform 0.2s ease;
 }
 
@@ -913,19 +1023,50 @@
   transform: scale(1.08);
 }
 
+/* Two purple rings keep spreading out from the play button and fading, one
+   after the other, like ripples, so it's clear the video can be played. */
+.playButton .playCircle::before,
+.playButton .playCircle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: playRipple 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+.playButton .playCircle::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes playRipple {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .playButton .playCircle::before,
+  .playButton .playCircle::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* The still picture behind the play button. Like the recording, it shows
-   whole, never cut at the edges, and dims a little so the play button stands
-   out. */
+   whole, never cut at the edges, at full brightness. */
 .posterImage {
   object-fit: contain;
   object-position: top;
   background: #fff;
-  filter: brightness(0.75);
-  transition: filter 0.2s ease;
-}
-
-.playButton:hover .posterImage {
-  filter: brightness(0.9);
 }
 
 /* Keep the play button above the picture. */
@@ -1007,6 +1148,24 @@
 .sliderArrow:hover,
 .fullScreenButton:hover {
   background: var(--accent);
+}
+
+/* In Page Speed the Lighthouse reports are mostly black, so the buttons are
+   white circles with a dark icon and a soft shadow there, to stand out. They
+   turn purple on hover. */
+.speedLaptop .sliderArrow,
+.speedLaptop .fullScreenButton {
+  background: rgba(255, 255, 255, 0.95);
+  color: #15162b;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.speedLaptop .sliderArrow:hover,
+.speedLaptop .fullScreenButton:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: scale(1.08);
 }
 
 .sliderArrow {
@@ -1115,11 +1274,20 @@
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--bg);
+  /* A thin purple strip along the top edge gives each card a touch of colour. */
+  box-shadow: inset 0 3px 0 var(--accent);
   transition: border-color 0.2s ease;
 }
 
 .impactCard:hover {
   border-color: var(--accent);
+}
+
+/* In light mode the impact cards are white with a soft shadow, so they stand
+   apart from the lavender build steps above them. */
+:global([data-theme="light"]) .impactCard {
+  background: #fff;
+  box-shadow: inset 0 3px 0 var(--accent), 0 1px 2px rgba(21, 22, 43, 0.04), 0 6px 18px rgba(21, 22, 43, 0.06);
 }
 
 /* The big card around the impact cards doesn't light up or lift on hover, so
@@ -1230,7 +1398,7 @@
   flex-shrink: 0;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--green-text);
 }
