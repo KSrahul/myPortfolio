@@ -120,6 +120,17 @@
   display: block;
 }
 
+/* Your photo: the dark-background one in dark mode, the light one in light
+   mode, so it suits the page either way. */
+.photoLight,
+:global([data-theme="light"]) .photoDark {
+  display: none;
+}
+
+:global([data-theme="light"]) .photoLight {
+  display: block;
+}
+
 /* Hero */
 .hero {
   position: relative;

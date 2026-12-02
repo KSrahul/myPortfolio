@@ -15,7 +15,9 @@ export default function ContactDetails() {
   return (
     <>
       <div className={styles.contactProfile}>
-        <Image src={profile.photo} alt={profile.name} width={60} height={60} className={styles.contactPhoto} />
+        {/* The dark-background photo in dark mode, the light one in light mode. */}
+        <Image src={profile.photo} alt={profile.name} width={60} height={60} className={`${styles.contactPhoto} ${styles.photoDark}`} />
+        <Image src={profile.photoLight} alt={profile.name} width={60} height={60} className={`${styles.contactPhoto} ${styles.photoLight}`} />
         <div>
           <strong>{profile.name}</strong>
           <span className="text-muted">{profile.role} • {profile.years}</span>

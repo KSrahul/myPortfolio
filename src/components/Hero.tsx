@@ -28,7 +28,13 @@ export default function Hero() {
           {/* Your photo in the glowing circle, or your initials until one is set. */}
           <span className={styles.heroInitials}>
             {profile.photo
-              ? <Image src={profile.photo} alt={profile.name} width={280} height={280} priority className={styles.heroAvatar} />
+              ? (
+                // The dark-background photo in dark mode, the light one in light mode.
+                <>
+                  <Image src={profile.photo} alt={profile.name} width={280} height={280} priority className={`${styles.heroAvatar} ${styles.photoDark}`} />
+                  <Image src={profile.photoLight} alt={profile.name} width={280} height={280} className={`${styles.heroAvatar} ${styles.photoLight}`} />
+                </>
+              )
               : profile.initials}
           </span>
         </div>
