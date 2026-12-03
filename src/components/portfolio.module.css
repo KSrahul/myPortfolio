@@ -553,8 +553,15 @@
   font-size: 15px;
 }
 
+/* The role and the dates each stay whole on one line; if there isn't room,
+   the dates move to the next line instead of the role breaking. */
 .roleLine strong {
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.roleLine span {
+  white-space: nowrap;
 }
 
 .roleLine::after {

@@ -42,7 +42,8 @@ export const experience: Company[] = [
   {
     id: "snapdeal",
     company: "Snapdeal (AceVector)",
-    role: "Senior UI Engineer - Frontend",
+    role: "Senior Software Engineer - Frontend",
+    cardRole: "Senior Frontend Engineer",
     period: "Sep 2025 – Present",
     shortPeriod: "2025 – Present",
     industry: "E-commerce",
@@ -100,10 +101,10 @@ export const experience: Company[] = [
         ],
         stack: ["React", "Next.js", "TypeScript", "TanStack Virtual", "Context API", "SSR / SSG / CSR / RSC", "Ant Design", "Recharts"],
         // A screen recording of the seller panel, shown with test data.
-        video: "/projects/snapdeal/seller-panel-v3.mp4",
-        poster: "/projects/snapdeal/seller-panel-cover-v3.jpg",
+        video: "/projects/snapdeal/seller-panel-v5.mp4",
+        poster: "/projects/snapdeal/seller-panel-cover-v5.jpg",
         // The recording is a little wider than 16:9, so the box takes its shape.
-        mediaRatio: "3456 / 1812",
+        mediaRatio: "3456 / 1992",
         // After the recording: the panel's pages, all with test data. Full
         // pages scroll inside the box.
         gallery: [
@@ -591,6 +592,9 @@ export interface Company {
   role: string;
   period: string;
   shortPeriod: string;
+  // The role shown on the home page Experience card, when it should differ from
+  // the full official role shown on the company page. Optional.
+  cardRole?: string;
   // The kind of business, shown as a small pill on the right of the company name.
   industry: string;
   logo: string;
