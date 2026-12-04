@@ -28,6 +28,19 @@
   color: var(--accent-light);
 }
 
+/* The link of the page you are on: purple with a line under it. (Not bold,
+   as bold text is wider and would nudge the other links.) */
+.navLinks .navActive {
+  color: var(--accent-light);
+  /* text-decoration: underline 2px; */
+  text-underline-offset: 8px;
+}
+
+/* In the Experience list the picked company is just purple. */
+.navMenu .navActive {
+  text-decoration: none;
+}
+
 /* "Experience" opens its list of companies while hovered or focused. */
 .navDropdown {
   position: relative;
@@ -291,18 +304,99 @@
   line-height: 1.7;
 }
 
-/* Contact */
-.contactCard {
-  padding: 48px 24px;
-  text-align: center;
-  background: linear-gradient(135deg, rgba(124, 77, 255, 0.18), var(--surface));
+/* Contact page: the intro on the left and the card with the ways to reach
+   you on the right, both centred on each other's height. */
+.contactLayout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 56px;
+  padding-top: 24px;
 }
 
-/* The contact details on the Contact page: a centred panel with left-aligned text. */
-.contactPanel {
-  max-width: 520px;
-  margin: 32px auto 0;
-  text-align: left;
+.contactTitle {
+  margin-top: 20px;
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.12;
+  font-weight: 800;
+}
+
+.contactLead {
+  margin-top: 16px;
+  font-size: 17px;
+}
+
+/* The buttons sit a little below the photo, with no extra space under them. */
+.contactLayout .heroButtons {
+  margin: 28px 0 0;
+}
+
+.contactWaysCard {
+  padding: 28px;
+}
+
+.contactPlace {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .contactLayout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 0;
+  }
+}
+
+/* On a phone the card and its rows are a little tighter, so the email and
+   LinkedIn address fit on one line. */
+@media (max-width: 520px) {
+  .contactWaysCard {
+    padding: 20px 16px;
+  }
+
+  .contactWaysCard .contactRow {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .contactWaysCard .contactIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .contactWaysCard .contactText strong {
+    font-size: 14px;
+  }
+
+  /* The whole row can be tapped, so the arrow isn't needed here, and the
+     address gets its room. */
+  .contactWaysCard .contactArrow {
+    display: none;
+  }
+}
+
+/* The smallest phones (320px wide): a smaller icon and text, so the
+   addresses still fit on one line. */
+@media (max-width: 340px) {
+  .contactWaysCard {
+    padding: 20px 12px;
+  }
+
+  .contactWaysCard .contactRow {
+    padding: 10px;
+  }
+
+  .contactWaysCard .contactIcon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .contactWaysCard .contactText strong {
+    font-size: 13px;
+  }
 }
 
 /* Experience cards on the home and Experience pages: the whole card is a link. */
@@ -1621,7 +1715,7 @@
   .heroInitials {
     width: 200px;
     height: 200px;
-    margin-bottom: 0px;
+    margin-bottom: 30px;
     font-size: 64px;
   }
 

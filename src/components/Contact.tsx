@@ -1,17 +1,30 @@
-import ContactDetails from "@components/ContactDetails";
+import { ContactProfile, ContactWays } from "@components/ContactDetails";
+import { ArrowIcon, DownloadIcon } from "@components/Icons";
+import { contact, profile } from "@constant";
 import styles from "@components/portfolio.module.css";
-
-// The Contact page: a heading and the same contact details as the popup.
+// The Contact page, in two columns: on the left a heading, your photo and two
+// buttons; on the right a card with email, phone and LinkedIn. On a phone the
+// right card moves under the left side.
 export default function Contact() {
   return (
     <section className="section">
-      <div className="container">
-        <div className={`${styles.card} ${styles.contactCard}`}>
-          <h2 className="section-title">Let&apos;s build something together</h2>
-          <p className="section-subtitle">Open to frontend roles and interesting product work.</p>
-          <div className={styles.contactPanel}>
-            <ContactDetails />
+      <div className={`container ${styles.contactLayout}`}>
+        <div>
+          <span className={styles.heroTag}>Contact</span>
+          <h1 className={styles.contactTitle}>
+            Let&apos;s build something <span className={styles.heroHighlight}>together</span>
+          </h1>
+          <p className={`${styles.contactLead} text-muted`}>Open to Senior Frontend roles and interesting product work.</p>
+          <ContactProfile />
+          <div className={`${styles.heroButtons} flex gap-12`}>
+            <a href={`mailto:${contact.email}`} className="btn btn-fill">Email Me <ArrowIcon /></a>
+            <a href={profile.resumeUrl} download className="btn btn-outline">Download Resume <DownloadIcon /></a>
           </div>
+        </div>
+        <div className={`${styles.card} ${styles.contactWaysCard}`}>
+          <h2 className={styles.cardTitle}>Ways to reach me</h2>
+          <ContactWays />
+          <p className={`${styles.contactPlace} text-muted`}>Based in {profile.location}</p>
         </div>
       </div>
     </section>

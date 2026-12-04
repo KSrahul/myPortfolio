@@ -6,6 +6,8 @@ export const profile = {
   initials: "RA",
   role: "Senior Frontend Engineer",
   years: "9+ Years",
+  // Where you live, shown on the Contact page.
+  location: "Gurgaon, India",
   headline: "Building Scalable",
   headlineHighlight: "Web Experiences",
   stack: "React | Next.js 16 | Headless Frontend Architecture",
