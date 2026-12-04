@@ -1203,7 +1203,16 @@
   outline: none;
 }
 
-.slider:fullscreen {
+/* .sliderCover is the iPhone stand-in for full screen: the box itself covers
+   the whole screen, above everything else, and looks the same. */
+.sliderCover {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+.slider:fullscreen,
+.sliderCover {
   display: flex;
   align-items: center;
   border: none;
@@ -1211,21 +1220,38 @@
   background: #000;
 }
 
-.slider:fullscreen .sliderTrack {
+.slider:fullscreen .sliderTrack,
+.sliderCover .sliderTrack {
   width: 100%;
 }
 
-.slider:fullscreen .slide {
+.slider:fullscreen .slide,
+.sliderCover .slide {
   aspect-ratio: auto;
   height: 100vh;
+}
+
+/* On iPhone, the height you can actually see, between Safari's bars. */
+.sliderCover .slide {
+  height: 100dvh;
 }
 
 /* In full screen a picture or recording shows whole, in the middle of the
    screen, with black around it. */
 .slider:fullscreen .slideMedia,
-.slider:fullscreen .playingVideo {
+.sliderCover .slideMedia,
+.slider:fullscreen .playingVideo,
+.sliderCover .playingVideo,
+.slider:fullscreen .posterImage,
+.sliderCover .posterImage {
   object-fit: contain;
   object-position: center;
+  background: #000;
+}
+
+/* Before the recording is played, its still sits on black too. */
+.slider:fullscreen .playButton,
+.sliderCover .playButton {
   background: #000;
 }
 
@@ -1234,13 +1260,15 @@
    (only a little taller than the box) grows until it fills the screen's
    height, and sits in the middle, so it isn't left small at the top.
    --page-ratio is the picture's width / height, set when it loads. */
-.slider:fullscreen .pageScroll {
+.slider:fullscreen .pageScroll,
+.sliderCover .pageScroll {
   display: flex;
   flex-direction: column;
   background: #000;
 }
 
-.slider:fullscreen .pageImage {
+.slider:fullscreen .pageImage,
+.sliderCover .pageImage {
   width: min(100%, max(1100px, 100vh * var(--page-ratio, 0)));
   max-width: none;
   margin: auto;
@@ -1501,10 +1529,85 @@
   color: #2b1a6b;
 }
 
+/* The menu button and its popup, for phones and tablets. The button only
+   shows when the top menu links are hidden. */
+.menuButton {
+  display: none;
+}
+
+.menuButton:hover {
+  transform: none;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.mobileLink {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mobileLink:hover {
+  background: var(--surface-light);
+}
+
+.mobileLinkActive {
+  color: var(--accent-light);
+}
+
+/* The company pages under "Experience", in a soft box: a small logo, the
+   name, and the years under it. */
+.mobileCompanies {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0 0 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-light);
+}
+
+.mobileCompany {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mobileCompany:hover {
+  background: var(--surface);
+}
+
+.mobileCompany img {
+  width: 28px;
+  height: 28px;
+}
+
+.mobileCompanyYears {
+  display: block;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 /* Smaller screens: hide the menu links and stack the columns. */
 @media (max-width: 900px) {
   .navLinks {
     display: none;
+  }
+
+  .menuButton {
+    display: flex;
   }
 
   .heroInner {
@@ -1518,8 +1621,12 @@
   .heroInitials {
     width: 200px;
     height: 200px;
-    margin-bottom: 40px;
+    margin-bottom: 0px;
     font-size: 64px;
+  }
+
+  .hero {
+    padding: 28px 0 0;
   }
 
   .heroButtons {
@@ -1539,6 +1646,37 @@
 @media (max-width: 520px) {
   .navName {
     display: none;
+  }
+
+  /* On a phone the resume button is just the download icon in a circle, the
+     same size as the light / dark switch beside it. */
+  .navResume {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .navResumeText {
+    display: none;
+  }
+
+  /* A little less room around the Experience cards and their role pill, so
+     "Senior Frontend Engineer • 2025 – Present" fits on one line on small phones. */
+  .journeyCard {
+    padding: 20px;
+  }
+
+  .journeyCard .roleTag {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  /* The two hero buttons stack and stretch to the same width. */
+  .heroButtons>* {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 
@@ -1646,6 +1784,29 @@
   from {
     opacity: 0;
     transform: translateY(60vh);
+  }
+}
+
+/* The side panel (the phone menu): it fills the height of the screen on the
+   right, with square corners on the screen edge, and slides in from the right. */
+.modalBackdropSide {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.modalSide {
+  width: min(320px, 85vw);
+  height: 100%;
+  max-height: none;
+  padding: 20px 16px;
+  border-radius: 16px 0 0 16px;
+  border-right: none;
+  animation: modalSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalSlide {
+  from {
+    transform: translateX(100%);
   }
 }
 

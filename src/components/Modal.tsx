@@ -6,12 +6,13 @@ import styles from "@components/portfolio.module.css";
 // A popup in the middle of the screen, over a dark blurred page. Click outside,
 // press Esc or use the close button to shut it. Only render it while it is
 // open, since it needs the page to exist.
-export default function Modal({ title, onClose, narrow = false, children }: { title: string; onClose: () => void; narrow?: boolean; children: React.ReactNode }) {
+// With "side", it is a full-height panel that slides in from the right edge instead.
+export default function Modal({ title, onClose, narrow = false, side = false, children }: { title: string; onClose: () => void; narrow?: boolean; side?: boolean; children: React.ReactNode }) {
   return createPortal(
-    <div className={styles.modalBackdrop} onClick={onClose}>
+    <div className={`${styles.modalBackdrop} ${side ? styles.modalBackdropSide : ""}`} onClick={onClose}>
       {/* Focus moves into the popup when it opens, so Esc works straight away. */}
       <div
-        className={`${styles.modal} ${narrow ? styles.modalNarrow : ""}`}
+        className={`${styles.modal} ${narrow ? styles.modalNarrow : ""} ${side ? styles.modalSide : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

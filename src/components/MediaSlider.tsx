@@ -17,6 +17,10 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   const [paused, setPaused] = useState(false);
   // Whether the box is in full screen, where the recording shows its controls.
   const [fullScreen, setFullScreen] = useState(false);
+  // iPhone Safari can't put a box in full screen, so there the box covers the
+  // screen itself instead.
+  const [covering, setCovering] = useState(false);
+  const isFull = fullScreen || covering;
 
   const slides: Slide[] = [];
   if (video) slides.push({ type: "video" });
@@ -45,7 +49,8 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   // The ← and → keys go to the previous and next slide, once the box has been
   // clicked or is in full screen.
   function handleKeys(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "ArrowLeft" && index > 0) goTo(index - 1);
+    if (event.key === "Escape" && covering) setCovering(false);
+    else if (event.key === "ArrowLeft" && index > 0) goTo(index - 1);
     else if (event.key === "ArrowRight" && index < slides.length - 1) goTo(index + 1);
     else return;
     event.preventDefault();
@@ -58,10 +63,14 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
     goTo(next);
   }
 
-  // Full screen for the whole box, or back out of it.
+  // Full screen for the whole box, or back out of it. Where the browser can't
+  // do it (iPhone Safari), the box covers the screen instead.
   function toggleFullScreen(event: React.MouseEvent<HTMLButtonElement>) {
+    const box = event.currentTarget.parentElement;
     if (document.fullscreenElement) document.exitFullscreen();
-    else event.currentTarget.parentElement?.requestFullscreen();
+    else if (covering) setCovering(false);
+    else if (box?.requestFullscreen) box.requestFullscreen();
+    else setCovering(true);
   }
 
   return (
@@ -70,7 +79,7 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
     // The box notes when it goes in or out of full screen, also when Esc is
     // pressed, so the recording's controls show only in full screen.
     <div
-      className={styles.slider}
+      className={`${styles.slider} ${covering ? styles.sliderCover : ""}`}
       tabIndex={-1}
       onKeyDown={handleKeys}
       ref={(element) => { if (element) element.onfullscreenchange = () => setFullScreen(document.fullscreenElement === element); }}
@@ -91,15 +100,15 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
                     poster={poster}
                     autoPlay
                     playsInline
-                    controls={fullScreen}
+                    controls={isFull}
                     tabIndex={0}
                     aria-label={`${name} recording, ${paused ? "paused" : "playing"}. Press to ${paused ? "play" : "pause"}.`}
-                    onClick={(e) => { if (!fullScreen) togglePlay(e.currentTarget); }}
+                    onClick={(e) => { if (!isFull) togglePlay(e.currentTarget); }}
                     onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlay(e.currentTarget); } }}
                     onPlay={() => setPaused(false)}
                     onPause={() => setPaused(true)}
                   />
-                  {paused && !fullScreen && <span className={`${styles.playCircle} ${styles.pausedIcon}`} aria-hidden><PlayIcon /></span>}
+                  {paused && !isFull && <span className={`${styles.playCircle} ${styles.pausedIcon}`} aria-hidden><PlayIcon /></span>}
                 </>
               ) : (
                 // The recording's first frame (when given) sits behind the play

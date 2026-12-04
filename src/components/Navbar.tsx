@@ -3,6 +3,7 @@ import { profile, pages } from "@constant";
 import { DownloadIcon } from "@components/Icons";
 import ExperienceMenu from "@components/ExperienceMenu";
 import ThemeToggle from "@components/ThemeToggle";
+import MobileMenu from "@components/MobileMenu";
 import styles from "@components/portfolio.module.css";
 
 // The bar at the top: logo and name on the left, the menu in the middle, and
@@ -26,10 +27,11 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-12">
-          <a href={profile.resumeUrl} download className={`btn ${styles.navResume}`}>
-            Download Resume <DownloadIcon />
+          <a href={profile.resumeUrl} download aria-label="Download Resume" className={`btn ${styles.navResume}`}>
+            <span className={styles.navResumeText}>Download Resume</span> <DownloadIcon />
           </a>
           <ThemeToggle />
+          <MobileMenu />
         </div>
       </nav>
     </header>
