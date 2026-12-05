@@ -206,20 +206,20 @@ export const experience: Company[] = [
       label: "Lighthouse score up from ~32 to 97+",
       points: ["Faster application load times.", "Smoother interactions."],
       // The full Lighthouse report for each seller panel page, scrollable.
-      // The page address at the top of each report is hidden.
+      // Each report shows the page address it was run on, at the top.
       gallery: [
-        { src: "/projects/snapdeal/lighthouse-report-dashboard.jpg", label: "Lighthouse · Dashboard", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-orders.jpg", label: "Lighthouse · Orders", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-catalog.jpg", label: "Lighthouse · Catalog", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-promotions.jpg", label: "Lighthouse · Promotions", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-dashboard-v2.jpg", label: "Lighthouse · Dashboard", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-orders-v2.jpg", label: "Lighthouse · Orders", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-catalog-v2.jpg", label: "Lighthouse · Catalog", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-promotions-v2.jpg", label: "Lighthouse · Promotions", fullPage: true },
         // The old ads panel (30) above the new one (97). The account name is
         // blurred, and the Mac's menu bar (date and time) is cut off.
         { src: "/projects/snapdeal/lighthouse-ads-before-after.jpg", label: "Lighthouse · Ads, old vs new", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-payments.jpg", label: "Lighthouse · Payments", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-reports.jpg", label: "Lighthouse · Reports", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-performance.jpg", label: "Lighthouse · Performance", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-support.jpg", label: "Lighthouse · Support", fullPage: true },
-        { src: "/projects/snapdeal/lighthouse-report-faq.jpg", label: "Lighthouse · FAQ", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-payments-v2.jpg", label: "Lighthouse · Payments", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-reports-v2.jpg", label: "Lighthouse · Reports", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-performance-v2.jpg", label: "Lighthouse · Performance", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-support-v2.jpg", label: "Lighthouse · Support", fullPage: true },
+        { src: "/projects/snapdeal/lighthouse-report-faq-v2.jpg", label: "Lighthouse · FAQ", fullPage: true },
       ],
     },
     impact: [
