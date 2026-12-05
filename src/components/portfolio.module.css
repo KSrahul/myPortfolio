@@ -1363,9 +1363,40 @@
 
 .slider:fullscreen .pageImage,
 .sliderCover .pageImage {
-  width: min(100%, max(1100px, 100vh * var(--page-ratio, 0)));
+  width: calc(min(100%, max(1100px, 100vh * var(--page-ratio, 0))) * var(--zoom, 1));
   max-width: none;
   margin: auto;
+}
+
+/* Zoom in full screen (pinch, Ctrl + wheel or double-click, see
+   MediaSlider.tsx). The pictures show a magnifier, and a zoomed picture grows
+   by --zoom inside its box, which then scrolls both ways so every part can be
+   reached. A long page capture already scrolls. */
+.slider:fullscreen .slide img,
+.sliderCover .slide img {
+  cursor: zoom-in;
+}
+
+.slider:fullscreen .slideZoomed img,
+.sliderCover .slideZoomed img {
+  cursor: zoom-out;
+}
+
+.slider:fullscreen .pageScroll,
+.sliderCover .pageScroll {
+  overflow: auto;
+}
+
+.slider:fullscreen .slideZoomed:not(:has(.pageScroll)),
+.sliderCover .slideZoomed:not(:has(.pageScroll)) {
+  display: block;
+  overflow: auto;
+}
+
+.slider:fullscreen .slideZoomed .slideMedia,
+.sliderCover .slideZoomed .slideMedia {
+  width: calc(100% * var(--zoom));
+  height: calc(100% * var(--zoom));
 }
 
 @media (prefers-reduced-motion: reduce) {

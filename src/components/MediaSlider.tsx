@@ -21,6 +21,9 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   // screen itself instead.
   const [covering, setCovering] = useState(false);
   const isFull = fullScreen || covering;
+  // How far a picture is zoomed in, in full screen (1 = fits the screen).
+  const [zoom, setZoom] = useState(1);
+  const shownZoom = isFull ? zoom : 1;
 
   const slides: Slide[] = [];
   if (video) slides.push({ type: "video" });
@@ -38,6 +41,46 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
     setIndex(next);
     setPlaying(false);
     setPaused(false);
+    setZoom(1);
+  }
+
+  // Zooms the picture to `next`, keeping the spot under the pointer (x, y on
+  // the screen) in place. The picture's box scrolls, so once zoomed in, it's
+  // moved around by scrolling (two fingers on a trackpad).
+  function zoomAt(area: HTMLElement, x: number, y: number, next: number) {
+    const target = Math.min(5, Math.max(1, next));
+    const rect = area.getBoundingClientRect();
+    const spotX = area.scrollLeft + x - rect.left;
+    const spotY = area.scrollTop + y - rect.top;
+    const grow = target / shownZoom;
+    setZoom(target);
+    // Once the picture has its new size, scroll so the same spot is under the pointer.
+    requestAnimationFrame(() => {
+      area.scrollLeft = spotX * grow - (x - rect.left);
+      area.scrollTop = spotY * grow - (y - rect.top);
+    });
+  }
+
+  // The scrolling box around the picture under the pointer, or nothing when
+  // it isn't a picture (e.g. the recording) or the box isn't in full screen.
+  function pictureArea(target: EventTarget | null) {
+    if (!isFull || !(target instanceof Element) || !target.closest("img")) return null;
+    return target.closest<HTMLElement>(`.${styles.pageScroll}`) ?? target.closest<HTMLElement>(`.${styles.slide}`);
+  }
+
+  // A two-finger pinch on a trackpad (or Ctrl + mouse wheel) zooms the picture
+  // in full screen, where the browser's own pinch zoom doesn't work.
+  function handleWheel(event: WheelEvent) {
+    const area = event.ctrlKey ? pictureArea(event.target) : null;
+    if (!area) return;
+    event.preventDefault();
+    zoomAt(area, event.clientX, event.clientY, shownZoom * Math.exp(-event.deltaY * 0.01));
+  }
+
+  // A double-click zooms in on that spot, and another zooms back out.
+  function handleDoubleClick(event: React.MouseEvent<HTMLDivElement>) {
+    const area = pictureArea(event.target);
+    if (area) zoomAt(area, event.clientX, event.clientY, shownZoom > 1 ? 1 : 2.5);
   }
 
   // Pause the recording, or carry on (from the start again once it has ended).
@@ -67,6 +110,7 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   // do it (iPhone Safari), the box covers the screen instead.
   function toggleFullScreen(event: React.MouseEvent<HTMLButtonElement>) {
     const box = event.currentTarget.parentElement;
+    setZoom(1);
     if (document.fullscreenElement) document.exitFullscreen();
     else if (covering) setCovering(false);
     else if (box?.requestFullscreen) box.requestFullscreen();
@@ -77,16 +121,24 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
     // tabIndex -1 lets a click anywhere in the box give it the focus, so the
     // arrow keys work, without adding an extra stop when tabbing.
     // The box notes when it goes in or out of full screen, also when Esc is
-    // pressed, so the recording's controls show only in full screen.
+    // pressed, so the recording's controls show only in full screen. It also
+    // listens for the trackpad pinch, in a way that can hold back the
+    // browser's own zoom (React's onWheel can't).
     <div
       className={`${styles.slider} ${covering ? styles.sliderCover : ""}`}
       tabIndex={-1}
       onKeyDown={handleKeys}
-      ref={(element) => { if (element) element.onfullscreenchange = () => setFullScreen(document.fullscreenElement === element); }}
-      style={ratio ? ({ "--ratio": ratio } as React.CSSProperties) : undefined}>
+      onDoubleClick={handleDoubleClick}
+      ref={(element) => {
+        if (!element) return;
+        element.onfullscreenchange = () => { setFullScreen(document.fullscreenElement === element); setZoom(1); };
+        element.addEventListener("wheel", handleWheel, { passive: false });
+        return () => element.removeEventListener("wheel", handleWheel);
+      }}
+      style={{ ...(ratio && { "--ratio": ratio }), "--zoom": shownZoom } as React.CSSProperties}>
       <div className={styles.sliderTrack} style={{ "--index": index } as React.CSSProperties}>
         {slides.map((slide, i) => (
-          <div key={i} className={styles.slide}>
+          <div key={i} className={`${styles.slide} ${shownZoom > 1 && i === index ? styles.slideZoomed : ""}`}>
             {slide.type === "video" ? (
               playing && i === index ? (
                 // In the box there's no controls bar: clicking the recording
