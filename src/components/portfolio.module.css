@@ -2497,19 +2497,14 @@
   }
 }
 
-/* ---------- Home page aurora ----------
+/* ---------- Aurora background ----------
    Three large, very soft colour glows (purple, pink and blue) fixed behind
-   the home page, each drifting slowly on its own path, so the page feels
-   gently alive. The page's sections sit above them. */
-.home>section {
-  position: relative;
-  z-index: 1;
-}
-
+   every page (see layout.tsx), each drifting slowly on its own path, so the
+   site feels gently alive. They sit under all the content. */
 .aurora {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
@@ -2544,6 +2539,14 @@
   bottom: -30vmax;
   background: radial-gradient(closest-side, #3b82f6, transparent);
   animation: auroraThree 38s ease-in-out infinite alternate;
+}
+
+/* Not on the company pages (/experience/snapdeal and the rest), so nothing
+   moves behind the project recordings, nor on the Skills page. They're the
+   pages with .companyHead and .skillsGrid. */
+:global(body):has(.companyHead) .aurora,
+:global(body):has(.skillsGrid) .aurora {
+  display: none;
 }
 
 /* The glows are a little stronger on the dark page, where they'd fade away. */
