@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import MediaSlider from "@components/MediaSlider";
-import { ArrowIcon, CheckIcon, DocIcon, PlayIcon } from "@components/Icons";
+import { ArrowIcon, CheckIcon, DocIcon, HappyIcon, PlayIcon } from "@components/Icons";
 import CaseStudyDrawer from "@components/CaseStudyDrawer";
 import Modal from "@components/Modal";
 import type { Project } from "@constant";
@@ -11,7 +11,7 @@ import styles from "@components/portfolio.module.css";
 // "Featured Projects" on a company page: tabs for each project, then the
 // picked project's screen (with a Before | After switch), summary, features
 // and tech stack.
-export default function ProjectShowcase({ projects }: { projects: Project[] }) {
+export default function ProjectShowcase({ projects, demoNote }: { projects: Project[]; demoNote?: string }) {
   const [activeId, setActiveId] = useState(projects[0]?.id);
   const [caseStudyOpen, setCaseStudyOpen] = useState(false);
   const [sitesOpen, setSitesOpen] = useState(false);
@@ -58,14 +58,16 @@ export default function ProjectShowcase({ projects }: { projects: Project[] }) {
                   <strong className={styles.sitesCount}>{links.length}</strong>
                   <span className="text-muted">brand websites</span>
                   <button type="button" className="btn btn-fill" onClick={() => setSitesOpen(true)}>
-                    View Projects <span className={styles.companyNameArrow}><ArrowIcon /></span>
+                    View Projects <HappyIcon />
                   </button>
                 </div>
               ) : (
-                <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} ratio={project.mediaRatio} name={project.name} emptyText={`${project.name} screenshot coming soon`} />
+                <MediaSlider key={project.id} before={project.before} after={project.image} afterLabel={project.imageLabel} afterFullPage={project.imageFullPage} gallery={project.gallery} video={project.video} poster={project.poster} ratio={project.mediaRatio} name={project.name} emptyText={`${project.name} screenshot coming soon`} intro={demoNote} />
               )}
             </div>
             <div className={styles.laptopBase} aria-hidden />
+            {/* A short note under the laptop, e.g. that the recordings use dummy data. */}
+            {/* {demoNote && <p className={`${styles.demoNote} text-muted`}>{demoNote}</p>} */}
           </div>
           {/* Every project's text sits in the same spot, with only the picked one
               showing. The column is then as tall as the longest text, so the

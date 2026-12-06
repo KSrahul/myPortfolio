@@ -59,7 +59,9 @@
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  /* When the mouse leaves, the list waits only a blink (0.08s) before
+     fading out, so a quick slip past its edge doesn't shut it. */
+  transition: opacity 0.15s ease 0.08s, transform 0.15s ease 0.08s, visibility 0s linear 0.23s;
 }
 
 /* A gap-bridge, so the menu doesn't close while the mouse moves down to it. */
@@ -72,11 +74,22 @@
   height: 12px;
 }
 
+/* A little invisible margin around the open list, so the mouse can stray a
+   bit past its edge and it stays open. */
+.navMenu::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+}
+
 .navDropdown:hover .navMenu,
 .navDropdown:focus-within .navMenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  /* Opening is straight away. */
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s;
 }
 
 /* After a click the list stays shut, even while the mouse is still over it. */
@@ -195,6 +208,8 @@
   flex-wrap: wrap;
 }
 
+
+
 .heroPhotoWrap {
   display: flex;
   justify-content: center;
@@ -235,12 +250,19 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: var(--card-shadow);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
   border-color: var(--accent);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow), 0 14px 32px rgba(124, 77, 255, 0.16);
+}
+
+/* A card holding a picture slider stays put: a lifted card would stop the
+   slider's iPhone full screen from covering the whole screen. */
+.card:has(.slider):hover {
+  transform: none;
 }
 
 .cardTitle {
@@ -248,9 +270,16 @@
   font-weight: 700;
 }
 
+/* The kind of business under a company name on its Experience card. */
+.cardIndustry {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+}
+
 .cardText {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -552,7 +581,17 @@
 
 .contactRow:hover .contactArrow {
   color: var(--accent-light);
-  transform: translateX(4px);
+}
+
+/* A contact row's icon box lifts a little on hover (the icon inside does its
+   own thing, see globals.css). */
+.contactIcon {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.contactRow:hover .contactIcon {
+  transform: translateY(-2px);
+  background: rgba(124, 77, 255, 0.26);
 }
 
 .logoLarge {
@@ -1038,6 +1077,14 @@
 
 /* The base: a dark hinge line, then the metal body a little wider than the
    lid, with rounded front corners and the thumb notch in the middle. */
+/* The small grey note under the laptop, e.g. "Demo recordings use dummy test data". */
+.demoNote {
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .laptopBase {
   position: relative;
   height: 16px;
@@ -1099,6 +1146,107 @@
   background: linear-gradient(135deg, var(--surface-light), var(--surface));
   color: #fff;
   cursor: pointer;
+}
+
+/* The note shown over the recording before it plays: a dark blurred card
+   with the text in the middle, a thin purple bar that fills in 3 seconds
+   (the recording starts when it's full), and a "Skip" button. */
+.introCard {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 12%;
+  background: rgba(10, 10, 25, 0.82);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-align: center;
+  animation: modalFade 0.25s ease-out;
+}
+
+.introCard p {
+  max-width: 520px;
+  font-size: clamp(13px, 1.6vw, 17px);
+  line-height: 1.5;
+}
+
+.introLabel {
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The bar runs its own 3s animation (which changes nothing) only to tell the
+   player when the time is up; the purple fill grows on its ::after. */
+.introBar {
+  position: relative;
+  width: min(220px, 60%);
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  animation: introTimer 3s linear forwards;
+}
+
+.introBar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent-light);
+  transform-origin: left;
+  animation: introFill 3s linear forwards;
+}
+
+@keyframes introFill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes introTimer {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Clicking the note pauses its bar; the hint under the bar says so. */
+.introCard {
+  cursor: pointer;
+}
+
+.introPaused .introBar,
+.introPaused .introBar::after {
+  animation-play-state: paused;
+}
+
+.introHint {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+}
+
+.introSkip {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.introSkip:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .playCircle {
@@ -2144,4 +2292,297 @@
 
 .drawerResult .drawerHeading {
   margin-bottom: 6px;
+}
+
+/* ---------- Motion: small touches that make the site feel alive ---------- */
+
+/* Menu links fade to purple instead of jumping. */
+.navLinks a {
+  transition: color 0.2s ease;
+}
+
+/* The Experience list's companies slide in one after another as it opens. */
+.navDropdown:hover .navMenu:not(.navMenuClosed) a,
+.navDropdown:focus-within .navMenu:not(.navMenuClosed) a {
+  animation: itemIn 0.3s ease backwards;
+}
+
+.navMenu a:nth-child(2) {
+  animation-delay: 0.05s !important;
+}
+
+.navMenu a:nth-child(3) {
+  animation-delay: 0.1s !important;
+}
+
+.navMenu a {
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.navMenu a:hover {
+  padding-left: 16px;
+}
+
+/* The phone menu's links slide in from the right one after another as the
+   drawer opens. */
+.mobileNav>* {
+  animation: itemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.mobileNav>*:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.mobileNav>*:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.mobileNav>*:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.mobileNav>*:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.mobileNav>*:nth-child(6) {
+  animation-delay: 0.25s;
+}
+
+@keyframes itemIn {
+  from {
+    opacity: 0;
+    translate: 16px 0;
+  }
+}
+
+/* Your photo floats gently up and down, and its purple glow breathes. */
+.heroInitials {
+  animation: photoFloat 6s ease-in-out infinite, photoGlow 4s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes photoGlow {
+  50% {
+    box-shadow: 0 0 110px var(--photo-ring-glow);
+  }
+}
+
+/* Skill and tech chips lift a little and fill with purple on hover. */
+.chip {
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* A stat card's number grows a little on hover. */
+.statCard strong {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.statCard:hover strong {
+  transform: scale(1.08);
+}
+
+/* Impact cards lift a little on hover, like the other cards. */
+.impactCard {
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.impactCard:hover {
+  transform: translateY(-4px);
+}
+
+/* The purple "Let's Build Something Great Together" strip: its colours drift
+   slowly, and a soft light moves across it. */
+.ctaBanner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6d3df5, #9b6bff, #6d3df5);
+  background-size: 200% 200%;
+  animation: ctaDrift 8s ease-in-out infinite;
+}
+
+.ctaBanner::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.18), transparent 40%);
+  animation: ctaLight 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ctaBanner>* {
+  position: relative;
+}
+
+@keyframes ctaDrift {
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes ctaLight {
+
+  0%,
+  100% {
+    translate: -25% -10%;
+  }
+
+  50% {
+    translate: 25% 10%;
+  }
+}
+
+/* As you scroll, cards and the purple strip rise and fade in as they come
+   into view (in browsers that can tie an animation to scrolling; others show
+   them straight away). Cards with a picture slider are left out, so its
+   iPhone full screen still covers the whole screen. */
+@supports (animation-timeline: view()) {
+
+  .card:not(:has(.slider)),
+  .impactCard,
+  .ctaBanner {
+    animation-name: revealUp;
+    animation-fill-mode: both;
+    animation-timing-function: ease-out;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  /* The purple strip keeps its colour drift as well. */
+  .ctaBanner {
+    animation-name: revealUp, ctaDrift;
+    animation-duration: auto, 8s;
+    animation-iteration-count: 1, infinite;
+    animation-timeline: view(), auto;
+    animation-timing-function: ease-out, ease-in-out;
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+/* Visitors who ask their device for less motion get none of the above. */
+@media (prefers-reduced-motion: reduce) {
+
+  .heroInitials,
+  .ctaBanner,
+  .ctaBanner::before,
+  .mobileNav>*,
+  .navMenu a,
+  .card,
+  .impactCard {
+    animation: none !important;
+  }
+
+  .card:hover,
+  .impactCard:hover,
+  .chip:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Home page aurora ----------
+   Three large, very soft colour glows (purple, pink and blue) fixed behind
+   the home page, each drifting slowly on its own path, so the page feels
+   gently alive. The page's sections sit above them. */
+.home>section {
+  position: relative;
+  z-index: 1;
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora::before,
+.aurora::after,
+.aurora span {
+  content: "";
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: var(--aurora-strength, 0.22);
+}
+
+.aurora::before {
+  top: -20vmax;
+  left: -15vmax;
+  background: radial-gradient(closest-side, #8b5cf6, transparent);
+  animation: auroraOne 26s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  right: -20vmax;
+  top: 10vmax;
+  background: radial-gradient(closest-side, #ec4899, transparent);
+  animation: auroraTwo 32s ease-in-out infinite alternate;
+}
+
+.aurora span {
+  left: 20vmax;
+  bottom: -30vmax;
+  background: radial-gradient(closest-side, #3b82f6, transparent);
+  animation: auroraThree 38s ease-in-out infinite alternate;
+}
+
+/* The glows are a little stronger on the dark page, where they'd fade away. */
+:global([data-theme="dark"]) .aurora {
+  --aurora-strength: 0.3;
+}
+
+/* The light page is softer, and the pink calmer, so text stays crisp. */
+:global([data-theme="light"]) .aurora {
+  --aurora-strength: 0.16;
+}
+
+@keyframes auroraOne {
+  to {
+    translate: 25vw 20vh;
+    scale: 1.15;
+  }
+}
+
+@keyframes auroraTwo {
+  to {
+    translate: -30vw 25vh;
+    scale: 0.9;
+  }
+}
+
+@keyframes auroraThree {
+  to {
+    translate: 20vw -35vh;
+    scale: 1.2;
+  }
+}
+
+/* Visitors who ask for less motion see the glows still. */
+@media (prefers-reduced-motion: reduce) {
+
+  .aurora::before,
+  .aurora::after,
+  .aurora span {
+    animation: none;
+  }
 }

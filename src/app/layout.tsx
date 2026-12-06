@@ -3,8 +3,9 @@ import { Manrope } from "next/font/google";
 // The shared styles load first, so a component's own styles can adjust them
 // (e.g. the smaller Download Resume button in the top bar).
 import "./globals.css";
+import Script from "next/script";
 import Navbar from "@components/Navbar";
-import { profile, themeKey } from "@constant";
+import { profile, themeKey, clarityId } from "@constant";
 
 // Every page shares the top bar and the footer.
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,6 +24,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main>{children}</main>
         {/* <footer className="footer text-muted">© {profile.name}. All rights reserved.</footer> */}
+        {/* Microsoft Clarity (visitor heatmaps and recordings). It loads after
+            the page is ready, so it doesn't slow it down, and only on the live
+            site, so your own visits while developing aren't counted. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script id="ms-clarity" strategy="afterInteractive">{clarityScript}</Script>
+        )}
       </body>
     </html>
   );
@@ -37,6 +44,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 // try/catch covers browsers that block saved data.
 const themeScript = `(function(){if("scrollRestoration" in history)history.scrollRestoration="manual";try{var t=localStorage.getItem(${JSON.stringify(themeKey)});if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
+// Microsoft Clarity's tracking code, as given in the Clarity dashboard.
+const clarityScript = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});`;
 const manrope = Manrope({
   variable: "--font-main",
   subsets: ["latin"],

@@ -34,6 +34,9 @@ export const pages = {
   contact: "/contact",
 };
 
+// The Microsoft Clarity project ID, from the Clarity dashboard.
+export const clarityId = "zj9qgu7y8n";
+
 // Where the light / dark choice is kept in the browser.
 export const themeKey = "theme";
 
@@ -49,9 +52,10 @@ export const experience: Company[] = [
     period: "Sep 2025 – Present",
     shortPeriod: "2025 – Present",
     industry: "E-commerce",
+    demoNote: "Demo recordings use dummy test data. Seller names, order values, numbers and product images are not real.",
     logo: "/logos/snapdeal.jpg",
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
-    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Rebuilt three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch, about two months each, as modern headless frontends on React, Next.js 16 and TypeScript, making them easier and faster to use, increasing adoption and simplifying seller operations.",
+    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Rebuilt three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch, about two months each, as modern headless frontends on React, Next.js 16 and TypeScript, making them easier and faster to use, and simplifying seller operations.",
     details: [
       "Independently redesigned and migrated the Ads and Seller platforms from a legacy monolithic architecture (Ember.js, AngularJS, Java) to a modern headless architecture on React, Next.js and TypeScript, using SSR, SSG, RSC and CSR with REST API integration.",
       "Collaborate with backend teams on API design for the frontend, including a BFF pattern and custom tokenization to connect users with the frontend, and work with designers, product managers, business leaders and the CPTO to solve seller pain points.",
@@ -599,6 +603,9 @@ export interface Company {
   cardRole?: string;
   // The kind of business, shown as a small pill on the right of the company name.
   industry: string;
+  // A short note shown under the project laptop, e.g. that the recordings use
+  // dummy data. Optional.
+  demoNote?: string;
   logo: string;
   summary: string;
   // A link to the company, shown beside the role. The label is the link's text.

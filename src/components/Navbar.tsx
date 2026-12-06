@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile, pages } from "@constant";
-import { DownloadIcon } from "@components/Icons";
+import ResumeLink from "@components/ResumeLink";
 import ExperienceMenu from "@components/ExperienceMenu";
 import ThemeToggle from "@components/ThemeToggle";
 import MobileMenu from "@components/MobileMenu";
@@ -32,9 +32,9 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-12">
-          <a href={profile.resumeUrl} download aria-label="Download Resume" className={`btn ${styles.navResume}`}>
-            <span className={styles.navResumeText}>Download Resume</span> <DownloadIcon />
-          </a>
+          <ResumeLink className={`btn ${styles.navResume}`}>
+            <span className={styles.navResumeText}>Download Resume</span>
+          </ResumeLink>
           <ThemeToggle />
           <MobileMenu />
         </div>

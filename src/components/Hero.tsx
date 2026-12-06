@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { profile, pages } from "@constant";
-import { ArrowIcon, DownloadIcon } from "@components/Icons";
+import { LaunchIcon } from "@components/Icons";
+import ResumeLink from "@components/ResumeLink";
 import styles from "@components/portfolio.module.css";
 
 // The first screen of the home page: a tag with role and years, the big
@@ -19,8 +20,13 @@ export default function Hero() {
           </h1>
           <p className={`${styles.heroStack} text-muted`}>{profile.stack}</p>
           <div className={`${styles.heroButtons} flex gap-12`}>
-            <Link href={pages.experience} className="btn btn-fill">Explore My Work <ArrowIcon /></Link>
-            <a href={profile.resumeUrl} download className="btn btn-outline">Download Resume <DownloadIcon /></a>
+            {/* The main button gets a little launch on hover: a rocket and a
+                burst of sparkles (see .btn-launch in globals.css). */}
+            <Link href={pages.experience} className="btn btn-fill btn-launch">
+              Explore My Work <LaunchIcon />
+              <span className="sparkles" aria-hidden><i /><i /><i /><i /><i /></span>
+            </Link>
+            <ResumeLink className="btn btn-outline">Download Resume</ResumeLink>
           </div>
         </div>
 
@@ -30,9 +36,11 @@ export default function Hero() {
             {profile.photo
               ? (
                 // The dark-background photo in dark mode, the light one in light mode.
+                // Light is the default theme, so its photo loads straight away;
+                // the dark one loads only when dark mode shows it. Both come first.
                 <>
-                  <Image src={profile.photo} alt={profile.name} width={280} height={280} priority className={`${styles.heroAvatar} ${styles.photoDark}`} />
-                  <Image src={profile.photoLight} alt={profile.name} width={280} height={280} className={`${styles.heroAvatar} ${styles.photoLight}`} />
+                  <Image src={profile.photo} alt={profile.name} width={280} height={280} fetchPriority="high" className={`${styles.heroAvatar} ${styles.photoDark}`} />
+                  <Image src={profile.photoLight} alt={profile.name} width={280} height={280} loading="eager" fetchPriority="high" className={`${styles.heroAvatar} ${styles.photoLight}`} />
                 </>
               )
               : profile.initials}

@@ -18,9 +18,10 @@ export default function ContactDetails() {
 export function ContactProfile() {
   return (
     <div className={styles.contactProfile}>
-      {/* The dark-background photo in dark mode, the light one in light mode. */}
-      <Image src={profile.photo} alt={profile.name} width={60} height={60} className={`${styles.contactPhoto} ${styles.photoDark}`} />
-      <Image src={profile.photoLight} alt={profile.name} width={60} height={60} className={`${styles.contactPhoto} ${styles.photoLight}`} />
+      {/* The dark-background photo in dark mode, the light one in light mode.
+          Light is the default theme, so its photo loads straight away. */}
+      <Image src={profile.photo} alt={profile.name} width={60} height={60} fetchPriority="high" className={`${styles.contactPhoto} ${styles.photoDark}`} />
+      <Image src={profile.photoLight} alt={profile.name} width={60} height={60} loading="eager" fetchPriority="high" className={`${styles.contactPhoto} ${styles.photoLight}`} />
       <div>
         <strong>{profile.name}</strong>
         <span className="text-muted">{profile.role} • {profile.years}</span>

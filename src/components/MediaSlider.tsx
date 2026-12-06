@@ -10,9 +10,18 @@ import styles from "@components/portfolio.module.css";
 // and its controls only show once you press it. The old picture (before) comes
 // last and is labelled, so the new one reads as "After". A full page capture
 // (fullPage) shows the whole page, scrolled inside the box like a browser.
-export default function MediaSlider({ before, after, afterLabel, afterFullPage, gallery, video, poster, ratio, name, emptyText }: MediaSliderProps) {
+export default function MediaSlider({ before, after, afterLabel, afterFullPage, gallery, video, poster, ratio, name, emptyText, intro }: MediaSliderProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // Whether the note shown before the recording (intro) is on screen.
+  const [showingIntro, setShowingIntro] = useState(false);
+  // Whether that note's countdown is paused (by clicking the note).
+  const [introPaused, setIntroPaused] = useState(false);
+  function startAfterIntro() {
+    setShowingIntro(false);
+    setIntroPaused(false);
+    setPlaying(true);
+  }
   // Whether the started recording is paused (it shows the play icon then).
   const [paused, setPaused] = useState(false);
   // Whether the box is in full screen, where the recording shows its controls.
@@ -40,6 +49,8 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
   function goTo(next: number) {
     setIndex(next);
     setPlaying(false);
+    setShowingIntro(false);
+    setIntroPaused(false);
     setPaused(false);
     setZoom(1);
   }
@@ -165,10 +176,27 @@ export default function MediaSlider({ before, after, afterLabel, afterFullPage, 
               ) : (
                 // The recording's first frame (when given) sits behind the play
                 // button, so the box isn't empty before it's played.
-                <button type="button" className={styles.playButton} aria-label={`Play the ${name} recording`} onClick={() => setPlaying(true)}>
-                  {poster && <Image src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 640px" className={styles.posterImage} />}
-                  <span className={styles.playCircle}><PlayIcon /></span>
-                </button>
+                <>
+                  <button type="button" className={styles.playButton} aria-label={`Play the ${name} recording`} onClick={() => (intro ? setShowingIntro(true) : setPlaying(true))}>
+                    {/* The still is the first big thing seen in the laptop, so it loads straight away. */}
+                    {poster && <Image src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchPriority="high" className={styles.posterImage} />}
+                    <span className={styles.playCircle}><PlayIcon /></span>
+                  </button>
+                  {/* Before the recording starts, a short note (e.g. that it uses
+                      dummy data) shows over it. The bar fills in about 3 seconds,
+                      then the recording plays; "Skip" plays it at once. */}
+                  {/* Clicking the card pauses the bar, so the note can be read
+                      at leisure; clicking again carries on. */}
+                  {showingIntro && i === index && (
+                    <div className={`${styles.introCard} ${introPaused ? styles.introPaused : ""}`} role="status" onClick={() => setIntroPaused(!introPaused)}>
+                      <span className={styles.introLabel}>Before you watch</span>
+                      <p>{intro}</p>
+                      <span className={styles.introBar} onAnimationEnd={startAfterIntro} aria-hidden />
+                      <span className={styles.introHint}>{introPaused ? "Paused · click to continue" : "Click to pause"}</span>
+                      <button type="button" className={styles.introSkip} onClick={(e) => { e.stopPropagation(); startAfterIntro(); }}>Skip</button>
+                    </div>
+                  )}
+                </>
               )
             ) : slide.fullPage ? (
               // The whole page at the box's width; scroll inside the box to see
@@ -233,4 +261,6 @@ interface MediaSliderProps {
   ratio?: string;
   name: string;
   emptyText: string;
+  // A short note shown over the recording for a moment before it plays.
+  intro?: string;
 }

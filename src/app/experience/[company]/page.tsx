@@ -94,7 +94,7 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
         </div>
       </section>
 
-      <ProjectShowcase projects={job.projects} />
+      <ProjectShowcase projects={job.projects} demoNote={job.demoNote} />
 
       <section className={`section ${styles.companySection}`}>
         <div className={`container ${styles.insightGrid}`}>

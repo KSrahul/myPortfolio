@@ -69,6 +69,13 @@ a {
   text-decoration: none;
 }
 
+/* Paragraphs and list points balance their last lines, so a single word is
+   never left alone on the final line. */
+p,
+li {
+  /* text-wrap: pretty; */
+}
+
 /* Shared helpers */
 .container {
   width: 100%;
@@ -118,11 +125,406 @@ a {
   font-weight: 600;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* On hover a button lifts a little with a soft shadow, its arrow nudges to
+   the right and its download arrow dips down. A pressed button sinks back. */
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124, 77, 255, 0.22);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Button icons on hover (see Icons.tsx).
+   Arrow: it slides out to the right while a second arrow slides in from the
+   left, so it looks like it's moving you forward.
+   Download: see "Download Resume" below. */
+.icon-main,
+.icon-next {
+  transform-box: view-box;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.icon-next {
+  transform: translateX(-24px);
+}
+
+/* The same slide plays on every link with an arrow: buttons, "View Projects"
+   on the Experience cards, "Back to Experience" (its arrow is turned round,
+   so it slides back), the company and project names (their arrow is tilted,
+   so it flies up and out) and the contact rows. */
+a:hover .icon-arrow .icon-main,
+button:hover .icon-arrow .icon-main {
+  transform: translateX(24px);
+}
+
+a:hover .icon-arrow .icon-next,
+button:hover .icon-arrow .icon-next {
+  transform: none;
+}
+
+/* "Get in Touch" and "Email Me": the paper plane flies off to the top right
+   while a new one glides in from the bottom left. */
+.icon-send .icon-next {
+  transform: translate(-24px, 24px);
+}
+
+.btn:hover .icon-send .icon-main {
+  transform: translate(24px, -24px);
+}
+
+.btn:hover .icon-send .icon-next {
+  transform: none;
+}
+
+/* The contact rows (Contact page and "Get in Touch" popup), each icon in its
+   own way.
+   Email: the closed envelope turns into an open one, with a small bounce. */
+.mail-closed,
+.mail-open {
+  transform-box: view-box;
+  transform-origin: 12px 14px;
+  transition: opacity 0.2s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mail-open {
+  opacity: 0;
+  transform: scale(0.7) translateY(3px);
+}
+
+a:hover .icon-mail .mail-closed {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+a:hover .icon-mail .mail-open {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phone: it rings, shaking from side to side, with sound waves pulsing out. */
+.phone-body {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+
+.phone-wave {
+  opacity: 0;
+}
+
+a:hover .icon-phone .phone-body {
+  animation: phoneRing 0.9s ease-in-out infinite;
+}
+
+a:hover .icon-phone .phone-wave {
+  animation: phoneWave 0.9s ease-out infinite;
+}
+
+a:hover .icon-phone .phone-wave+.phone-wave {
+  animation-delay: 0.15s;
+}
+
+@keyframes phoneRing {
+
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+
+  10%,
+  30% {
+    transform: rotate(-14deg);
+  }
+
+  20%,
+  40% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes phoneWave {
+
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+/* LinkedIn: the badge flips round once, like a coin. */
+a:hover .icon-linkedin {
+  animation: coinFlip 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+@keyframes coinFlip {
+  from {
+    transform: perspective(200px) rotateY(0);
+  }
+
+  to {
+    transform: perspective(200px) rotateY(360deg);
+  }
+}
+
+/* "Watch Demo": the play sign gives a little pulse. */
+.icon-play {
+  transform-origin: center;
+}
+
+.btn:hover .icon-play {
+  animation: playPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes playPulse {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* "Case Study": the page's lines write themselves out again. */
+.icon-line {
+  stroke-dasharray: 8;
+  stroke-dashoffset: 0;
+}
+
+button:hover .icon-line {
+  animation: writeLine 0.5s ease backwards;
+}
+
+button:hover .icon-line+.icon-line {
+  animation-delay: 0.15s;
+}
+
+@keyframes writeLine {
+  from {
+    stroke-dashoffset: 8;
+  }
+}
+
+/* "Key contributions": the list's rows slide in one after another. */
+button:hover .icon-row {
+  animation: rowIn 0.35s ease backwards;
+}
+
+button:hover .icon-row:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+button:hover .icon-row:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+/* "Download Resume": while hovered the arrow keeps hopping up and back above
+   the tray, never touching it. Once clicked (is-downloaded, see
+   ResumeLink.tsx) it drops and fades, and a tick draws itself in its place
+   for a moment. */
+.btn:hover .icon-download .icon-main {
+  animation: arrowBounce 0.75s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.is-downloaded .icon-download .icon-main,
+.is-downloaded:hover .icon-download .icon-main {
+  animation: none;
+  transform: translateY(8px);
+  opacity: 0;
+}
+
+/* "View Projects": the arrow spins away and a grinning face spins in with a
+   little bounce, then gives a happy wiggle. */
+.icon-happy .icon-main,
+.icon-face {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon-face {
+  opacity: 0;
+  transform: scale(0.3) rotate(-120deg);
+}
+
+a:hover .icon-happy .icon-main,
+button:hover .icon-happy .icon-main {
+  opacity: 0;
+  transform: scale(0.3) rotate(120deg);
+}
+
+a:hover .icon-happy .icon-face,
+button:hover .icon-happy .icon-face {
+  opacity: 1;
+  transform: none;
+  animation: happyWiggle 0.6s ease-in-out 0.45s;
+}
+
+@keyframes happyWiggle {
+
+  25%,
+  75% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  50% {
+    transform: rotate(10deg) scale(1.08);
+  }
+}
+
+/* "Explore My Work": the arrow slides away and a rocket lifts off from below
+   in its place, then hovers with a flickering flame, while sparkles burst
+   out around it. */
+.icon-rocket {
+  transform-box: view-box;
+  transform: translate(-10px, 10px);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.btn-launch:hover .icon-launch .icon-main {
+  transform: translateX(24px);
+  opacity: 0;
+}
+
+.btn-launch:hover .icon-rocket {
+  transform: none;
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+
+.btn-launch:hover .icon-launch {
+  animation: rocketHover 0.9s ease-in-out 0.55s infinite;
+}
+
+.icon-flame {
+  transform-box: fill-box;
+  transform-origin: top right;
+}
+
+.btn-launch:hover .icon-flame {
+  animation: flameFlicker 0.25s ease-in-out infinite alternate;
+}
+
+@keyframes rocketHover {
+  50% {
+    transform: translate(1.5px, -1.5px);
+  }
+}
+
+@keyframes flameFlicker {
+  to {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+}
+
+/* The sparkles: tiny four-point stars around the rocket. They're hidden, and
+   on hover each one pops out from the rocket in its own direction and fades. */
+.sparkles {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  pointer-events: none;
+}
+
+.sparkles i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+}
+
+.btn-launch:hover .sparkles i {
+  animation: sparkle 0.7s ease-out 0.15s;
+}
+
+.sparkles i:nth-child(1) {
+  --to: -18px, -14px;
+}
+
+.sparkles i:nth-child(2) {
+  --to: 10px, -16px;
+  animation-delay: 0.22s !important;
+}
+
+.sparkles i:nth-child(3) {
+  --to: 18px, 6px;
+  animation-delay: 0.3s !important;
+}
+
+.sparkles i:nth-child(4) {
+  --to: -14px, 12px;
+  animation-delay: 0.26s !important;
+}
+
+.sparkles i:nth-child(5) {
+  --to: -26px, -2px;
+  animation-delay: 0.34s !important;
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--to)) scale(1.1) rotate(90deg);
+  }
+}
+
+.icon-tick {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+.is-downloaded .icon-tick {
+  stroke-dashoffset: 0;
+  transition-delay: 0.15s;
+}
+
+/* A band of light sweeps across a filled button on hover. */
+.btn-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.btn-fill:hover::after {
+  transform: translateX(100%);
+  transition: transform 0.7s ease;
 }
 
 .btn-fill {
@@ -196,6 +598,28 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .btn,
+  .icon-main,
+  .icon-next,
+  .icon-tick,
+  .icon-play,
+  .icon-face,
+  .icon-line,
+  .icon-row,
+  .mail-closed,
+  .mail-open,
+  .phone-body,
+  .phone-wave,
+  .icon-linkedin,
+  .icon-rocket,
+  .icon-launch,
+  .icon-flame,
+  .sparkles i,
+  .btn-fill::after {
+    transition: none !important;
+    animation: none !important;
   }
 
   .page-enter,
