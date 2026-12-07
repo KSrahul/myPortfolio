@@ -112,10 +112,10 @@ export function WarningIcon() {
   );
 }
 
-// On a button ("Watch Demo") it pulses on hover (see globals.css).
+// The play sign on the recording.
 export function PlayIcon() {
   return (
-    <svg className="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path d="M8 5.5v13l10-6.5-10-6.5z" fill="currentColor" />
     </svg>
   );

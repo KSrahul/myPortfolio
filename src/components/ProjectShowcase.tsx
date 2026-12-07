@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import MediaSlider from "@components/MediaSlider";
-import { ArrowIcon, CheckIcon, DocIcon, HappyIcon, PlayIcon } from "@components/Icons";
+import { ArrowIcon, CheckIcon, DocIcon, HappyIcon } from "@components/Icons";
 import CaseStudyDrawer from "@components/CaseStudyDrawer";
 import Modal from "@components/Modal";
 import type { Project } from "@constant";
@@ -97,11 +97,6 @@ export default function ProjectShowcase({ projects, demoNote }: { projects: Proj
                     </h3>
                     {item.caseStudy && <button type="button" className={styles.softBtn} onClick={() => setCaseStudyOpen(true)}><DocIcon /> Case Study</button>}
                   </div>
-                  {item.demoUrl && (
-                    <div className={`${styles.featuredButtons} flex gap-8`}>
-                      <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-outline ${styles.smallBtn}`}>Watch Demo <PlayIcon /></a>
-                    </div>
-                  )}
                   <p className={`${styles.cardText} text-muted`}>{item.title}</p>
                   <ul className={styles.checkList}>
                     {/* Keyed by position: the text can repeat. */}

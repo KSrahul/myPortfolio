@@ -582,12 +582,11 @@ export const skills = [
   { group: "Backend (APIs)", items: ["PHP / Laravel (intermediate)"] },
 ];
 
-// Ways to reach you. TODO: add your GitHub link.
+// Ways to reach you.
 export const contact = {
   email: "rahul.alam9873@gmail.com",
   phone: "+91-9873364404",
   linkedin: "https://www.linkedin.com/in/rahulalam",
-  github: "https://github.com/your-username",
 };
 
 // One company in your experience. "performance" and "impact" are optional:
@@ -656,7 +655,6 @@ export interface Project {
   // More pictures, shown after the main one, each with an optional label.
   // fullPage marks a full page capture, shown scrollable.
   gallery?: { src: string; label?: string; fullPage?: boolean }[];
-  demoUrl?: string;
   // Live websites for the project, each shown as a button that opens the site
   // in a new tab, e.g. { label: "Visit site", url: "https://www.eazydiner.com" }.
   links?: { label: string; url: string }[];

@@ -6,7 +6,6 @@ import "./globals.css";
 import Script from "next/script";
 import Navbar from "@components/Navbar";
 import { profile, themeKey, clarityId } from "@constant";
-import styles from "@components/portfolio.module.css";
 
 // Every page shares the top bar and the footer.
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -22,8 +21,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        {/* Soft colour glows drifting slowly behind every page (see .aurora). */}
-        <div className={styles.aurora} aria-hidden><span /></div>
         <Navbar />
         <main>{children}</main>
         {/* <footer className="footer text-muted">© {profile.name}. All rights reserved.</footer> */}

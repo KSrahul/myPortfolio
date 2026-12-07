@@ -948,19 +948,6 @@
   font-size: 13px;
 }
 
-/* The site links sit right under the project name. The name is always one
-   line, so they stay in the same place whichever project is picked. */
-.featuredButtons {
-  margin-top: 12px;
-  flex-wrap: wrap;
-}
-
-.smallBtn {
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-}
-
 .media {
   width: 100%;
   height: auto;
@@ -2356,23 +2343,6 @@
   }
 }
 
-/* Your photo floats gently up and down, and its purple glow breathes. */
-.heroInitials {
-  animation: photoFloat 6s ease-in-out infinite, photoGlow 4s ease-in-out infinite;
-}
-
-@keyframes photoFloat {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes photoGlow {
-  50% {
-    box-shadow: 0 0 110px var(--photo-ring-glow);
-  }
-}
-
 /* Skill and tech chips lift a little and fill with purple on hover. */
 .chip {
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -2403,47 +2373,6 @@
   transform: translateY(-4px);
 }
 
-/* The purple "Let's Build Something Great Together" strip: its colours drift
-   slowly, and a soft light moves across it. */
-.ctaBanner {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #6d3df5, #9b6bff, #6d3df5);
-  background-size: 200% 200%;
-  animation: ctaDrift 8s ease-in-out infinite;
-}
-
-.ctaBanner::before {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.18), transparent 40%);
-  animation: ctaLight 10s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.ctaBanner>* {
-  position: relative;
-}
-
-@keyframes ctaDrift {
-  50% {
-    background-position: 100% 100%;
-  }
-}
-
-@keyframes ctaLight {
-
-  0%,
-  100% {
-    translate: -25% -10%;
-  }
-
-  50% {
-    translate: 25% 10%;
-  }
-}
-
 /* As you scroll, cards and the purple strip rise and fade in as they come
    into view (in browsers that can tie an animation to scrolling; others show
    them straight away). Cards with a picture slider are left out, so its
@@ -2459,15 +2388,6 @@
     animation-timeline: view();
     animation-range: entry 0% entry 70%;
   }
-
-  /* The purple strip keeps its colour drift as well. */
-  .ctaBanner {
-    animation-name: revealUp, ctaDrift;
-    animation-duration: auto, 8s;
-    animation-iteration-count: 1, infinite;
-    animation-timeline: view(), auto;
-    animation-timing-function: ease-out, ease-in-out;
-  }
 }
 
 @keyframes revealUp {
@@ -2480,9 +2400,7 @@
 /* Visitors who ask their device for less motion get none of the above. */
 @media (prefers-reduced-motion: reduce) {
 
-  .heroInitials,
   .ctaBanner,
-  .ctaBanner::before,
   .mobileNav>*,
   .navMenu a,
   .card,
@@ -2499,7 +2417,7 @@
 
 /* ---------- Aurora background ----------
    Three large, very soft colour glows (purple, pink and blue) fixed behind
-   every page (see layout.tsx), each drifting slowly on its own path, so the
+   Home, Experience, About and Contact, each drifting slowly on its own path, so the
    site feels gently alive. They sit under all the content. */
 .aurora {
   position: fixed;
@@ -2539,14 +2457,6 @@
   bottom: -30vmax;
   background: radial-gradient(closest-side, #3b82f6, transparent);
   animation: auroraThree 38s ease-in-out infinite alternate;
-}
-
-/* Not on the company pages (/experience/snapdeal and the rest), so nothing
-   moves behind the project recordings, nor on the Skills page. They're the
-   pages with .companyHead and .skillsGrid. */
-:global(body):has(.companyHead) .aurora,
-:global(body):has(.skillsGrid) .aurora {
-  display: none;
 }
 
 /* The glows are a little stronger on the dark page, where they'd fade away. */
