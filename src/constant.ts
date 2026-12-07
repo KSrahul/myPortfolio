@@ -19,7 +19,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   resumeUrl: "/Rahul-Alam-Resume.pdf",
   about: [
-    "I'm a frontend engineer with 9+ years of experience building web applications from scratch and leading platform modernization, migration and revamp projects with React and Next.js.",
+    "I'm a frontend engineer with 9+ years of experience building web applications from scratch and leading platform modernization, migration and revamp projects with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
   ],
 };
