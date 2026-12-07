@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile, pages } from "@constant";
-import ResumeLink from "@components/ResumeLink";
+import NavResume from "@components/NavResume";
 import ExperienceMenu from "@components/ExperienceMenu";
 import ThemeToggle from "@components/ThemeToggle";
 import MobileMenu from "@components/MobileMenu";
@@ -32,9 +32,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-12">
-          <ResumeLink className={`btn ${styles.navResume}`}>
-            <span className={styles.navResumeText}>Download Resume</span>
-          </ResumeLink>
+          <NavResume />
           <ThemeToggle />
           <MobileMenu />
         </div>

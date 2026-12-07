@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { profile, pages } from "@constant";
 import { LaunchIcon } from "@components/Icons";
-import ResumeLink from "@components/ResumeLink";
+import ViewResume from "@components/ViewResume";
 import styles from "@components/portfolio.module.css";
 
 // The first screen of the home page: a tag with role and years, the big
@@ -26,7 +26,7 @@ export default function Hero() {
               Explore My Work <LaunchIcon />
               <span className="sparkles" aria-hidden><i /><i /><i /><i /><i /></span>
             </Link>
-            <ResumeLink className="btn btn-outline">Download Resume</ResumeLink>
+            <ViewResume />
           </div>
         </div>
 

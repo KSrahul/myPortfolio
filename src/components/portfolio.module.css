@@ -511,6 +511,95 @@
   width: min(460px, 100%);
 }
 
+/* The big popup for the resume PDF, and the PDF inside it. */
+.modal.modalWide {
+  width: 80vw;
+  max-height: 92vh;
+  padding: 20px;
+}
+
+/* On a phone the resume uses the whole width, as 80% is too narrow to read. */
+@media (max-width: 600px) {
+  .modal.modalWide {
+    width: 100%;
+    padding: 14px;
+  }
+}
+
+.resumeFrame {
+  display: block;
+  width: 100%;
+  height: 76vh;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* The "Download" button in the resume popup's top bar, beside the close button. */
+.modalDownload {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.resumeOpen {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.resumeOpen:hover {
+  color: var(--accent-light);
+}
+
+/* The resume button in two halves: "View Resume" and a download icon, split
+   by a thin line, inside one outlined button. The whole button lifts on hover. */
+.splitBtn {
+  display: inline-flex;
+  border: 1px solid var(--text-muted);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.splitBtn:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(124, 77, 255, 0.22);
+}
+
+.splitBtn .splitPart {
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--text);
+}
+
+/* Each half turns white when pointed at; the lift is on the whole button. */
+.splitBtn .splitPart:hover {
+  transform: none;
+  box-shadow: none;
+  background: var(--surface);
+}
+
+/* "View Resume" takes the spare width (e.g. full width on a phone). It's
+   shaded, so it and the download icon read as two separate buttons, and
+   turns white when pointed at. */
+.splitBtn .splitPart:first-child {
+  flex: 1;
+  justify-content: center;
+  background: var(--surface-light);
+}
+
+.splitBtn .splitPart:first-child:hover {
+  background: var(--surface);
+}
+
+.splitDownload {
+  padding: 12px 16px;
+  border-left: 1px solid var(--border) !important;
+}
+
 .contactList {
   display: flex;
   flex-direction: column;

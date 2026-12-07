@@ -1,6 +1,6 @@
 import { ContactProfile, ContactWays } from "@components/ContactDetails";
 import { SendIcon } from "@components/Icons";
-import ResumeLink from "@components/ResumeLink";
+import ViewResume from "@components/ViewResume";
 import { contact, profile } from "@constant";
 import styles from "@components/portfolio.module.css";
 // The Contact page, in two columns: on the left a heading, your photo and two
@@ -19,7 +19,7 @@ export default function Contact() {
           <ContactProfile />
           <div className={`${styles.heroButtons} flex gap-12`}>
             <a href={`mailto:${contact.email}`} className="btn btn-fill">Email Me <SendIcon /></a>
-            <ResumeLink className="btn btn-outline">Download Resume</ResumeLink>
+            <ViewResume />
           </div>
         </div>
         <div className={`${styles.card} ${styles.contactWaysCard}`}>
