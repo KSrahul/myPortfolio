@@ -2387,7 +2387,7 @@
 
 /* Your photo floats gently up and down, and its purple glow breathes. */
 .heroInitials {
-  animation: photoFloat 5s ease-in-out infinite, photoGlow 4s ease-in-out infinite;
+  animation: photoFloat 6s ease-in-out infinite, photoGlow 4s ease-in-out infinite;
 }
 
 @keyframes photoFloat {
