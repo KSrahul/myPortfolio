@@ -434,6 +434,25 @@
   flex-direction: column;
 }
 
+/* The dates in the role pill for the job you're in now: green, with a small
+   green dot before them. */
+.currentJob {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  color: var(--green-text);
+  font-weight: 500;
+}
+
+.currentJob::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c58b;
+}
+
 /* "View Projects" looks like a button, and fills with purple when the card is
    hovered, so it's clear the whole card can be opened. */
 .cardLink {
@@ -708,6 +727,12 @@
 
 .roleLine span {
   order: 2;
+}
+
+/* For the job you're in now, the green dot before the dates takes the place
+   of the grey one. */
+.roleLineCurrent::after {
+  display: none;
 }
 
 /* The company name flows like normal text, so a long name wraps neatly. Its

@@ -37,6 +37,8 @@ export default function CompanyPage({ params }: PageProps<"/experience/[company]
 async function CompanyContent({ params }: { params: PageProps<"/experience/[company]">["params"] }) {
   const job = findCompany((await params).company);
   if (!job) notFound();
+  // Whether this is the job you're in now (its dates end in "Present").
+  const current = job.period.endsWith("Present");
 
   return (
     <>
@@ -60,9 +62,11 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
                       </span>
                     </a>
                   </h1>
-                  <p className={styles.roleLine}>
+                  {/* For the job you're in now, the dates are green with a green dot
+                      in place of the grey one, as on the Experience cards. */}
+                  <p className={`${styles.roleLine} ${current ? styles.roleLineCurrent : ""}`}>
                     <strong>{job.role}</strong>
-                    <span className="text-muted">{job.period}</span>
+                    <span className={current ? styles.currentJob : "text-muted"}>{job.period}</span>
                   </p>
                 </div>
                 {/* On the right: the kind of business, e.g. "E-commerce". */}

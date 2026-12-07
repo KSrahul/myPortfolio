@@ -55,7 +55,7 @@ export const experience: Company[] = [
     demoNote: "Demo recordings use dummy test data. Seller names, order values, numbers and product images are not real.",
     logo: "/logos/snapdeal.jpg",
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
-    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Rebuilt three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch, about two months each, as modern headless frontends on React, Next.js 16 and TypeScript, making them easier and faster to use, and simplifying seller operations.",
+    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Rebuilt three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch, about two months each, as modern headless frontends on React, Next.js 16 and TypeScript, making them easier and faster to use, and simplifying seller business operations.",
     details: [
       "Independently redesigned and migrated the Ads and Seller platforms from a legacy monolithic architecture (Ember.js, AngularJS, Java) to a modern headless architecture on React, Next.js and TypeScript, using SSR, SSG, RSC and CSR with REST API integration.",
       "Collaborate with backend teams on API design for the frontend, including a BFF pattern and custom tokenization to connect users with the frontend, and work with designers, product managers, business leaders and the CPTO to solve seller pain points.",
@@ -160,6 +160,7 @@ export const experience: Company[] = [
         mediaRatio: "3456 / 1810",
         gallery: [
           { src: "/projects/snapdeal/adtech-create-campaign.jpg", label: "Create campaign" },
+          { src: "/projects/snapdeal/adtech-wallet.jpg", label: "Ads wallet" },
           { src: "/projects/snapdeal/adtech-select-products.jpg", label: "Select catalog" },
         ],
       },
@@ -293,7 +294,7 @@ export const experience: Company[] = [
           challenge: "The site ran on a PHP, Laravel and jQuery monolith.",
           problems: [
             "Outdated designs, and slow page loads, with a Lighthouse score of only ~21.",
-            "Slow pages meant less visibility on search, which held back daily website bookings.",
+            "Slow pages meant less visibility on search and more users dropping off, which held back daily website bookings.",
             "The mobile site didn't look or feel like the EazyDiner mobile app.",
           ],
           challenges: [

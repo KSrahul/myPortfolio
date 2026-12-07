@@ -30,7 +30,13 @@ export default function Journey() {
                   The role and the years each stay whole, so if the pill is too narrow
                   it breaks at the dot, never in the middle of "2025 – Present". */}
               <span className={`${styles.heroTag} ${styles.roleTag}`}>
-                <span className={styles.noWrap}>{job.cardRole ?? job.role}</span> • <span className={styles.noWrap}>{job.shortPeriod}</span>
+                {/* For the job you're in now, the dates show a small green dot and are green. */}
+                {/* (Its green dot takes the place of the grey "•" between role and dates.) */}
+                {job.period.endsWith("Present") ? (
+                  <><span className={styles.noWrap}>{job.cardRole ?? job.role}</span> <span className={`${styles.noWrap} ${styles.currentJob}`}>{job.shortPeriod}</span></>
+                ) : (
+                  <><span className={styles.noWrap}>{job.cardRole ?? job.role}</span> • <span className={styles.noWrap}>{job.shortPeriod}</span></>
+                )}
               </span>
               <p className={`${styles.cardText} text-muted`}>{job.projects.map((project) => project.name).join(" • ")}</p>
               <span className={`${styles.cardLink} flex items-center gap-8`}>View Projects <HappyIcon /></span>
