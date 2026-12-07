@@ -26,7 +26,7 @@ export default function ExperienceMenu() {
   return (
     <div className={styles.navDropdown} onMouseLeave={() => setClosed(false)}>
       <Link href={pages.experience} className={`flex items-center gap-8 ${onExperience ? styles.navActive : ""}`} onClick={close}>
-        Experience <ChevronIcon />
+        Experience <ChevronIcon className={styles.navChevron} />
       </Link>
       <div className={`${styles.navMenu} ${closed ? styles.navMenuClosed : ""}`}>
         {experience.map((job) => (

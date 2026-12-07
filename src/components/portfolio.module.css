@@ -4,7 +4,10 @@
   top: 0;
   z-index: 10;
   padding: 16px 0;
-  background: var(--nav-bg);
+  /* The same soft purple glow at both ends, so both sides of the bar match. */
+  /* background:
+    linear-gradient(90deg, rgba(139, 92, 246, 0.1), transparent 35%, transparent 65%, rgba(139, 92, 246, 0.1)),
+    var(--nav-bg); */
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -39,6 +42,12 @@
 /* In the Experience list the picked company is just purple. */
 .navMenu .navActive {
   text-decoration: none;
+}
+
+/* The down arrow beside "Experience", nudged 1px lower to line up with the text. */
+.navChevron {
+  position: relative;
+  top: 1px;
 }
 
 /* "Experience" opens its list of companies while hovered or focused. */
@@ -437,20 +446,28 @@
 /* The dates in the role pill for the job you're in now: green, with a small
    green dot before them. */
 .currentJob {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
   margin-left: 4px;
   color: var(--green-text);
   font-weight: 500;
 }
 
+/* The dot sits in the line like a letter, centred on the text, so the dates
+   stay on the same line as the role. */
 .currentJob::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 6px;
   border-radius: 50%;
   background: #22c58b;
+  vertical-align: middle;
+}
+
+/* A little bigger on the company page, where the text is larger. */
+.roleLine .currentJob::before {
+  width: 6px;
+  height: 6px;
 }
 
 /* "View Projects" looks like a button, and fills with purple when the card is
@@ -2368,6 +2385,23 @@
   }
 }
 
+/* Your photo floats gently up and down, and its purple glow breathes. */
+.heroInitials {
+  animation: photoFloat 5s ease-in-out infinite, photoGlow 4s ease-in-out infinite;
+}
+
+@keyframes photoFloat {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes photoGlow {
+  50% {
+    box-shadow: 0 0 110px var(--photo-ring-glow);
+  }
+}
+
 /* Skill and tech chips lift a little and fill with purple on hover. */
 .chip {
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -2425,6 +2459,7 @@
 /* Visitors who ask their device for less motion get none of the above. */
 @media (prefers-reduced-motion: reduce) {
 
+  .heroInitials,
   .ctaBanner,
   .mobileNav>*,
   .navMenu a,
