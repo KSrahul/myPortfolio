@@ -621,3 +621,97 @@ button:hover .icon-happy .icon-face {
 }
 
 /*  */
+
+/* Switching theme: for light, a glowing sun rises from the bottom while the
+   page warms up; for dark, a moon drops in from the top while the page
+   darkens. The page colour fades over everything, the theme changes behind
+   it, then both fade away. The switch button sets data-sweep while this plays. */
+html[data-sweep]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: linear-gradient(to top, #ffd2a1, #fbe3ef 35%, #f7f7fc 70%);
+  animation: themeWash 0.65s ease-out forwards;
+}
+
+html[data-sweep="dark"]::after {
+  background: linear-gradient(to bottom, #070815 55%, #1d1748);
+}
+
+/* The sun: a warm glowing ball. */
+html[data-sweep]::before {
+  content: "";
+  position: fixed;
+  top: 32vh;
+  left: calc(50% - 45px);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  z-index: 10000;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff6d5 30%, #ffc46b 65%, #ff9a3c);
+  box-shadow: 0 0 70px 25px rgba(255, 170, 70, 0.55);
+  animation: sunUp 0.65s ease-out forwards;
+}
+
+/* The moon: a pale crescent with a soft purple glow. */
+html[data-sweep="dark"]::before {
+  background: none;
+  box-shadow: inset -22px 10px 0 0 #ece9ff, 0 0 50px 6px rgba(167, 139, 250, 0.35);
+  animation-name: moonDown;
+}
+
+/* While this plays, buttons take their new colours at once instead of
+   fading into them, so they don't blink. */
+html[data-sweep] .btn {
+  transition: none;
+}
+
+@keyframes themeWash {
+  0% {
+    opacity: 0;
+  }
+
+  35%,
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sunUp {
+  0% {
+    transform: translateY(75vh);
+  }
+
+  60% {
+    transform: none;
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-4vh);
+    opacity: 0;
+  }
+}
+
+@keyframes moonDown {
+  0% {
+    transform: translateY(-50vh) rotate(-30deg);
+  }
+
+  60% {
+    transform: none;
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(4vh);
+    opacity: 0;
+  }
+}

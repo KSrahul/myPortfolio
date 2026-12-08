@@ -18,10 +18,22 @@ export default function ThemeToggle() {
     if (saved) document.documentElement.setAttribute("data-theme", saved);
   }, []);
 
+  // A sun rises (light) or a moon drops in (dark) while the page fades to the
+  // new colour (see "sunUp" and "moonDown" in globals.css). The theme changes
+  // while the page is covered, then it all fades away. Clicks while it plays
+  // are ignored. Visitors who turned motion off get the switch at once.
   function toggle() {
-    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem(themeKey, next);
+    const root = document.documentElement;
+    if (root.dataset.sweep) return;
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    const apply = () => {
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(themeKey, next);
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+    root.dataset.sweep = next;
+    setTimeout(apply, 330);
+    setTimeout(() => delete root.dataset.sweep, 650);
   }
 
   return (
