@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pages, pageMeta } from "@constant";
 import Journey from "@components/Journey";
 import CtaBanner from "@components/CtaBanner";
 import styles from "@components/portfolio.module.css";
@@ -14,4 +15,4 @@ export default function ExperiencePage() {
   );
 }
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = pageMeta("Experience", pages.experience, "Rahul Alam's work at Snapdeal, EazyDiner and Ampersand Design: platforms built and migrated with React and Next.js, with demos, case studies and Lighthouse results.");

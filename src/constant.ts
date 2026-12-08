@@ -24,6 +24,8 @@ export const profile = {
   ],
 };
 
+// The live site's address, used for search engines and link previews.
+export const siteUrl = "https://www.rahulalam.dev";
 // Every page's address. Link to pages through this, never by typing the path.
 export const pages = {
   home: "/",
@@ -662,4 +664,17 @@ export interface Project {
   // The story shown in the Case Study panel. The button only shows when this is set.
   // "problems" is an optional list of what was wrong for the users.
   caseStudy?: { challenge: string; problems?: string[]; challenges?: string[]; role: string; decisions: string[]; result: string };
+}
+
+// The search and link preview details for one page: its title, a short
+// description, and its own address (so Google treats it as the main copy).
+export function pageMeta(title: string, path: string, description: string) {
+  const url = `${siteUrl}${path === "/" ? "" : path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    // The share picture is made by app/opengraph-image.tsx.
+    openGraph: { type: "website" as const, siteName: profile.name, url, title: `${title} | ${profile.name}`, description, images: "/opengraph-image" },
+  };
 }

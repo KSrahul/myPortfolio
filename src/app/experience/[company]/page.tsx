@@ -8,7 +8,7 @@ import MediaSlider from "@components/MediaSlider";
 import WorkDetails from "@components/WorkDetails";
 import CtaBanner from "@components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "@components/Icons";
-import { experience, pages, type Company } from "@constant";
+import { experience, pages, pageMeta, type Company } from "@constant";
 import styles from "@components/portfolio.module.css";
 
 // One company's page (e.g. /experience/snapdeal): the role, the projects as
@@ -180,7 +180,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/experience/[company]">): Promise<Metadata> {
   const job = findCompany((await params).company);
-  return job ? { title: job.company, description: job.summary } : {};
+  return job ? pageMeta(job.company, pages.company(job.id), job.summary) : {};
 }
 
 function findCompany(id: string): Company | undefined {

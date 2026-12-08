@@ -1,0 +1,46 @@
+# Rahul Alam
+
+> Senior Frontend Engineer with 9+ years of experience, based in Gurgaon, India. Builds web applications from scratch and leads platform modernization, migration and revamp projects with React, Next.js 16 and TypeScript, using headless architecture and REST APIs. Currently at Snapdeal (AceVector Group).
+
+Rahul is strongest at headless architecture, REST API integration, performance optimization (Core Web Vitals, Lighthouse), frontend security and reusable component systems. He works closely with designers, product managers, backend teams and business leaders.
+
+Key results:
+- Snapdeal: rebuilt 3 legacy monolithic apps (Ember.js, AngularJS, Java), 10–15 years old, as headless React / Next.js 16 frontends in about two months each. Seller flows became 64% faster and the Lighthouse score rose from ~32 to 97+.
+- EazyDiner: led the frontend of eazydiner.com from scratch and migrated it from a PHP / Laravel / jQuery monolith to headless React and Next.js. The Lighthouse score rose from ~21 to 96+ and website bookings grew 55%+.
+- Delivered white-label dining platforms for Axis Bank and IndusInd Bank, plus Livetable and Postcard Resorts.
+
+## Experience
+
+- [Snapdeal (AceVector Group)](https://www.rahulalam.dev/experience/snapdeal): Senior Software Engineer - Frontend, Sep 2025 – Present. E-commerce. Leads the Seller Panel, Ad-tech and AdOps platforms: architecture, UI, performance and deployments.
+- [EazyDiner](https://www.rahulalam.dev/experience/eazydiner): Senior Frontend Engineer, Oct 2019 – Sep 2025. Food-tech and dining. EazyDiner web and mobile site, white-label bank platforms, Livetable, Postcard Resorts.
+- [Ampersand Design](https://www.rahulalam.dev/experience/ampersand): Frontend Engineer, Oct 2017 – Sep 2019. Design agency. Brand and marketing websites for Max Life Insurance, SBI Card, TQIW, LivFin and TrueMe; custom WordPress themes.
+
+## Skills
+
+- Frontend: React, Next.js 16, TypeScript, JavaScript, HTML, CSS, SCSS, jQuery, Ant Design, Recharts, TanStack Virtual, Context API, Jest
+- Architecture and performance: headless architecture, micro-frontends, REST API integration, SSR / SSG / RSC / CSR, Core Web Vitals, Lighthouse
+- Frontend security: HSTS, CSP, clickjacking protection, HttpOnly and secure cookies, XSS prevention
+- Analytics: WebEngage, Microsoft Clarity, Google Search Console, Google Tag Manager
+- Deployment and tools: Git, Jenkins, ArgoCD, WordPress
+- Design and AI tools: Figma, Zeplin, Cursor, Kiro
+- Backend (APIs): PHP / Laravel (intermediate)
+
+## Pages
+
+- [Home](https://www.rahulalam.dev/): overview and professional journey
+- [Experience](https://www.rahulalam.dev/experience): all roles with projects, demos and case studies
+- [Skills](https://www.rahulalam.dev/skills): full skill list
+- [About](https://www.rahulalam.dev/about): background and how he works
+- [Contact](https://www.rahulalam.dev/contact): ways to get in touch
+- [Resume (PDF)](https://www.rahulalam.dev/Rahul-Alam-Resume.pdf): one-page resume
+
+## Contact
+
+- Email: rahul.alam9873@gmail.com
+- Phone: +91-9873364404
+- LinkedIn: https://www.linkedin.com/in/rahulalam
+- Location: Gurgaon, India
+
+## Optional
+
+- Education: Bachelor of Computer Applications, Subharti University, 2021 – 2024

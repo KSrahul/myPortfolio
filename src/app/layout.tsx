@@ -5,7 +5,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import Navbar from "@components/Navbar";
-import { profile, themeKey, clarityId } from "@constant";
+import { profile, themeKey, clarityId, siteUrl } from "@constant";
 
 // Every page shares the top bar and the footer.
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -57,7 +57,16 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+// The page title and description for search results, plus the card with your
+// photo that shows when the site's link is shared on LinkedIn, WhatsApp, Slack
+// and so on.
+const description = `${profile.name}, ${profile.role} with ${profile.years.toLowerCase()} of experience in ${profile.location}. ${profile.stack}.`;
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: `${profile.name} | ${profile.role}`, template: `%s | ${profile.name}` },
-  description: `${profile.name}, ${profile.role} with ${profile.years} of experience. ${profile.stack}.`,
+  description,
+  alternates: { canonical: siteUrl },
+  openGraph: { type: "profile", siteName: profile.name, url: siteUrl, title: `${profile.name} | ${profile.role}`, description },
+  // The large share picture comes from opengraph-image.tsx.
+  twitter: { card: "summary_large_image", title: `${profile.name} | ${profile.role}`, description },
 };

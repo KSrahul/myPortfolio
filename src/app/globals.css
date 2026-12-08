@@ -634,6 +634,7 @@ html[data-sweep]::after {
   pointer-events: none;
   background: linear-gradient(to top, #ffd2a1, #fbe3ef 35%, #f7f7fc 70%);
   animation: themeWash 0.65s ease-out forwards;
+  will-change: opacity;
 }
 
 html[data-sweep="dark"]::after {
@@ -654,6 +655,8 @@ html[data-sweep]::before {
   background: radial-gradient(circle, #fff6d5 30%, #ffc46b 65%, #ff9a3c);
   box-shadow: 0 0 70px 25px rgba(255, 170, 70, 0.55);
   animation: sunUp 0.65s ease-out forwards;
+  /* Own layer, so the glow is drawn once and only moved, not redrawn. */
+  will-change: transform, opacity;
 }
 
 /* The moon: a pale crescent with a soft purple glow. */
@@ -663,10 +666,13 @@ html[data-sweep="dark"]::before {
   animation-name: moonDown;
 }
 
-/* While this plays, buttons take their new colours at once instead of
-   fading into them, so they don't blink. */
-html[data-sweep] .btn {
-  transition: none;
+/* While this plays, everything takes its new colours at once instead of
+   fading into them, so they don't blink and the page isn't busy with
+   hundreds of colour fades while the sun or moon moves. */
+html[data-sweep] *,
+html[data-sweep] *::before,
+html[data-sweep] *::after {
+  transition: none !important;
 }
 
 @keyframes themeWash {
