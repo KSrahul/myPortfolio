@@ -10,7 +10,7 @@ export const profile = {
   location: "Gurgaon, India",
   headline: "Building Scalable",
   headlineHighlight: "Web Experiences",
-  stack: "React | Next.js 16 | Headless Architecture",
+  stack: "Monolithic Apps → Headless Architecture | React | Next.js 16",
   // Put your photo in /public (e.g. /public/profile.jpg) and set its path here.
   // While it's empty, a circle with your initials shows instead.
   photo: "/profile-avatar.jpg",

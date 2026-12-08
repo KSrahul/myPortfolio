@@ -12,7 +12,7 @@ export default function Hero() {
     <section className={styles.hero}>
       <div className={`container ${styles.heroInner}`}>
         <div>
-          <span className={styles.heroTag}>{profile.role} • {profile.years}</span>
+          <span className={`${styles.heroTag} ${styles.heroBadge}`}>{profile.role} • <strong>{profile.years}</strong></span>
           <h1 className={styles.heroTitle}>
             {profile.headline}
             <br />

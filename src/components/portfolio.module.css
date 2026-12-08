@@ -206,6 +206,21 @@
   font-size: 14px;
 }
 
+/* The role and years pill on the home page only: a purple tint and a bolder
+   look, so it's noticed first. The company cards keep the plain pill. */
+.heroBadge {
+  padding: 9px 16px;
+  background: rgba(124, 77, 255, 0.1);
+  border-color: rgba(124, 77, 255, 0.35);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.heroBadge strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
 /* The role pill under a company name: the hero pill's look, with a little
    space above it. */
 .roleTag {
@@ -587,7 +602,7 @@
 }
 
 /* The resume button in two halves: "View Resume" and a download icon, split
-   by a thin line, inside one outlined button. The whole button lifts on hover. */
+   by a thin line, inside one outlined button. The whole button glows on hover but stays in place. */
 .splitBtn {
   display: inline-flex;
   border: 1px solid var(--text-muted);
@@ -603,7 +618,6 @@
 
 .splitBtn:hover {
   border-color: var(--accent-light);
-  transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(124, 77, 255, 0.22);
 }
 
