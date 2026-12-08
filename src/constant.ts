@@ -57,7 +57,7 @@ export const experience: Company[] = [
     demoNote: "Demo recordings use dummy test data. Seller names, order values, numbers and product images are not real.",
     logo: "/logos/snapdeal.jpg",
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
-    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Rebuilt three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch, about two months each, as modern headless frontends on React, Next.js 16 and TypeScript, making them easier and faster to use, and simplifying seller business operations.",
+    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Migrated and redesigned three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch into headless frontends using React, Next.js 16 and TypeScript, making them faster, easier to use, modern-looking while simplifying seller business operations.",
     details: [
       "Independently redesigned and migrated the Ads and Seller platforms from a legacy monolithic architecture (Ember.js, AngularJS, Java) to a modern headless architecture on React, Next.js and TypeScript, using SSR, SSG, RSC and CSR with REST API integration.",
       "Collaborate with backend teams on API design for the frontend, including a BFF pattern and custom tokenization to connect users with the frontend, and work with designers, product managers, business leaders and the CPTO to solve seller pain points.",
@@ -234,7 +234,7 @@ export const experience: Company[] = [
         group: "Seller Panel",
         status: "Live",
         points: [
-          "Rebuilt the entire 10–15-year-old platform from scratch within 2 months, as a modern, fast-loading headless frontend.",
+          "Migrated and redesigned the entire 10–15-year-old platform from scratch within 2 months into a modern, fast-loading headless frontend.",
           "Listing, order and other seller flows became 64% faster, driving higher seller adoption, especially among new sellers.",
           "Easier business operations on desktop, the mobile site or as a PWA, with in-app notifications for orders received, cancelled or returned.",
           "A safer panel, with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
@@ -244,7 +244,7 @@ export const experience: Company[] = [
         group: "Ad-tech",
         status: "Live",
         points: [
-          "Rebuilt the entire 10–15-year-old platform from scratch within 2 months, as a modern, fast-loading headless frontend.",
+          "Migrated and redesigned the entire 10–15-year-old platform from scratch within 2 months into a modern, fast-loading headless frontend.",
           "Sellers no longer ask the Snapdeal team to manage their ads: they create campaigns and track clicks, sales, spend and ROI on their own.",
           "Product lists stay smooth to scroll, even with thousands of products across many pages.",
           "Sellers pay for their ads online through Razorpay, adding money to their ad balance to keep campaigns running.",
