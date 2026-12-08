@@ -12,7 +12,7 @@ export default function ResumeLink({ className, children }: { className: string;
     setTimeout(() => setDownloaded(false), 2500);
   }
   return (
-    <a href={profile.resumeUrl} download aria-label="Download Resume" className={`${className} ${downloaded ? "is-downloaded" : ""}`} onClick={showTick}>
+    <a href={profile.resumeUrl} download aria-label="Download Resume" title="Download PDF" className={`${className} ${downloaded ? "is-downloaded" : ""}`} onClick={showTick}>
       {children} <DownloadIcon />
     </a>
   );

@@ -9,8 +9,11 @@ import styles from "@components/portfolio.module.css";
 export default function ResumeModal({ onClose }: { onClose: () => void }) {
   return (
     <Modal title="Resume" wide onClose={onClose} actions={<ResumeLink className={`btn btn-fill ${styles.modalDownload}`}>Download</ResumeLink>}>
-      {/* No page list on the side, and the resume opens at 75% zoom. */}
-      <iframe src={`${profile.resumeUrl}#navpanes=0&zoom=75`} title={`${profile.name} resume`} className={styles.resumeFrame} />
+      {/* No page list on the side, and the resume opens at 75% zoom. The
+          "Loading resume…" text sits behind it and is covered once it shows. */}
+      <div className={styles.resumeBox}>
+        <iframe src={`${profile.resumeUrl}#navpanes=0&zoom=75`} title={`${profile.name} resume`} className={styles.resumeFrame} />
+      </div>
       <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className={`${styles.resumeOpen} text-muted`}>Open in a new tab ↗</a>
     </Modal>
   );

@@ -19,6 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={manrope.variable} data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Quietly downloads the resume once the page is idle, so the resume
+            popup opens it right away instead of waiting for the download. */}
+        <link rel="prefetch" href={profile.resumeUrl} />
       </head>
       <body>
         <Navbar />
@@ -46,7 +49,9 @@ const themeScript = `(function(){if("scrollRestoration" in history)history.scrol
 
 // Microsoft Clarity's tracking code, as given in the Clarity dashboard. It
 // does nothing on your own machine (localhost), even in a production build.
-const clarityScript = `if(!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});`;
+// It also skips your own visits: open the site once with ?notrack=1 and this
+// browser is remembered and never tracked; ?notrack=0 turns tracking back on.
+const clarityScript = `try{var n=new URLSearchParams(location.search).get("notrack");if(n==="1")localStorage.setItem("notrack","1");if(n==="0")localStorage.removeItem("notrack")}catch(e){}var skip=false;try{skip=localStorage.getItem("notrack")==="1"}catch(e){}if(!skip&&!/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});`;
 const manrope = Manrope({
   variable: "--font-main",
   subsets: ["latin"],
