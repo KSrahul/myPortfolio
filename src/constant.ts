@@ -527,13 +527,16 @@ export const experience: Company[] = [
         // No recording or screenshots, so the picture box shows a
         // "View Projects" button that opens this list of live websites.
         links: [
+          { label: "SBI Card", url: "https://www.sbicard.com/" },
+          { label: "Axis Max Life Insurance", url: "https://www.axismaxlife.com/" },
           { label: "RJ Corp", url: "https://www.rjcorp.in/" },
           { label: "TQIW", url: "https://tqiw.org/" },
           { label: "truMe", url: "https://www.trume.in/" },
           { label: "LivFin", url: "https://livfin.com/" },
-          { label: "&ratio", url: "https://www.andratio.co.uk/" },
-          { label: "China India Foundation", url: "https://chinaindiafoundation.org/" },
-          { label: "SM", url: "https://ksrahul.github.io/SM/" },
+          // { label: "&ratio", url: "https://www.andratio.co.uk/" },
+          // { label: "China India Foundation", url: "https://chinaindiafoundation.org/" },
+          // Built but never launched; kept on GitHub Pages to show the work.
+          { label: "SM (demo, not launched)", url: "https://ksrahul.github.io/SM/" },
         ],
       },
     ],
