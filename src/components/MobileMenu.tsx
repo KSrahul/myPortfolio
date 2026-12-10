@@ -33,6 +33,8 @@ export default function MobileMenu() {
                   <CompanyLogo src={job.logo} name={job.company} />
                   <span>
                     {job.company}
+                    {/* A pulsing green dot beside the company you work at now. */}
+                    {job.period.endsWith("Present") && <span className={styles.liveDot} />}
                     <span className={styles.mobileCompanyYears}>{job.shortPeriod}</span>
                   </span>
                 </Link>

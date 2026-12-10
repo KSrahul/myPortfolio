@@ -496,6 +496,55 @@
   vertical-align: middle;
 }
 
+/* A pulsing green dot, like a "live" light, beside your current company's
+   name in the menus and in the home page tag. */
+.liveDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 8px;
+  border-radius: 50%;
+  background: #22c58b;
+  vertical-align: middle;
+  animation: livePulse 2s ease-out infinite;
+}
+
+/* The current company in the home page tag: a link to its page. */
+.heroNow {
+  color: var(--green-text);
+  font-weight: 600;
+  /* The dot and the name stay together if the tag wraps on a phone. */
+  white-space: nowrap;
+}
+
+/* The home page tag opens your current company's page. On hover only its
+   outline turns purple. */
+.heroBadgeLink {
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.heroBadgeLink:hover {
+  border-color: var(--accent);
+}
+
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 139, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 139, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .liveDot {
+    animation: none;
+  }
+}
+
 /* A little bigger on the company page, where the text is larger. */
 .roleLine .currentJob::before {
   width: 6px;

@@ -677,7 +677,7 @@ export function pageMeta(title: string, path: string, description: string) {
     title,
     description,
     alternates: { canonical: url },
-    // The share picture is made by app/opengraph-image.tsx.
-    openGraph: { type: "website" as const, siteName: profile.name, url, title: `${title} | ${profile.name}`, description, images: "/opengraph-image" },
+    // The share picture is app/opengraph-image.png.
+    openGraph: { type: "website" as const, siteName: profile.name, url, title: `${title} | ${profile.name}`, description, images: "/opengraph-image.png" },
   };
 }

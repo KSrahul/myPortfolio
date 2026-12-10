@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { profile, pages } from "@constant";
+import { profile, pages, experience } from "@constant";
 import { LaunchIcon } from "@components/Icons";
 import ViewResume from "@components/ViewResume";
 import styles from "@components/portfolio.module.css";
@@ -12,7 +12,17 @@ export default function Hero() {
     <section className={styles.hero}>
       <div className={`container ${styles.heroInner}`}>
         <div>
-          <span className={`${styles.heroTag} ${styles.heroBadge}`}>{profile.role} • <strong>{profile.years}</strong></span>
+          {/* Ends with the company you work at now, with the pulsing green dot.
+              The whole tag opens that company's page. "Snapdeal (AceVector)"
+              shows as "Snapdeal". */}
+          <Link href={current ? pages.company(current.id) : pages.experience} className={`${styles.heroTag} ${styles.heroBadge} ${styles.heroBadgeLink}`}>
+            {profile.role} • <strong>{profile.years}</strong>{" "}
+            {current && (
+              <span className={styles.heroNow}>
+                <span className={styles.liveDot} />{current.company.split(" (")[0]}
+              </span>
+            )}
+          </Link>
           <h1 className={styles.heroTitle}>
             {profile.headline}
             <br />
@@ -50,3 +60,6 @@ export default function Hero() {
     </section>
   );
 }
+
+// The job you're in now.
+const current = experience.find((job) => job.period.endsWith("Present"));

@@ -30,7 +30,11 @@ export default function ExperienceMenu() {
       </Link>
       <div className={`${styles.navMenu} ${closed ? styles.navMenuClosed : ""}`}>
         {experience.map((job) => (
-          <Link key={job.id} href={pages.company(job.id)} prefetch className={pathname === pages.company(job.id) ? styles.navActive : ""} onClick={close}>{job.company}</Link>
+          <Link key={job.id} href={pages.company(job.id)} prefetch className={pathname === pages.company(job.id) ? styles.navActive : ""} onClick={close}>
+            {job.company}
+            {/* A pulsing green dot beside the company you work at now. */}
+            {job.period.endsWith("Present") && <span className={styles.liveDot} title="Currently working here" />}
+          </Link>
         ))}
       </div>
     </div>

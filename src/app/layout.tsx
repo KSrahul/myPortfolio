@@ -67,6 +67,6 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: siteUrl },
   openGraph: { type: "profile", siteName: profile.name, url: siteUrl, title: `${profile.name} | ${profile.role}`, description },
-  // The large share picture comes from opengraph-image.tsx.
+  // The large share picture is app/opengraph-image.png.
   twitter: { card: "summary_large_image", title: `${profile.name} | ${profile.role}`, description },
 };
