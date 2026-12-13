@@ -3015,20 +3015,14 @@
 
 /* ---------- Aurora background ----------
    Three large, very soft colour glows (purple, pink and blue) fixed behind
-   Home, Experience, About and Contact, each drifting slowly on its own path, so the
-   site feels gently alive. They sit under all the content. */
+   Home and Experience, each drifting slowly on its own path. They stay in
+   place on the screen while the page scrolls over them. */
 .aurora {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 110vh;
+  position: fixed;
+  inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  /* The glow sits behind the top of the page only, and fades out below it,
-     so the rest of the page stays plain. */
-  mask: linear-gradient(#000 55%, transparent);
 }
 
 .aurora::before,
@@ -3114,6 +3108,7 @@
   background-image: radial-gradient(rgba(139, 92, 246, 0.35) 1px, transparent 1.5px);
   background-size: 22px 22px;
   mask: linear-gradient(90deg, #000, transparent calc(50% - 560px), transparent calc(50% + 560px), #000);
+  /* display: none; */
 }
 
 /* Hidden when the window is too narrow to leave room beside the content. */
