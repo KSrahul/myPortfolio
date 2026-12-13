@@ -5,17 +5,18 @@ import { themeKey } from "@constant";
 import { SunIcon, MoonIcon } from "@components/Icons";
 import styles from "@components/portfolio.module.css";
 
-// The light / dark switch in the top bar. The choice is saved in the browser,
-// so the site opens in the same theme next time. The page itself picks the
+// The light / dark switch in the top bar. Until it's used, the site follows
+// the device's light / dark setting. The choice is saved in the browser, so
+// the site opens in the same theme next time. The page itself picks the
 // saved theme before it shows (see the small script in layout.tsx), so there's
-// no flash of the wrong colours. Both icons are always there, and the styles
-// show the sun in dark mode and the moon in light mode.
+// no flash of the wrong colours. It shows the sun in light mode and the
+// moon in dark mode.
 export default function ThemeToggle() {
   // While developing, React redraws the page once and wipes the theme the
   // script set, so put it back. This does nothing on the live site.
   useLayoutEffect(() => {
-    const saved = localStorage.getItem(themeKey);
-    if (saved) document.documentElement.setAttribute("data-theme", saved);
+    const theme = localStorage.getItem(themeKey) ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
   }, []);
 
   // A sun rises (light) or a moon drops in (dark) while the page fades to the
@@ -37,9 +38,12 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" className={styles.themeToggle} onClick={toggle} aria-label="Switch between light and dark theme" title="Switch theme">
-      <SunIcon className={styles.sunIcon} />
-      <MoonIcon className={styles.moonIcon} />
+    // A sliding switch: the sun sits on the left and the moon on the right,
+    // and a round knob slides behind whichever one is on (see .themeSwitch).
+    <button type="button" className={styles.themeSwitch} onClick={toggle} aria-label="Switch between light and dark theme" title="Switch theme">
+      <span className={`${styles.themeKnob} theme-knob`} aria-hidden />
+      <SunIcon className={styles.knobSun} />
+      <MoonIcon className={styles.knobMoon} />
     </button>
   );
 }

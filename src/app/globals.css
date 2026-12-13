@@ -1,7 +1,7 @@
 /* Colours used across the site. These are the dark set: a dark navy
-   background with purple accents. The page opens in light mode (data-theme
-   "light" on <html>, see layout.tsx), so the light set below shows unless the
-   visitor picks dark with the theme switch in the top bar. */
+   background with purple accents. The light set below is used when the page
+   is in light mode: by default the page follows the visitor's device setting,
+   until they pick a theme with the switch in the top bar (see layout.tsx). */
 :root {
   --bg: #070815;
   --surface: #11132a;
@@ -12,7 +12,7 @@
   --accent: #7c4dff;
   --accent-light: #a78bfa;
   /* The see-through top bar. */
-  --nav-bg: rgba(7, 8, 21, 0.85);
+  --nav-bg: rgba(7, 8, 21, 0.94);
   /* The purple glow behind the photo, and around its circle. */
   --photo-glow: rgba(124, 77, 255, 0.35);
   --photo-ring-glow: rgba(124, 77, 255, 0.45);
@@ -33,7 +33,7 @@
   --text-muted: #4a4d6b;
   --accent: #7c4dff;
   --accent-light: #6a3cf0;
-  --nav-bg: rgba(247, 247, 252, 0.85);
+  --nav-bg: rgba(247, 247, 252, 0.94);
   /* A lighter glow, as a strong one looks hazy on white. */
   --photo-glow: rgba(124, 77, 255, 0.16);
   --photo-ring-glow: rgba(124, 77, 255, 0.25);
@@ -506,6 +506,27 @@ button:hover .icon-happy .icon-face {
   background: #6a3cf0;
 }
 
+/* "Explore My Work" on the home page: a soft purple ring keeps spreading out
+   from it, so the eye goes there first. It stops while hovered. */
+.btn-launch {
+  animation: ctaPulse 2.4s ease-out infinite;
+}
+
+.btn-launch:hover {
+  animation: none;
+}
+
+@keyframes ctaPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 77, 255, 0.55);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(124, 77, 255, 0);
+  }
+}
+
 .btn-outline {
   border-color: var(--text-muted);
   color: var(--text);
@@ -520,10 +541,17 @@ button:hover .icon-happy .icon-face {
   padding: 70px 0 0;
 }
 
+/* The thin line at the very bottom of the home page: your name on the left,
+   the links on the right. */
 .footer {
-  padding: 40px 0;
-  text-align: center;
+  margin-top: 56px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
   font-size: 13px;
+}
+
+.footer a:hover {
+  color: var(--accent-light);
 }
 
 /* Page opening: the page fades in, and its sections slide up a little one
@@ -533,7 +561,7 @@ button:hover .icon-happy .icon-face {
    background to its own box while opening, so it showed cut off. */
 .page-enter {
   animation: pageFade 0.45s ease-out backwards;
-  margin-bottom: 40px;
+  /* margin-bottom: 40px; */
 }
 
 @keyframes pageFade {
@@ -602,21 +630,187 @@ button:hover .icon-happy .icon-face {
   }
 }
 
+/* The parts of the home page (Journey, Skills, About) are split by a short
+   soft line in the middle that fades out at both ends, with the same room
+   above and below it. */
+.section-divided {
+  position: relative;
+  margin-top: 56px;
+  padding-top: 56px;
+}
+
+.section-divided::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(720px, 80%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(124, 77, 255, 0.35), transparent);
+}
+
+/* The heading of each part of the home page, with a short line of text
+   under it. */
 .section-title {
-  font-size: 32px;
+  font-size: clamp(28px, 3.4vw, 32px);
   font-weight: 700;
-  text-align: center;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .section-subtitle {
   margin-top: 8px;
-  text-align: center;
   color: var(--text-muted);
+  font-size: 14px;
 }
+
+/* Section heading pictures (the animated icons on the right of the home
+   page headings, see Icons.tsx). They keep playing gently all the time. */
+
+/* Laptop: the three code lines type out one after another, stay, then clear
+   and start again; the cursor blinks. */
+.anim-laptop .code-line {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: typeLine 4s ease-in-out infinite;
+}
+
+.anim-laptop .code-line:nth-of-type(3) {
+  animation-delay: 0.35s;
+}
+
+.anim-laptop .code-line:nth-of-type(4) {
+  animation-delay: 0.7s;
+}
+
+.anim-laptop .code-cursor {
+  animation: cursorBlink 1s steps(1) infinite;
+}
+
+@keyframes typeLine {
+
+  0%,
+  8% {
+    stroke-dashoffset: 20;
+  }
+
+  30%,
+  80% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* </>: the brackets move apart and back, and the slash turns a little. */
+.anim-code .code-left,
+.anim-code .code-right,
+.anim-code .code-slash {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-code .code-left {
+  animation: codeLeft 2.4s ease-in-out infinite;
+}
+
+.anim-code .code-right {
+  animation: codeRight 2.4s ease-in-out infinite;
+}
+
+.anim-code .code-slash {
+  animation: codeSlash 2.4s ease-in-out infinite;
+}
+
+@keyframes codeLeft {
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes codeRight {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes codeSlash {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+/* Talking: the three dots in the bubble bounce one after another. */
+.anim-talk .talk-dot {
+  transform-box: fill-box;
+  animation: talkDot 1.2s ease-in-out infinite;
+}
+
+.anim-talk .talk-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.anim-talk .talk-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes talkDot {
+
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.45;
+  }
+
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* Visitors who turned motion off see the icons still, with the laptop's
+   code lines fully shown. */
+@media (prefers-reduced-motion: reduce) {
+
+  .anim-laptop *,
+  .anim-code *,
+  .anim-talk * {
+    animation: none !important;
+  }
+
+  .anim-laptop .code-line {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Text filled with the purple-to-pink gradient, e.g. the last word of each
+   home page heading. */
+.text-gradient {
+  background: linear-gradient(90deg, #7c4dff, #c084fc 55%, #ff7eb6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 
 @media (max-width: 900px) {
   .section {
     padding: 28px 0 0;
+  }
+
+  .section-divided {
+    margin-top: 36px;
+    padding-top: 36px;
   }
 }
 
@@ -673,6 +867,11 @@ html[data-sweep] *,
 html[data-sweep] *::before,
 html[data-sweep] *::after {
   transition: none !important;
+}
+
+/* Except the theme switch's knob, which slides across. */
+html[data-sweep] .theme-knob {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @keyframes themeWash {

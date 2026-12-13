@@ -19,19 +19,18 @@ Key results:
 
 - Frontend: React, Next.js 16, TypeScript, JavaScript, HTML, CSS, SCSS, jQuery, Ant Design, Recharts, TanStack Virtual, Context API, Jest
 - Architecture and performance: headless architecture, micro-frontends, REST API integration, SSR / SSG / RSC / CSR, Core Web Vitals, Lighthouse
-- Frontend security: HSTS, CSP, clickjacking protection, HttpOnly and secure cookies, XSS prevention
 - Analytics: WebEngage, Microsoft Clarity, Google Search Console, Google Tag Manager
-- Deployment and tools: Git, Jenkins, ArgoCD, WordPress
+- Frontend security: HSTS, CSP, clickjacking protection, HttpOnly and secure cookies, XSS prevention
+- Backend and deployment: Git, Jenkins, ArgoCD, WordPress, PHP / Laravel (intermediate)
 - Design and AI tools: Figma, Zeplin, Cursor, Kiro
-- Backend (APIs): PHP / Laravel (intermediate)
 
 ## Pages
 
 - [Home](https://www.rahulalam.dev/): overview and professional journey
 - [Experience](https://www.rahulalam.dev/experience): all roles with projects, demos and case studies
-- [Skills](https://www.rahulalam.dev/skills): full skill list
-- [About](https://www.rahulalam.dev/about): background and how he works
-- [Contact](https://www.rahulalam.dev/contact): ways to get in touch
+- [Skills](https://www.rahulalam.dev/#skills): full skill list
+- [About](https://www.rahulalam.dev/#about): background and how he works
+- [Contact](https://www.rahulalam.dev/#contact): ways to get in touch
 - [Resume (PDF)](https://www.rahulalam.dev/Rahul-Alam-Resume.pdf): one-page resume
 
 ## Contact

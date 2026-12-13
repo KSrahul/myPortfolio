@@ -6,10 +6,15 @@ export const profile = {
   initials: "RA",
   role: "Senior Frontend Engineer",
   years: "9+ Years",
+  // The industries you have worked in, shown as a count in About Me.
+  industries: ["E-commerce", "Food-tech", "Design agency", "Banking", "Insurance", "Education"],
+  // Your best Lighthouse score (the Snapdeal Seller Panel), shown in About Me.
+  lighthouse: "97+",
   // Where you live, shown on the Contact page.
   location: "Gurgaon, India",
-  headline: "Building Scalable",
-  headlineHighlight: "Web Experiences",
+  headline: "Building",
+  // The coloured part of the headline, one entry per line.
+  headlineHighlight: ["Scalable", "Web Experiences"],
   stack: "Monolithic Apps → Headless Architecture | React | Next.js 16",
   // Put your photo in /public (e.g. /public/profile.jpg) and set its path here.
   // While it's empty, a circle with your initials shows instead.
@@ -19,7 +24,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   resumeUrl: "/Rahul-Alam-Resume.pdf",
   about: [
-    "I'm a frontend engineer with 9+ years of experience building web applications from scratch and leading platform modernization, migration and revamp projects with React and Next.js 16.",
+    "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
   ],
 };
@@ -31,9 +36,11 @@ export const pages = {
   home: "/",
   experience: "/experience",
   company: (id: string) => `/experience/${id}`,
-  skills: "/skills",
-  about: "/about",
-  contact: "/contact",
+  // Skills, About and Contact are parts of the home page. The old /skills,
+  // /about and /contact addresses lead to them (see next.config.ts).
+  skills: "/#skills",
+  about: "/#about",
+  contact: "/#contact",
 };
 
 // The Microsoft Clarity project ID, from the Clarity dashboard.
@@ -581,11 +588,10 @@ export const experience: Company[] = [
 export const skills = [
   { group: "Frontend", items: ["React", "Next.js 16", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "jQuery", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Jest"] },
   { group: "Architecture & Performance", items: ["Headless architecture", "Micro-frontends", "REST API integration", "SSR / SSG / RSC / CSR", "Core Web Vitals", "Lighthouse"] },
-  { group: "Frontend Security", items: ["HSTS", "CSP", "Clickjacking protection", "HttpOnly and secure cookies", "XSS prevention"] },
   { group: "Analytics", items: ["WebEngage", "Microsoft Clarity", "Google Search Console", "Google Tag Manager"] },
-  { group: "Deployment & Tools", items: ["Git", "Jenkins", "ArgoCD", "WordPress"] },
-  { group: "Design & AI Tools", items: ["Figma", "Zeplin", "Cursor", "Kiro"] },
-  { group: "Backend (APIs)", items: ["PHP / Laravel (intermediate)"] },
+  { group: "Frontend Security", items: ["HSTS", "CSP", "Clickjacking protection", "HttpOnly and secure cookies", "XSS prevention"] },
+  { group: "Backend & Deployment", items: ["Git", "Jenkins", "ArgoCD", "WordPress", "PHP / Laravel (intermediate)"] },
+  { group: "Design & AI Tools", items: ["Figma", "Zeplin", "Cursor", "Kiro", "Codex"] },
 ];
 
 // Ways to reach you.

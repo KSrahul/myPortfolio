@@ -6,6 +6,7 @@ import { experience, pages } from "@constant";
 import { MenuIcon } from "@components/Icons";
 import Modal from "@components/Modal";
 import CompanyLogo from "@components/CompanyLogo";
+import useActiveLink from "@components/useActiveLink";
 import styles from "@components/portfolio.module.css";
 // The menu button on phones and tablets, where the top menu links are hidden.
 // It opens a popup with every page, and the company pages under "Experience".
@@ -14,8 +15,9 @@ export default function MobileMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setOpen(false);
-  // The page you are on is shown in purple.
-  const linkClass = (href: string) => `${styles.mobileLink} ${pathname === href ? styles.mobileLinkActive : ""}`;
+  // The page, or the part of the home page, you are on is shown in purple.
+  const active = useActiveLink();
+  const linkClass = (href: string) => `${styles.mobileLink} ${active === href ? styles.mobileLinkActive : ""}`;
   return (
     <>
       <button type="button" className={`${styles.themeToggle} ${styles.menuButton}`} aria-label="Open menu" onClick={() => setOpen(true)}>

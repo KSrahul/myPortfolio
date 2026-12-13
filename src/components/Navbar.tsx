@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { profile, pages } from "@constant";
+import useActiveLink from "@components/useActiveLink";
 import NavResume from "@components/NavResume";
 import ExperienceMenu from "@components/ExperienceMenu";
 import ThemeToggle from "@components/ThemeToggle";
@@ -12,9 +12,9 @@ import styles from "@components/portfolio.module.css";
 // the resume button with the light / dark switch on the right. "Experience"
 // opens a list of the company pages on hover.
 export default function Navbar() {
-  const pathname = usePathname();
-  // The link of the page you are on is shown in purple.
-  const linkClass = (href: string) => (pathname === href ? styles.navActive : "");
+  // The link of the page, or the part of the home page, you are on is purple.
+  const active = useActiveLink();
+  const linkClass = (href: string) => (active === href ? styles.navActive : "");
   return (
     <header className={styles.navbar}>
       <nav className="container flex items-center justify-between">

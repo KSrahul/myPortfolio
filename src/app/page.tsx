@@ -1,10 +1,13 @@
 import Hero from "@components/Hero";
 import Journey from "@components/Journey";
-import CtaBanner from "@components/CtaBanner";
+import Skills from "@components/Skills";
+import About from "@components/About";
+import Contact from "@components/Contact";
 import { profile, contact, siteUrl, experience, skills } from "@constant";
 import styles from "@components/portfolio.module.css";
 
-// Home: the hero, then the companies (each links to its own page).
+// Home: the whole portfolio on one page: the hero, the companies (each links
+// to its own page), skills, about and contact. The top menu scrolls to each.
 export default function Home() {
   return (
     <>
@@ -12,9 +15,23 @@ export default function Home() {
           a search for your name can show it as a person result. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <div className={styles.aurora} aria-hidden><span /></div>
+      {/* A faint dot pattern in the empty space on the left and right. */}
+      <div className={styles.sideDots} aria-hidden />
       <Hero />
-      <Journey />
-      <CtaBanner />
+      <Journey divided />
+      <Skills />
+      <About />
+      <Contact />
+      <footer className="footer text-muted">
+        <div className="container flex items-center justify-between gap-12">
+          <span>© {profile.name}</span>
+          <span className="flex gap-12">
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={`mailto:${contact.email}`}>Email</a>
+            <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">Resume</a>
+          </span>
+        </div>
+      </footer>
     </>
   );
 }

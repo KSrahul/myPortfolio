@@ -3,8 +3,7 @@ import { ArrowIcon, LinkedInIcon, MailIcon, PhoneIcon } from "@components/Icons"
 import { contact, profile } from "@constant";
 import styles from "@components/portfolio.module.css";
 // Your photo and name, then email, phone and LinkedIn as rows you can click.
-// Used in the "Get in Touch" popup. The Contact page uses the two parts on
-// their own (ContactProfile and ContactWays below), in two columns.
+// Used in the "Get in Touch" popup.
 export default function ContactDetails() {
   return (
     <>
@@ -51,7 +50,9 @@ export function ContactWays() {
   );
 }
 
-const ways = [
+// Email, phone and LinkedIn. Also used for the buttons in the home page's
+// Contact banner.
+export const ways = [
   { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: <MailIcon />, newTab: false },
   { label: "Phone", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}`, icon: <PhoneIcon />, newTab: false },
   { label: "LinkedIn", value: contact.linkedin.replace("https://www.", ""), href: contact.linkedin, icon: <LinkedInIcon />, newTab: true },

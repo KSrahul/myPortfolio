@@ -225,3 +225,56 @@ export function MoonIcon({ className }: { className?: string }) {
     </svg>
   );
 }
+
+// The animated pictures on the right of the home page headings (see
+// "Section heading pictures" in globals.css).
+// A laptop whose screen keeps typing three lines of code, with a blinking
+// cursor. Shown beside "My Professional Journey".
+export function LaptopAnimIcon() {
+  return (
+    <svg className="anim-laptop" width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden>
+      <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="10" y="12" width="44" height="30" rx="3" />
+        <path d="M4 47h56a2 2 0 01-2 3H6a2 2 0 01-2-3z" />
+        <path className="code-line" d="M17 21h14" />
+        <path className="code-line" d="M21 27h18" />
+        <path className="code-line" d="M21 33h12" />
+        <path className="code-cursor" d="M37 30v6" />
+      </g>
+    </svg>
+  );
+}
+
+// "</>": the brackets keep moving apart and back, and the slash turns a
+// little. Shown beside "My Skills".
+export function CodeAnimIcon() {
+  return (
+    <svg className="anim-code" width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden>
+      <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <path className="code-left" d="M22 20L10 32l12 12" />
+        <path className="code-slash" d="M36 16l-8 32" />
+        <path className="code-right" d="M42 20l12 12-12 12" />
+      </g>
+    </svg>
+  );
+}
+
+// A person with a speech bubble whose three dots keep bouncing, as if
+// they're talking. Shown beside "About Me".
+export function TalkAnimIcon() {
+  return (
+    <svg className="anim-talk" width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden>
+      <g stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="22" cy="26" r="8" />
+        <path d="M8 54c0-9 6-14 14-14s14 5 14 14" />
+        <path d="M36 8h20a4 4 0 014 4v10a4 4 0 01-4 4h-9l-6 5v-5h-5a4 4 0 01-4-4V12a4 4 0 014-4z" />
+      </g>
+      <g fill="currentColor">
+        <circle className="talk-dot" cx="40" cy="17" r="2" />
+        <circle className="talk-dot" cx="46" cy="17" r="2" />
+        <circle className="talk-dot" cx="52" cy="17" r="2" />
+      </g>
+    </svg>
+  );
+}
+

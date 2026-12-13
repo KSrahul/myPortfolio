@@ -1,13 +1,13 @@
 /* Navbar */
+/* The top bar: a plain strip across the top with a thin line under it. It
+   stays at the top while scrolling, with an almost solid background, so the
+   page doesn't show through it. */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 10;
   padding: 16px 0;
-  /* The same soft purple glow at both ends, so both sides of the bar match. */
-  /* background:
-    linear-gradient(90deg, rgba(139, 92, 246, 0.1), transparent 35%, transparent 65%, rgba(139, 92, 246, 0.1)),
-    var(--nav-bg); */
+  /* background: var(--nav-bg); */
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -23,7 +23,7 @@
 }
 
 .navLinks {
-  gap: 32px;
+  gap: 8px;
   font-size: 14px;
 }
 
@@ -37,6 +37,19 @@
   color: var(--accent-light);
   /* text-decoration: underline 2px; */
   text-underline-offset: 8px;
+}
+
+/* The top links get a little room, and the one you're on sits in a soft
+   purple pill. */
+.navLinks>a,
+.navLinks>.navDropdown>a {
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+.navLinks>a.navActive,
+.navLinks>.navDropdown>a.navActive {
+  background: rgba(124, 77, 255, 0.1);
 }
 
 /* In the Experience list the picked company is just purple. */
@@ -118,7 +131,7 @@
   background: var(--surface-light);
 }
 
-/* The round light / dark switch next to the resume button. */
+/* A round button in the top bar (the menu button on phones uses it). */
 .themeToggle {
   display: flex;
   align-items: center;
@@ -140,34 +153,129 @@
   transform: rotate(15deg);
 }
 
-/* Dark mode shows the sun (switch to light), light mode shows the moon. On
-   switching, the one showing sinks below the edge like a sunset, turning as
-   it goes, and the other rises up into the middle like a sunrise. */
-.sunIcon,
-.moonIcon {
+/* The light / dark switch: a pill with the sun on the left and the moon on
+   the right. A round knob sits behind whichever one is on, and slides across
+   as soon as it's clicked (data-sweep is set at the click, before the theme
+   itself changes). On phones it's a plain round button, to save room. */
+.themeSwitch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  width: 64px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #d9d4f0;
+  border-radius: 999px;
+  background: #ebe7fa;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+/* In dark mode the pill has a purple tint and edge, so it stands out. */
+:global([data-theme="dark"]) .themeSwitch {
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(124, 77, 255, 0.18);
+}
+
+.themeSwitch:hover {
+  border-color: var(--accent-light);
+}
+
+.themeKnob {
   position: absolute;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-  /* The new icon waits a moment, so the old one is gone before it rises. */
-  transition-delay: 0.2s;
+  top: 2px;
+  left: 2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(21, 22, 43, 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
 }
 
-.moonIcon,
-:global([data-theme="light"]) .sunIcon {
-  transform: translateY(30px) rotate(-90deg);
-  opacity: 0;
-  transition-delay: 0s;
+/* In dark mode the knob is purple, so it shows clearly on the dark pill. */
+:global([data-theme="dark"]) .themeKnob {
+  border-color: transparent;
+  background: var(--accent);
 }
 
-:global([data-theme="light"]) .moonIcon {
+:global([data-theme="dark"]) .themeKnob,
+:global(html[data-sweep="dark"]) .themeKnob {
+  transform: translateX(30px);
+}
+
+:global(html[data-sweep="light"]) .themeKnob {
   transform: none;
+}
+
+/* The icons sit above the knob. The one that's on is full colour; the other
+   is faint. */
+.knobSun,
+.knobMoon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  opacity: 0.55;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.knobSun {
+  color: #f5a524;
   opacity: 1;
-  transition-delay: 0.2s;
+}
+
+:global([data-theme="dark"]) .knobSun {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+:global([data-theme="dark"]) .knobMoon {
+  color: #fff;
+  opacity: 1;
+}
+
+@media (max-width: 520px) {
+  .themeSwitch {
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  /* Only the icon for the current theme shows, with no knob. */
+  .themeKnob {
+    display: none;
+  }
+
+  .knobSun,
+  .knobMoon {
+    width: 18px;
+    height: 18px;
+    color: var(--text);
+    opacity: 1;
+  }
+
+  .knobMoon,
+  :global([data-theme="dark"]) .knobSun {
+    display: none;
+  }
+
+  :global([data-theme="dark"]) .knobMoon {
+    display: block;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .sunIcon,
-  .moonIcon {
+  .themeKnob,
+  .knobSun,
+  .knobMoon {
     transition: none;
   }
 }
@@ -187,7 +295,7 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 54px 0 0;
+  padding: 56px 0 0;
 }
 
 .heroInner {
@@ -235,8 +343,19 @@
   font-weight: 800;
 }
 
+/* The coloured words go from purple to blue, the same on each line. */
 .heroHighlight {
-  color: var(--accent-light);
+  background: linear-gradient(90deg, #a855f7, #818cf8 50%, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Deeper colours on the light page so the words stay easy to read. */
+:global([data-theme="light"]) .heroHighlight {
+  background-image: linear-gradient(90deg, #7c3aed, #6366f1 50%, #0284c7);
 }
 
 .heroStack {
@@ -261,6 +380,23 @@
   background: radial-gradient(closest-side, var(--photo-glow), transparent);
 }
 
+/* One thin circle around the photo (the box's own edge). Nothing moves, so
+   it looks calm. */
+.heroOrbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 380px;
+  height: 380px;
+  margin-bottom: 6px;
+  /* border: 1px solid rgba(124, 77, 255, 0.16); */
+  border-radius: 50%;
+}
+
+.heroOrbit .heroInitials {
+  margin-bottom: 0;
+}
+
 /* The photo fills the circle, cropped to fit. */
 .heroAvatar {
   width: 100%;
@@ -277,10 +413,14 @@
   margin-bottom: 56px;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid var(--accent);
+  /* A purple-to-pink ring: the gradient shows through the see-through
+     border, around the photo (or the initials' own purple fill). */
+  border: 4px solid transparent;
   font-size: 96px;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), #2b1a6b);
+  background:
+    linear-gradient(135deg, var(--accent), #2b1a6b) padding-box,
+    linear-gradient(135deg, #7c4dff, #c084fc 50%, #ff7eb6) border-box;
   box-shadow: 0 0 80px var(--photo-ring-glow);
 }
 
@@ -331,10 +471,14 @@
   margin-top: 16px;
 }
 
+/* A skill or tech label. It has slightly square corners and no hover effect,
+   so it reads as a label, not a button. */
 .chip {
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
   font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(124, 77, 255, 0.18);
   background: var(--surface-light);
   color: var(--accent-light);
 }
@@ -356,123 +500,123 @@
   border: 1px solid var(--border);
 }
 
-/* Skills */
-.skillsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 40px;
-}
-
-/* About */
-.aboutCard {
+/* Experience cards on the home and Experience pages: the whole card is a link. */
+/* A Journey card: a plain card with a thin grey border. On hover (and always
+   on the current job's card) a purple-to-pink edge and a thin gradient line
+   along the top appear. */
+.journeyCard {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 760px;
-  margin: 32px auto 0;
-  line-height: 1.7;
 }
 
-/* Contact page: the intro on the left and the card with the ways to reach
-   you on the right, both centred on each other's height. */
-.contactLayout {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
+/* The edge: a purple-to-pink gradient shown only along the card's border. */
+.journeyCard::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #7c4dff, #c084fc 50%, #ff7eb6);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* The glowing line along the top edge, brightest in the middle. */
+.journeyCard::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #a78bfa, #ff7eb6, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, left 0.4s ease, right 0.4s ease;
+}
+
+/* The card for the job you're in now: its glowing edge and top line are
+   always fully on. */
+.journeyCurrent::before {
+  opacity: 1;
+}
+
+/* Its "View Projects" button is filled purple, so it's the first one clicked. */
+.journeyCurrent .cardLink {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.journeyCurrent::after {
+  left: 8%;
+  right: 8%;
+  opacity: 1;
+}
+
+/* The "Current" pill on that card's top edge. Its green tint is laid over
+   the card colour, so the edge line doesn't show through it. */
+.currentPill {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  z-index: 1;
+  display: inline-flex;
   align-items: center;
-  gap: 56px;
-  padding-top: 24px;
+  padding: 3px 10px 3px 2px;
+  border: 1px solid rgba(34, 197, 139, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(rgba(34, 197, 139, 0.14), rgba(34, 197, 139, 0.14)), var(--surface);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green-text);
 }
 
-.contactTitle {
-  margin-top: 20px;
-  font-size: clamp(34px, 4.5vw, 52px);
-  line-height: 1.12;
-  font-weight: 800;
+/* A home page heading and its line of text on the left, with an animated
+   picture in a soft purple tile on the right. The picture is hidden on
+   phones, where there's no room beside the heading. */
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
-.contactLead {
-  margin-top: 16px;
-  font-size: 17px;
+.sectionPicture {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(124, 77, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(124, 77, 255, 0.08);
+  color: var(--accent-light);
 }
 
-/* The buttons sit a little below the photo, with no extra space under them. */
-.contactLayout .heroButtons {
-  margin: 28px 0 0;
+.sectionPicture svg {
+  width: 32px;
+  height: 32px;
 }
 
-.contactWaysCard {
-  padding: 28px;
-}
-
-.contactPlace {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-size: 14px;
-}
-
-@media (max-width: 900px) {
-  .contactLayout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 0;
-  }
-}
-
-/* On a phone the card and its rows are a little tighter, so the email and
-   LinkedIn address fit on one line. */
-@media (max-width: 520px) {
-  .contactWaysCard {
-    padding: 20px 16px;
-  }
-
-  .contactWaysCard .contactRow {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .contactWaysCard .contactIcon {
-    width: 40px;
-    height: 40px;
-  }
-
-  .contactWaysCard .contactText strong {
-    font-size: 14px;
-  }
-
-  /* The whole row can be tapped, so the arrow isn't needed here, and the
-     address gets its room. */
-  .contactWaysCard .contactArrow {
+@media (max-width: 600px) {
+  .sectionPicture {
     display: none;
   }
 }
 
-/* The smallest phones (320px wide): a smaller icon and text, so the
-   addresses still fit on one line. */
-@media (max-width: 340px) {
-  .contactWaysCard {
-    padding: 20px 12px;
-  }
-
-  .contactWaysCard .contactRow {
-    padding: 10px;
-  }
-
-  .contactWaysCard .contactIcon {
-    width: 34px;
-    height: 34px;
-  }
-
-  .contactWaysCard .contactText strong {
-    font-size: 13px;
-  }
+.journeyCard:hover::before {
+  opacity: 1;
 }
 
-/* Experience cards on the home and Experience pages: the whole card is a link. */
-.journeyCard {
-  display: flex;
-  flex-direction: column;
+.journeyCard:hover::after {
+  left: 8%;
+  right: 8%;
+  opacity: 1;
 }
 
 /* The dates in the role pill for the job you're in now: green, with a small
@@ -497,7 +641,7 @@
 }
 
 /* A pulsing green dot, like a "live" light, beside your current company's
-   name in the menus and in the home page tag. */
+   name in the top bar and phone menus. */
 .liveDot {
   display: inline-block;
   width: 6px;
@@ -507,25 +651,6 @@
   background: #22c58b;
   vertical-align: middle;
   animation: livePulse 2s ease-out infinite;
-}
-
-/* The current company in the home page tag: a link to its page. */
-.heroNow {
-  color: var(--green-text);
-  font-weight: 600;
-  /* The dot and the name stay together if the tag wraps on a phone. */
-  white-space: nowrap;
-}
-
-/* The home page tag opens your current company's page. On hover only its
-   outline turns purple. */
-.heroBadgeLink {
-  color: var(--text);
-  transition: border-color 0.2s ease;
-}
-
-.heroBadgeLink:hover {
-  border-color: var(--accent);
 }
 
 @keyframes livePulse {
@@ -555,7 +680,6 @@
    hovered, so it's clear the whole card can be opened. */
 .cardLink {
   align-self: flex-start;
-  margin-top: auto;
   padding: 8px 16px;
   border: 1px solid var(--accent);
   border-radius: 999px;
@@ -564,6 +688,14 @@
   font-weight: 600;
   color: var(--text);
   transition: background 0.2s ease;
+}
+
+/* The thin line above "View Projects" in a Journey card. It sits at the
+   bottom of the card, so the lines and buttons line up across the cards. */
+.cardDivider {
+  margin-top: auto;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--border);
 }
 
 .journeyCard .cardText {
@@ -575,6 +707,12 @@
 .journeyCard .roleTag {
   padding: 7px 12px;
   font-size: 13px;
+}
+
+/* The green "•" in the current job's role pill. */
+.greenDot {
+  color: #22c58b;
+  font-weight: 800;
 }
 
 /* Text that should never be split across two lines. */
@@ -2035,6 +2173,12 @@
   color: #fff;
 }
 
+/* Space below the purple banner at the end of the Experience and company
+   pages. */
+.ctaSection {
+  padding-bottom: 56px;
+}
+
 .ctaTitle {
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 800;
@@ -2049,6 +2193,185 @@
   margin-top: 24px;
   background: #fff;
   color: #2b1a6b;
+}
+
+/* The email, phone and LinkedIn buttons in the home page's Contact banner,
+   side by side, moving onto new lines when they don't fit. */
+.contactButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.contactButtons .ctaButton {
+  margin-top: 0;
+}
+
+/* A plain card like the Journey cards: a thin grey border, with the
+   purple-to-pink edge shown only on hover (Skills boxes). Used by Skills and
+   About. */
+.glowCard {
+  position: relative;
+}
+
+.glowCard::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #7c4dff, #c084fc 50%, #ff7eb6);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* These cards don't open anything, so they don't lift or change colour on
+   hover (the Skills boxes show their gradient edge instead). */
+.glowCard:hover {
+  transform: none;
+  border-color: var(--border);
+}
+
+/* Skills as a grid of two columns: the six groups sit in pairs, all the
+   same width. The boxes are compact, with little space around their chips. */
+.skillsBento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.skillBox {
+  padding: 18px 18px 20px;
+}
+
+/* On hover a Skills box's gradient edge lights up fully, like the Journey
+   cards, without lifting. */
+.skillBox::before {
+  transition: opacity 0.3s ease;
+}
+
+.skillBox:hover::before {
+  opacity: 1;
+}
+
+/* The group name, with a small purple-to-pink dot before it. */
+.skillName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.skillName::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c4dff, #ff7eb6);
+}
+
+/* How many skills the group has, pushed to the right. */
+.skillCount {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* The chips in a box: closer together, in the normal text colour. */
+.skillBox .chips {
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.skillBox .chip {
+  padding: 5px 11px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+/* About: the text card, with the three number tiles in a row under it. */
+.aboutLayout {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.aboutFacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.aboutFact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+}
+
+/* The numbers are filled with a purple-to-blue gradient. */
+.aboutFact strong {
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #a855f7, #818cf8 50%, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aboutFact span {
+  font-size: 14px;
+}
+
+/* On a phone: skill names above their skills, and the number tiles in a row
+   under the text. */
+@media (max-width: 700px) {
+
+  /* One box per row on a phone. */
+  .skillsBento {
+    grid-template-columns: 1fr;
+  }
+
+
+  .aboutText {
+    padding: 22px;
+    font-size: 15px;
+  }
+
+  .aboutFacts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .aboutFact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px;
+  }
+
+  .aboutFact strong {
+    font-size: 24px;
+  }
+
+  .aboutFact span {
+    font-size: 12px;
+  }
 }
 
 /* The menu button and its popup, for phones and tablets. The button only
@@ -2147,6 +2470,14 @@
     font-size: 64px;
   }
 
+  /* On narrow screens the circle is smaller. */
+  .heroOrbit {
+    width: 280px;
+    height: 280px;
+    margin-bottom: 24px;
+  }
+
+
   .hero {
     padding: 28px 0 0;
   }
@@ -2156,7 +2487,6 @@
   }
 
   .journeyGrid,
-  .skillsGrid,
   .featured,
   .companyHeader,
   .perfLayout,
@@ -2597,8 +2927,15 @@
 }
 
 /* Your photo floats gently up and down, and its purple glow breathes. */
+
+/* The photo and its circle float gently up and down together, and the glow
+   around the photo slowly brightens and fades. */
+.heroOrbit {
+  animation: photoFloat 6s ease-in-out infinite;
+}
+
 .heroInitials {
-  animation: photoFloat 6s ease-in-out infinite, photoGlow 4s ease-in-out infinite;
+  animation: photoGlow 4s ease-in-out infinite;
 }
 
 @keyframes photoFloat {
@@ -2611,17 +2948,6 @@
   50% {
     box-shadow: 0 0 110px var(--photo-ring-glow);
   }
-}
-
-/* Skill and tech chips lift a little and fill with purple on hover. */
-.chip {
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-}
-
-.chip:hover {
-  transform: translateY(-2px);
-  background: var(--accent);
-  color: #fff;
 }
 
 /* A stat card's number grows a little on hover. */
@@ -2671,6 +2997,7 @@
 @media (prefers-reduced-motion: reduce) {
 
   .heroInitials,
+  .heroOrbit,
   .ctaBanner,
   .mobileNav>*,
   .navMenu a,
@@ -2691,11 +3018,17 @@
    Home, Experience, About and Contact, each drifting slowly on its own path, so the
    site feels gently alive. They sit under all the content. */
 .aurora {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110vh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  /* The glow sits behind the top of the page only, and fades out below it,
+     so the rest of the page stays plain. */
+  mask: linear-gradient(#000 55%, transparent);
 }
 
 .aurora::before,
@@ -2737,7 +3070,7 @@
 
 /* The light page is softer, and the pink calmer, so text stays crisp. */
 :global([data-theme="light"]) .aurora {
-  --aurora-strength: 0.16;
+  --aurora-strength: 0.11;
 }
 
 @keyframes auroraOne {
@@ -2768,5 +3101,24 @@
   .aurora::after,
   .aurora span {
     animation: none;
+  }
+}
+
+/* A faint, still dot pattern in the empty space beside the page content. It
+   fades out towards the middle so it never sits behind the text. */
+.sideDots {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(139, 92, 246, 0.35) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask: linear-gradient(90deg, #000, transparent calc(50% - 560px), transparent calc(50% + 560px), #000);
+}
+
+/* Hidden when the window is too narrow to leave room beside the content. */
+@media (max-width: 1240px) {
+  .sideDots {
+    display: none;
   }
 }
