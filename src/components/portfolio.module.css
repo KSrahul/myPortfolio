@@ -12,6 +12,7 @@
   border-bottom: 1px solid var(--border);
 }
 
+
 .logo {
   font-size: 22px;
   font-weight: 800;
@@ -155,8 +156,7 @@
 
 /* The light / dark switch: a pill with the sun on the left and the moon on
    the right. A round knob sits behind whichever one is on, and slides across
-   as soon as it's clicked (data-sweep is set at the click, before the theme
-   itself changes). On phones it's a plain round button, to save room. */
+   when the theme changes. On phones it's a plain round button, to save room. */
 .themeSwitch {
   position: relative;
   display: flex;
@@ -179,7 +179,8 @@
   background: rgba(124, 77, 255, 0.18);
 }
 
-.themeSwitch:hover {
+/* The edge lights up on hover, but not right after a click. */
+.themeSwitch:hover:not([data-clicked]) {
   border-color: var(--accent-light);
 }
 
@@ -202,13 +203,8 @@
   background: var(--accent);
 }
 
-:global([data-theme="dark"]) .themeKnob,
-:global(html[data-sweep="dark"]) .themeKnob {
+:global([data-theme="dark"]) .themeKnob {
   transform: translateX(30px);
-}
-
-:global(html[data-sweep="light"]) .themeKnob {
-  transform: none;
 }
 
 /* The icons sit above the knob. The one that's on is full colour; the other
@@ -238,7 +234,8 @@
   opacity: 1;
 }
 
-@media (max-width: 520px) {
+/* Trying the round button with one icon on every screen size. */
+@media all {
   .themeSwitch {
     justify-content: center;
     width: 38px;
@@ -257,7 +254,6 @@
   .knobMoon {
     width: 18px;
     height: 18px;
-    color: var(--text);
     opacity: 1;
   }
 
@@ -798,10 +794,6 @@
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* No outline colour fade while the theme switch panel plays (see globals.css). */
-:global(html[data-sweep]) .splitBtn {
-  transition: none;
-}
 
 .splitBtn:hover {
   border-color: var(--accent-light);
@@ -3098,8 +3090,24 @@
   }
 }
 
-/* A faint, still dot pattern in the empty space beside the page content. It
-   fades out towards the middle so it never sits behind the text. */
+/* The About Me numbers that count up: the final number and the counting one
+   sit in the same spot, and only the counting one shows. */
+.countUp {
+  display: inline-grid;
+}
+
+.countUp>span {
+  grid-area: 1 / 1;
+  font-size: inherit;
+}
+
+.countSpace {
+  visibility: hidden;
+}
+
+/* A faint, still dot pattern in the empty space beside the page content, in
+   light mode. It fades out towards the middle so it never sits behind the
+   text. Dark mode has its night sky stars instead. */
 .sideDots {
   position: fixed;
   inset: 0;
@@ -3108,10 +3116,14 @@
   background-image: radial-gradient(rgba(139, 92, 246, 0.35) 1px, transparent 1.5px);
   background-size: 22px 22px;
   mask: linear-gradient(90deg, #000, transparent calc(50% - 560px), transparent calc(50% + 560px), #000);
-  /* display: none; */
 }
 
-/* Hidden when the window is too narrow to leave room beside the content. */
+/* Hidden in dark mode, and when the window is too narrow to leave room
+   beside the content. */
+:global([data-theme="dark"]) .sideDots {
+  display: none;
+}
+
 @media (max-width: 1240px) {
   .sideDots {
     display: none;

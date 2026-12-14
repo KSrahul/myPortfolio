@@ -3,6 +3,7 @@
 > Senior Frontend Engineer with 9+ years of experience, based in Gurgaon, India. Builds web applications from scratch and leads platform modernization, migration and revamp projects with React, Next.js 16 and TypeScript, using headless architecture and REST APIs. Currently at Snapdeal (AceVector Group).
 
 Rahul is strongest at headless architecture, REST API integration, performance optimization (Core Web Vitals, Lighthouse), frontend security and reusable component systems. He works closely with designers, product managers, backend teams and business leaders.
+Industries worked in: e-commerce, food-tech, design agency, banking, insurance and education.
 
 Key results:
 - Snapdeal: rebuilt 3 legacy monolithic apps (Ember.js, AngularJS, Java), 10–15 years old, as headless React / Next.js 16 frontends in about two months each. Seller flows became 64% faster and the Lighthouse score rose from ~32 to 97+.
@@ -13,7 +14,7 @@ Key results:
 
 - [Snapdeal (AceVector Group)](https://www.rahulalam.dev/experience/snapdeal): Senior Software Engineer - Frontend, Sep 2025 – Present. E-commerce. Leads the Seller Panel, Ad-tech and AdOps platforms: architecture, UI, performance and deployments.
 - [EazyDiner](https://www.rahulalam.dev/experience/eazydiner): Senior Frontend Engineer, Oct 2019 – Sep 2025. Food-tech and dining. EazyDiner web and mobile site, white-label bank platforms, Livetable, Postcard Resorts.
-- [Ampersand Design](https://www.rahulalam.dev/experience/ampersand): Frontend Engineer, Oct 2017 – Sep 2019. Design agency. Brand and marketing websites for Max Life Insurance, SBI Card, TQIW, LivFin and TrueMe; custom WordPress themes.
+- [Ampersand Design](https://www.rahulalam.dev/experience/ampersand): Frontend Engineer, Oct 2017 – Sep 2019. Design agency. Brand and marketing websites for Max Life Insurance, SBI Card, TQIW, LivFin, TrueMe and Suket Dhir; custom WordPress themes.
 
 ## Skills
 
@@ -22,7 +23,7 @@ Key results:
 - Analytics: WebEngage, Microsoft Clarity, Google Search Console, Google Tag Manager
 - Frontend security: HSTS, CSP, clickjacking protection, HttpOnly and secure cookies, XSS prevention
 - Backend and deployment: Git, Jenkins, ArgoCD, WordPress, PHP / Laravel (intermediate)
-- Design and AI tools: Figma, Zeplin, Cursor, Kiro
+- Design and AI tools: Figma, Zeplin, Cursor, Kiro, Codex
 
 ## Pages
 

@@ -3,6 +3,7 @@ import Journey from "@components/Journey";
 import Skills from "@components/Skills";
 import About from "@components/About";
 import Contact from "@components/Contact";
+import Sky from "@components/Sky";
 import { profile, contact, siteUrl, experience, skills } from "@constant";
 import styles from "@components/portfolio.module.css";
 
@@ -14,6 +15,8 @@ export default function Home() {
       {/* Tells Google who this site is about (name, job, company, skills), so
           a search for your name can show it as a person result. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
+      {/* The night sky behind the home page, in dark mode only. */}
+      <Sky />
       <div className={styles.aurora} aria-hidden><span /></div>
       {/* A faint dot pattern in the empty space on the left and right. */}
       <div className={styles.sideDots} aria-hidden />

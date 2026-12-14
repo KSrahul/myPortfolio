@@ -816,107 +816,251 @@ button:hover .icon-happy .icon-face {
 
 /*  */
 
-/* Switching theme: for light, a glowing sun rises from the bottom while the
-   page warms up; for dark, a moon drops in from the top while the page
-   darkens. The page colour fades over everything, the theme changes behind
-   it, then both fade away. The switch button sets data-sweep while this plays. */
-html[data-sweep]::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  background: linear-gradient(to top, #ffd2a1, #fbe3ef 35%, #f7f7fc 70%);
-  animation: themeWash 0.65s ease-out forwards;
-  will-change: opacity;
+
+/* Switching theme: the new colours spread out in a circle from the theme
+   switch until they fill the page (the switch button runs this). Here the
+   browser's own cross-fade is turned off, so only the circle shows. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-html[data-sweep="dark"]::after {
-  background: linear-gradient(to bottom, #070815 55%, #1d1748);
+/* The new colours show through a round window that sweeps over the page,
+   with a thin soft rim so its edge isn't harsh. */
+::view-transition-new(root) {
+  mask-image: radial-gradient(closest-side, #000 92%, transparent);
+  mask-repeat: no-repeat;
+  /* Until the circle starts growing, the window sits off the screen, so
+     the new colours don't flash over the whole page first. */
+  mask-size: 1px 1px;
+  mask-position: -10px -10px;
 }
 
-/* The sun: a warm glowing ball. */
-html[data-sweep]::before {
-  content: "";
-  position: fixed;
-  top: 32vh;
-  left: calc(50% - 45px);
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  z-index: 10000;
-  pointer-events: none;
-  background: radial-gradient(circle, #fff6d5 30%, #ffc46b 65%, #ff9a3c);
-  box-shadow: 0 0 70px 25px rgba(255, 170, 70, 0.55);
-  animation: sunUp 0.65s ease-out forwards;
-  /* Own layer, so the glow is drawn once and only moved, not redrawn. */
-  will-change: transform, opacity;
-}
-
-/* The moon: a pale crescent with a soft purple glow. */
-html[data-sweep="dark"]::before {
-  background: none;
-  box-shadow: inset -22px 10px 0 0 #ece9ff, 0 0 50px 6px rgba(167, 139, 250, 0.35);
-  animation-name: moonDown;
-}
-
-/* While this plays, everything takes its new colours at once instead of
-   fading into them, so they don't blink and the page isn't busy with
-   hundreds of colour fades while the sun or moon moves. */
-html[data-sweep] *,
-html[data-sweep] *::before,
-html[data-sweep] *::after {
+/* While it plays, everything takes its new colours at once instead of
+   fading into them, so nothing blinks inside the circle. */
+html[data-switching] *,
+html[data-switching] *::before,
+html[data-switching] *::after {
   transition: none !important;
 }
 
 /* Except the theme switch's knob, which slides across. */
-html[data-sweep] .theme-knob {
+html[data-switching] .theme-knob {
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-@keyframes themeWash {
-  0% {
-    opacity: 0;
+/* Night sky: in dark mode, stars sit behind the home page, like a clear night.
+   Lots of small faint ones that shimmer gently, and two groups of brighter
+   ones that twinkle on their own timings. They stay in place while the page
+   scrolls, and carry on across the top bar (see .navbar in
+   portfolio.module.css). The star patterns repeat across the screen in
+   different sizes, so no pattern is easy to spot. */
+:root {
+  --stars-small:
+    radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1px 1px at 97px 163px, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 151px 27px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 211px 119px, rgba(200, 210, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 59px 233px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 179px 211px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1px 1px at 263px 61px, rgba(220, 210, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 281px 251px, rgba(255, 255, 255, 0.6), transparent);
+  --stars-small-size: 307px 283px;
+  --stars-bright:
+    radial-gradient(1.5px 1.5px at 71px 89px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 389px 233px, rgba(210, 220, 255, 0.95), transparent),
+    radial-gradient(2px 2px at 247px 397px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 463px 47px, rgba(230, 215, 255, 0.95), transparent);
+  --stars-bright-size: 521px 467px;
+  --stars-bright-two:
+    radial-gradient(2px 2px at 131px 307px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 523px 151px, rgba(220, 225, 255, 0.95), transparent),
+    radial-gradient(1.5px 1.5px at 331px 509px, #fff, transparent),
+    radial-gradient(2px 2px at 577px 431px, rgba(235, 220, 255, 0.95), transparent),
+    radial-gradient(1.5px 1.5px at 29px 557px, #fff, transparent);
+  --stars-bright-two-size: 613px 587px;
+}
+
+.night-sky {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* A very faint band of light across the sky, like the Milky Way. */
+[data-theme="dark"] .night-sky {
+  display: block;
+  background: linear-gradient(115deg, transparent 30%, rgba(167, 139, 250, 0.05) 45%, rgba(200, 210, 255, 0.06) 50%, rgba(167, 139, 250, 0.05) 55%, transparent 70%);
+}
+
+.night-sky::before,
+.night-sky::after,
+.night-sky b {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The small, faint stars, shimmering gently. */
+.night-sky::before {
+  background-image: var(--stars-small);
+  background-size: var(--stars-small-size);
+  animation: nightShimmer 7s ease-in-out infinite alternate;
+}
+
+/* The first group of brighter stars, twinkling clearly. */
+.night-sky::after {
+  background-image: var(--stars-bright);
+  background-size: var(--stars-bright-size);
+  animation: nightTwinkle 3s ease-in-out infinite alternate;
+}
+
+/* The second group, twinkling on its own, slower timing. */
+.night-sky b {
+  background-image: var(--stars-bright-two);
+  background-size: var(--stars-bright-two-size);
+  animation: nightTwinkle 4.3s ease-in-out infinite alternate 1.6s;
+}
+
+/* On the home page the stars carry on across the top bar. The bar blurs what's behind it,
+   which would hide them, so it draws its own copy of the same stars, lined up
+   with the sky behind it, twinkling the same way. Next.js keeps the
+   home page around but hidden after you leave it, so the stars only show
+   while the night sky itself is showing. */
+[data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky))>header::before,
+[data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky))>header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky))>header::before {
+  background-image: var(--stars-small);
+  background-size: var(--stars-small-size);
+  animation: nightShimmer 7s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky))>header::after {
+  background-image: var(--stars-bright);
+  background-size: var(--stars-bright-size);
+  animation: nightTwinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes nightShimmer {
+  from {
+    opacity: 0.55;
   }
 
-  35%,
-  60% {
+  to {
     opacity: 1;
+  }
+}
+
+@keyframes nightTwinkle {
+  from {
+    opacity: 0.1;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* A shooting star: a thin streak with a bright head and a fading tail. It
+   flies down to the left in under a second, then stays hidden for the rest
+   of its 10-second loop. The two stars are 5 seconds apart, so one shows up
+   about every 5 seconds, each time from a new random spot (Sky.tsx). */
+.night-sky span {
+  position: absolute;
+  top: var(--star-top, 14%);
+  left: var(--star-left, 72%);
+  width: 130px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff, rgba(200, 210, 255, 0.5) 30%, transparent);
+  rotate: -24deg;
+  opacity: 0;
+  animation: shootingStar 10s linear infinite 2s;
+}
+
+/* The second one, a little shorter, flies 5 seconds after the first. */
+.night-sky span+span {
+  width: 100px;
+  animation-delay: 7s;
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  1.5% {
+    opacity: 1;
+  }
+
+  8%,
+  100% {
+    opacity: 0;
+    transform: translateX(-480px);
+  }
+}
+
+/* A satellite: a tiny, steady dot (no twinkle) that is always slowly crossing
+   the sky, from left to right, about 40 seconds per pass. Each pass starts
+   at a new random height and angle (Sky.tsx picks these), so over time it
+   shows up all over the screen. */
+.night-sky i {
+  position: absolute;
+  top: var(--sat-top, 16%);
+  left: 0;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  animation: satellitePass 40s linear infinite 1s;
+}
+
+@keyframes satellitePass {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  3%,
+  97% {
+    opacity: 0.9;
   }
 
   100% {
     opacity: 0;
+    translate: 100vw var(--sat-rise, 10vh);
   }
 }
 
-@keyframes sunUp {
-  0% {
-    transform: translateY(75vh);
+/* Visitors who ask for less motion see the stars still, with no shooting
+   stars or satellite. */
+@media (prefers-reduced-motion: reduce) {
+
+  .night-sky::before,
+  .night-sky::after,
+  .night-sky b,
+  [data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky)) > header::before,
+  [data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky)) > header::after {
+    animation: none;
   }
 
-  60% {
-    transform: none;
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(-4vh);
-    opacity: 0;
+  .night-sky span,
+  .night-sky i {
+    display: none;
   }
 }
 
-@keyframes moonDown {
-  0% {
-    transform: translateY(-50vh) rotate(-30deg);
-  }
-
-  60% {
-    transform: none;
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(4vh);
-    opacity: 0;
-  }
-}

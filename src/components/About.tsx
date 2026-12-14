@@ -1,5 +1,6 @@
 import { profile } from "@constant";
 import { TalkAnimIcon } from "@components/Icons";
+import CountUp from "@components/CountUp";
 import styles from "@components/portfolio.module.css";
 
 // "About Me": your two paragraphs on the left, and three numbers on the right
@@ -24,7 +25,7 @@ export default function About() {
           <div className={styles.aboutFacts}>
             {facts.map((fact) => (
               <div key={fact.label} title={fact.title} className={`${styles.card} ${styles.glowCard} ${styles.aboutFact}`}>
-                <strong>{fact.value}</strong>
+                <CountUp value={fact.value} />
                 <span className="text-muted">{fact.label}</span>
               </div>
             ))}

@@ -209,6 +209,7 @@ export function LinkedInIcon() {
     </svg>
   );
 }
+
 // The sun and moon on the theme switch.
 export function SunIcon({ className }: { className?: string }) {
   return (

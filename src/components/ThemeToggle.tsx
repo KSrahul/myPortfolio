@@ -19,28 +19,55 @@ export default function ThemeToggle() {
     document.documentElement.setAttribute("data-theme", theme);
   }, []);
 
-  // A sun rises (light) or a moon drops in (dark) while the page fades to the
-  // new colour (see "sunUp" and "moonDown" in globals.css). The theme changes
-  // while the page is covered, then it all fades away. Clicks while it plays
-  // are ignored. Visitors who turned motion off get the switch at once.
-  function toggle() {
+  // The new colours spread out in a circle from the middle of this button
+  // until they cover the whole page. Clicks while it plays are ignored.
+  // Visitors who turned motion off, and browsers that can't do it, get the
+  // switch at once.
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
-    if (root.dataset.sweep) return;
+    // Drop the hover highlight once clicked; it comes back after the mouse
+    // leaves and returns (see .themeSwitch in portfolio.module.css).
+    event.currentTarget.dataset.clicked = "true";
+    if (root.dataset.switching) return;
     const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     const apply = () => {
       root.setAttribute("data-theme", next);
       localStorage.setItem(themeKey, next);
     };
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
-    root.dataset.sweep = next;
-    setTimeout(apply, 330);
-    setTimeout(() => delete root.dataset.sweep, 650);
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+    // The middle of the button, and how far the circle must grow to reach
+    // the furthest corner of the screen.
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const size = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.dataset.switching = "true";
+    const change = document.startViewTransition(apply);
+    // The circle has a thin soft rim (see globals.css), so it grows a bit
+    // past the corners to make sure the whole screen ends up fully covered.
+    const width = (size * 2) / 0.92;
+    change.ready.then(() => {
+      root.animate(
+        {
+          maskSize: ["1px 1px", `${width}px ${width}px`],
+          maskPosition: [`${x}px ${y}px`, `${x - width / 2}px ${y - width / 2}px`],
+        },
+        { duration: 480, easing: "ease-in-out", fill: "forwards", pseudoElement: "::view-transition-new(root)" },
+      );
+    });
+    change.finished.finally(() => delete root.dataset.switching);
   }
 
+  // The mouse left the switch, so its hover highlight can show again next
+  // time. While the circle plays, the browser covers the page and reports
+  // a leave even though the mouse hasn't moved, so that one is skipped.
+  function showHover(event: React.MouseEvent<HTMLButtonElement>) {
+    if (!document.documentElement.dataset.switching) delete event.currentTarget.dataset.clicked;
+  }
   return (
     // A sliding switch: the sun sits on the left and the moon on the right,
     // and a round knob slides behind whichever one is on (see .themeSwitch).
-    <button type="button" className={styles.themeSwitch} onClick={toggle} aria-label="Switch between light and dark theme" title="Switch theme">
+    <button type="button" className={styles.themeSwitch} onClick={toggle} onMouseLeave={showHover} aria-label="Switch between light and dark theme" title="Switch theme">
       <span className={`${styles.themeKnob} theme-knob`} aria-hidden />
       <SunIcon className={styles.knobSun} />
       <MoonIcon className={styles.knobMoon} />
