@@ -22,7 +22,9 @@ export const profile = {
   // The same photo on a light background, shown in light mode.
   photoLight: "/profile-avatar-light.jpg",
   // Your CV in /public. The file name is what visitors get when they download it.
-  resumeUrl: "/Rahul-Alam-Resume.pdf",
+  // Raise the "v" number each time you upload a new resume, so visitors get the
+  // new file straight away instead of an old saved copy.
+  resumeUrl: "/Rahul-Alam-Resume.pdf?v=2",
   about: [
     "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
@@ -41,6 +43,9 @@ export const pages = {
   skills: "/#skills",
   about: "/#about",
   contact: "/#contact",
+  // A blank test page: not in the menu or the sitemap, and
+  // hidden from search engines.
+  practice: "/practice",
 };
 
 // The Microsoft Clarity project ID, from the Clarity dashboard.
@@ -64,21 +69,21 @@ export const experience: Company[] = [
     demoNote: "Demo recordings use dummy test data. Seller names, order values, numbers and product images are not real.",
     logo: "/logos/snapdeal.jpg",
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
-    summary: "Leading frontend applications for the Seller Panel, Ad-tech and AdOps platforms, owning architecture, UI, performance optimization and deployments across all environments. Migrated and redesigned three legacy monolithic apps (Ember.js, AngularJS, Java) from scratch into headless frontends using React, Next.js 16 and TypeScript, making them faster, easier to use, modern-looking while simplifying seller business operations.",
+    summary: "Leading frontend engineering for the Seller, AdOps, and Ad-Tech web platforms, managing architecture, technical decisions, strategy, performance, and delivery. Collaborating with cross-functional teams and managing deployments. Migrated and redesigned the platforms from monolithic apps to headless frontend using React, Next.js 16 and TypeScript, resulting in faster, easier-to-use, interactive and modern platforms.",
     details: [
-      "Independently redesigned and migrated the Ads and Seller platforms from a legacy monolithic architecture (Ember.js, AngularJS, Java) to a modern headless architecture on React, Next.js and TypeScript, using SSR, SSG, RSC and CSR with REST API integration.",
-      "Collaborate with backend teams on API design for the frontend, including a BFF pattern and custom tokenization to connect users with the frontend, and work with designers, product managers, business leaders and the CPTO to solve seller pain points.",
-      "Built seller features for creating and managing ad campaigns, tracking KPIs (clicks, impressions, conversions, sales, spend, ROI) with Recharts, rendering thousands of products with TanStack Virtual, and taking Razorpay payments.",
-      "Added in-app notifications that quickly tell sellers when an order is received, cancelled or returned.",
-      "Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, making business operations easier and more digital.",
-      "Designed reusable UI components (popups, tabs, accordions, file uploads, select boxes) and custom hooks for SSR/RSC and client data fetching, reducing reliance on external libraries.",
-      "Added frontend security: HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
-      "Work with the DevOps team on the frontend DNS and the Jenkins pipelines, and deploy the apps to production across all environments.",
+      "Impact | **After the migration and redesign**, the Lighthouse score rose from ~32 to 97+ and listing, order and other seller business processes became 64% faster, and seller adoption grew by 78%, especially among new sellers, who now get a faster, easy‑to‑use, and modern platform on desktop, tablet, and mobile site, with in-app notifications for order updates (received, cancelled, returned).",
+      "Migration | Led the migration and redesign of 3 legacy monolithic apps (Ember.js, AngularJS, and Java), each 10–15 years old, into modern headless frontends using React, Next.js 16, and TypeScript. Built each from scratch in about 2 months, using SSR, SSG, RSC, CSR, with REST API integrations.",
+      "Seller features | Built seller-facing features for ad campaign creation, management and KPI tracking (Clicks, Impressions, Conversions, Sales, Spend, ROI) using Recharts, rendered thousands of products smoothly with TanStack Virtual, and integrated Razorpay so sellers pay for their ads online.",
+      "Notifications & security | Added in-app notifications that alert sellers when an order is received, cancelled or returned, made the panel easy to use on desktop, mobile and as a PWA, and implemented frontend web security with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
+      "AdOps micro-frontends | Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, added step by step without touching its core, so business teams create, run and track bulk campaign operations on one page, with no manual work and no waiting on the product and tech teams.",
+      "Reusable components | Designed reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) and custom hooks for data fetching across SSR/RSC and CSR, reducing dependency on external libraries and giving more control over the codebase, used across the whole app.",
+      "Analytics & rollout | Implemented in-house event tracking and Microsoft Clarity to understand how sellers use the panel and make decisions accordingly. Added a switch so sellers who had used the old panel for 10–15 years could move between the old and new panel at any time if they missed something.",
+      "Collaboration | Work closely with UI/UX designers, Product Managers, DevOps on DNS, Jenkins pipelines and DDoS attack protection, backend teams on API design (including a BFF pattern and custom tokenization to connect users with the frontend), and business leaders and the CPTO on seller pain points.",
     ],
     stats: [
       { value: "3", label: "Platforms led", target: "projects" },
       { value: "~32 → 97+", label: "Lighthouse score", target: "performance" },
-      { value: "10–15 yrs", label: "Old apps replaced" },
+      { value: "10–15 yrs", label: "Old apps modernized" },
     ],
     projects: [
       {
@@ -102,7 +107,7 @@ export const experience: Company[] = [
             "Rebuilt it from scratch as a headless frontend on React, Next.js 16 and TypeScript, with speed, frontend architecture and UI as the top priorities, so everyday business tasks like listing and order processing feel interactive, fast and smooth.",
             "Used SSR, SSG, RSC and CSR with REST APIs, through a BFF pattern and custom tokenization.",
             "Built reusable in-house UI components like popups, tabs, accordions, file uploads, select boxes and more, plus hooks for server and client data fetching, used across the whole app with less dependence on external libraries.",
-            "Added HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
+            "Added HSTS, CSP, clickjacking protection, secure cookies and XSS prevention, and worked with DevOps on DDoS attack protection.",
             "Added a switch so sellers could move between the old and new panel at any time, if they missed something or got confused.",
             "Gave the frontend its own DNS and Jenkins pipeline, separate from the backend, working with DevOps.",
           ],
@@ -241,17 +246,17 @@ export const experience: Company[] = [
         group: "Seller Panel",
         status: "Live",
         points: [
-          "Migrated and redesigned the entire 10–15-year-old platform from scratch within 2 months into a modern, fast-loading headless frontend.",
+          "Migrated and redesigned the entire 10–15-year-old platform from scratch into a modern, fast-loading headless frontend.",
           "Listing, order and other seller flows became 64% faster, driving higher seller adoption, especially among new sellers.",
           "Easier business operations on desktop, the mobile site or as a PWA, with in-app notifications for orders received, cancelled or returned.",
-          "A safer panel, with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
+          "A safer panel, with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention, plus DDoS attack protection set up with the DevOps team.",
         ],
       },
       {
         group: "Ad-tech",
         status: "Live",
         points: [
-          "Migrated and redesigned the entire 10–15-year-old platform from scratch within 2 months into a modern, fast-loading headless frontend.",
+          "Migrated and redesigned the entire 10–15-year-old platform from scratch into a modern, fast-loading headless frontend.",
           "Sellers no longer ask the Snapdeal team to manage their ads: they create campaigns and track clicks, sales, spend and ROI on their own.",
           "Product lists stay smooth to scroll, even with thousands of products across many pages.",
           "Sellers pay for their ads online through Razorpay, adding money to their ad balance to keep campaigns running.",
@@ -278,16 +283,15 @@ export const experience: Company[] = [
     industry: "Food-tech · Dining",
     logo: "/logos/eazydiner.webp",
     link: { url: "https://www.eazydiner.com", label: "Visit website" },
-    summary: "Led the frontend of eazydiner.com from scratch across web and mobile, and delivered Postcard Resorts, Livetable and white-label dining platforms for Axis Bank and IndusInd Bank. Migrated the site from a PHP, Laravel and jQuery monolith to headless React and Next.js with SSR, SSG and CSR over REST APIs, focused on SEO and mobile performance, which sped up the site and increased website bookings.",
+    summary: "Led the frontend of eazydiner.com from scratch across web and mobile, and delivered Postcard Resorts, Livetable and white-label dining platforms for Axis Bank and IndusInd Bank. Migrated the site from a PHP, Laravel and jQuery monolith to headless React and Next.js with SSR, SSG and CSR over REST APIs, focused on SEO and mobile performance, which sped up the site, boosted rankings and increased website bookings.",
     details: [
-      "Independently migrated and successfully deployed the eazydiner.com frontend from a monolithic PHP, Laravel and jQuery system to React and Next.js 12, building a standalone headless frontend with REST APIs and using SSR, SSG and CSR.",
-      "After the migration, faster pages, better SEO and stronger performance increased search visibility and lifted website bookings.",
-      "Built the site for web and mobile (m-Site) with React and Next.js 12, focused on SEO, mobile performance, schema, meta tags and page-level rendering.",
-      "Postcard Resorts handles hotel bookings, Livetable lets restaurant owners manage bookings, deals and operations, and the white-label platform offers quick dining bookings on web and m-Site.",
-      "Implemented SEO and security enhancements (CSP, HSTS, schema, meta tags) alongside the migration.",
-      "Integrated payment gateways (JusPay in India, Telr in Dubai) and analytics tools (WebEngage, Google Tag Manager, Microsoft Clarity, Google Search Console) to guide product decisions.",
-      "Built reusable components (popups, tabs, accordions, select boxes, inputs) to cut third-party dependencies, and reviewed code for interns and junior developers.",
-      "Worked with product managers on booking growth, marketing and SEO teams on traffic, UI/UX teams on designs and backend teams on API needs.",
+      "Impact | **Post-migration**, SEO and security enhancements (Schema, meta tags, CSP, HSTS) raised the Lighthouse performance score from ~21 to 96+, and faster pages, better SEO and stronger overall performance increased search visibility, and organic search now brings 73% of new users. Website bookings grew by 55%+, adding around ₹6.5L in booking value per month.",
+      "Migration | Led the migration and deployment of the eazydiner.com frontend from a monolithic PHP/Laravel/jQuery system to React and Next.js 12, building a standalone headless frontend using SSR, SSG and CSR with REST APIs, while keeping existing SEO rankings, bookings and revenue safe.",
+      "Platforms | Owned and delivered multiple production platforms: Postcard Resorts for online hotel bookings, Livetable for restaurant owners to manage bookings, deals and daily operations, and a white-label quick dining booking platform for Axis Bank and IndusInd Bank on web and m‑Site.",
+      "White-label portals | Delivered the white-label dining portals for Axis Bank and IndusInd Bank on a one-week deadline, building the Laravel APIs and PHP routes that feed the frontend and hosting each portal on its own subdomain, so bank employees across India book restaurant tables for dining out.",
+      "Payments & analytics | Integrated payment gateways (JusPay in India, Telr in Dubai) and analytics tools (WebEngage, Google Tag Manager, Microsoft Clarity, Google Search Console) to monitor user behavior and guide product improvements, so marketing and SEO teams decide with real data on users and traffic.",
+      "Components & code reviews | Built reusable components (Popups, Tabs, Accordions, Select Boxes, Inputs) to reduce third-party dependencies, deployed releases using Jenkins and ArgoCD, and conducted code reviews for interns and junior developers, focusing on best practices, code reusability and maintainability.",
+      "Collaboration | Collaborated closely with Product Managers on booking growth, Marketing teams on user behavior using WebEngage and Clarity, SEO teams on organic traffic using Search Console, UI/UX teams on production-ready interfaces, and Backend teams on API requirements.",
     ],
     stats: [
       { value: "55%+", label: "More bookings" },
@@ -514,10 +518,10 @@ export const experience: Company[] = [
     link: { url: "https://www.linkedin.com/company/ampersand-design.io/", label: "View on LinkedIn" },
     summary: "Built responsive, production-ready brand and marketing websites for clients including Max Life Insurance, TQIW, LivFin, TrueMe, SBI Card and Suket Dhir, turning designs from the UI/UX team into clean, interactive interfaces. Customized and developed WordPress themes in PHP to fit each client's needs, and worked directly with clients, including at their offices, to deliver websites with accurate design and strong performance.",
     details: [
-      "Customized and built WordPress themes in PHP to fit each client's specific needs.",
-      "Worked closely with the UI/UX and design teams to turn visual designs into clean, interactive interfaces.",
-      "Worked directly with external clients, including at their offices, on internal and customer-facing projects.",
-      "Delivered brand and marketing websites for Max Life Insurance, TQIW, LivFin, TrueMe and SBI Card, checking performance and design accuracy.",
+      "WordPress themes | Customized and built WordPress themes in PHP to fit each client's specific needs.",
+      "Design collaboration | Worked closely with the UI/UX and design teams to turn visual designs into clean, interactive interfaces.",
+      "Client work | Worked directly with external clients, including at their offices, on internal and customer-facing projects.",
+      "Websites delivered | Delivered brand and marketing websites for Max Life Insurance, TQIW, LivFin, TrueMe and SBI Card, checking performance and design accuracy.",
     ],
     stats: [
       { value: "8", label: "Client brands" },
@@ -622,7 +626,10 @@ export interface Company {
   summary: string;
   // A link to the company, shown beside the role. The label is the link's text.
   link: { url: string; label: string };
-  // The full list of what you did here, shown in the "Read more" popup. Optional.
+  // The full list of what you did here, shown in the "Key contributions" popup. Optional.
+  // Put ** around words to show them in bold, e.g. "**Result**, then the rest".
+  // Start a point with a short label like "Impact | the rest of the point" to show
+  // the label above it in the popup. The popup shows the points in this order.
   details?: string[];
   // Up to three headline numbers shown beside the summary. Optional.
   // A stat with a target scrolls to that section of the page when clicked:

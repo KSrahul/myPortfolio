@@ -530,6 +530,7 @@ button:hover .icon-happy .icon-face {
 .btn-outline {
   border-color: var(--text-muted);
   color: var(--text);
+  background: transparent;
 }
 
 .btn-outline:hover {
@@ -1064,3 +1065,28 @@ html[data-switching] .theme-knob {
   }
 }
 
+
+/* One thin, soft scrollbar on every page, so Mac and Windows look the same. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent;
+}
+
+/* Same look for older browsers that only understand this style. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--accent) 65%, transparent);
+}

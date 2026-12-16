@@ -6,7 +6,7 @@ Rahul is strongest at headless architecture, REST API integration, performance o
 Industries worked in: e-commerce, food-tech, design agency, banking, insurance and education.
 
 Key results:
-- Snapdeal: rebuilt 3 legacy monolithic apps (Ember.js, AngularJS, Java), 10–15 years old, as headless React / Next.js 16 frontends in about two months each. Seller flows became 64% faster and the Lighthouse score rose from ~32 to 97+.
+- Snapdeal: rebuilt 3 legacy monolithic apps (Ember.js, AngularJS, Java), 10–15 years old, as headless React / Next.js 16 frontends. Seller flows became 64% faster and the Lighthouse score rose from ~32 to 97+.
 - EazyDiner: led the frontend of eazydiner.com from scratch and migrated it from a PHP / Laravel / jQuery monolith to headless React and Next.js. The Lighthouse score rose from ~21 to 96+ and website bookings grew 55%+.
 - Delivered white-label dining platforms for Axis Bank and IndusInd Bank, plus Livetable and Postcard Resorts.
 

@@ -726,6 +726,18 @@
   width: min(460px, 100%);
 }
 
+/* A roomier popup for the long "Key contributions" list, so it scrolls less. */
+.modal.modalLarge {
+  width: min(920px, 100%);
+  max-height: 90vh;
+}
+
+/* In light mode the popup has a soft lavender background instead of plain white,
+   so the white cards inside it stand out. */
+:global([data-theme="light"]) .modal.modalLarge {
+  background: #f1eefa;
+}
+
 /* The big popup for the resume PDF, and the PDF inside it. */
 .modal.modalWide {
   width: 80vw;
@@ -1176,6 +1188,8 @@
 .companySummary {
   margin-top: 12px;
   line-height: 1.6;
+  /* Every line ends at the right edge, so the paragraph looks even. */
+  text-align: justify;
 }
 
 /* Company page: featured projects and walkthrough */
@@ -2027,6 +2041,7 @@
    the text runs to two lines. */
 .checkList li {
   align-items: flex-start;
+  text-align: justify;
 }
 
 .checkList svg {
@@ -2123,6 +2138,11 @@
   gap: 10px;
   margin-top: 14px;
   font-size: 14px;
+}
+
+/* In "How It Was Built & Impact" the lines of each point end at the right edge. */
+.impactCard .checkList li {
+  text-align: justify;
 }
 
 .perfRow {
@@ -2599,7 +2619,7 @@
   width: min(680px, 100%);
   max-height: 85vh;
   overflow-y: auto;
-  padding: 28px;
+  padding: 20px;
   border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -2675,14 +2695,84 @@
   line-height: 1.6;
 }
 
-.modalItem {
+/* The "Key contributions" popup: one card for each point, with a tick on
+   the left. The lines of each card end at the right edge on wide screens. */
+.workList {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  list-style: none;
 }
 
-.modalItem svg {
+.workItem {
+  display: flex;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: justify;
+  transition: border-color 0.2s ease;
+}
+
+/* In light mode each card is white with a soft shadow, so it stands out from the
+   popup. */
+:global([data-theme="light"]) .workItem {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(21, 22, 43, 0.04), 0 6px 18px rgba(21, 22, 43, 0.07);
+}
+
+.workItem:hover {
+  border-color: var(--accent-light);
+}
+
+/* The tick on the left: small and quiet, with no box around it, so it marks each
+   point without pulling the eye. */
+.workTick {
   flex-shrink: 0;
-  margin-top: 4px;
+  padding-top: 2px;
+}
+
+.workTick svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The text of a card, and the short label above it. */
+.workBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.workLabel {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent-light);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* The key figures, like 64% or ~32 to 97+. */
+.workFigure {
+  color: var(--accent-light);
+  font-weight: 700;
+}
+
+/* On a phone the cards are tighter and the text isn't stretched, which would
+   leave big gaps between words in narrow lines. */
+@media (max-width: 700px) {
+  .workItem {
+    gap: 10px;
+    padding: 12px;
+    text-align: left;
+  }
+
 }
 
 /* The company name is a link: a small arrow points up and right beside it. */
@@ -3127,5 +3217,40 @@
 @media (max-width: 1240px) {
   .sideDots {
     display: none;
+  }
+}
+
+/* A small bouncing down arrow at the bottom centre of the big popup, so it is
+   clear there is more to read below. */
+.scrollHint {
+  position: sticky;
+  bottom: 14px;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.scrollHintButton {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: scrollHintBounce 1.4s ease-in-out infinite;
+}
+
+@keyframes scrollHintBounce {
+  50% {
+    transform: translateY(-5px);
   }
 }
