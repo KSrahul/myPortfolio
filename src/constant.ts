@@ -24,7 +24,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   // Raise the "v" number each time you upload a new resume, so visitors get the
   // new file straight away instead of an old saved copy.
-  resumeUrl: "/Rahul-Alam-Resume.pdf?v=3",
+  resumeUrl: "/Rahul-Alam-Resume.pdf?v=4",
   about: [
     "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
@@ -252,8 +252,8 @@ export const experience: Company[] = [
         status: "Live",
         points: [
           "Migrated and redesigned the entire 10–15-year-old platform from scratch into a modern, fast-loading headless frontend.",
-          "Listing, order and other seller flows became 64% faster, driving higher seller adoption, especially among new sellers.",
-          "Easier business operations on desktop, the mobile site or as a PWA, with in-app notifications for orders received, cancelled or returned.",
+          "Listing, orders, reports, and other seller flows became 64% faster, driving higher seller adoption, especially among new sellers.",
+          "Easier business operations on desktop, tablet, the mobile site or as a PWA, with in-app notifications for orders received, cancelled or returned.",
           "A safer panel, with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention, plus DDoS attack protection set up with the DevOps team.",
         ],
       },

@@ -2041,7 +2041,7 @@
    the text runs to two lines. */
 .checkList li {
   align-items: flex-start;
-  text-align: justify;
+  /* text-align: justify; */
 }
 
 .checkList svg {
