@@ -2602,6 +2602,18 @@
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
+/* A smaller version, e.g. "Tech & Tools used" beside a card title. */
+.softBtn.softBtnSmall {
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.softBtnSmall svg {
+  width: 14px;
+  height: 14px;
+}
+
 .modalBackdrop {
   position: fixed;
   inset: 0;
@@ -2727,6 +2739,13 @@
 
 .workItem:hover {
   border-color: var(--accent-light);
+}
+
+/* The Impact card always looks picked: a purple outline with a thicker,
+   rounded purple edge on the left. */
+.workItem.workImpact {
+  border-color: var(--accent-light);
+  border-left: 4px solid var(--accent);
 }
 
 /* The tick on the left: small and quiet, with no box around it, so it marks each

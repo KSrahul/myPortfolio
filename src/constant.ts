@@ -76,7 +76,7 @@ export const experience: Company[] = [
       "Seller features | Built seller-facing features for ad campaign creation, management and KPI tracking (Clicks, Impressions, Conversions, Sales, Spend, ROI) using Recharts, rendered thousands of products smoothly with TanStack Virtual, and integrated Razorpay so sellers pay for their ads online.",
       "Notifications & security | Added in-app notifications that alert sellers when an order is received, cancelled or returned, made the panel easy to use on desktop, mobile and as a PWA, and implemented frontend web security with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
       "AdOps micro-frontends | Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, added step by step without touching its core, so business teams create, run and track bulk campaign operations on one page, with no manual work and no waiting on the product and tech teams.",
-      "Reusable components | Designed reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) and custom hooks for data fetching across SSR/RSC and CSR, reducing dependency on external libraries and giving more control over the codebase, used across the whole app.",
+      "Components & code quality | Designed reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) and custom hooks for data fetching across SSR/RSC and CSR, reducing dependency on external libraries and giving more control over the codebase, used across the whole app. Covered them with Jest unit tests, and set up Husky Git hooks that format files and validate commit messages on every commit, and run ESLint and the tests before every push.",
       "Analytics & rollout | Implemented in-house event tracking and Microsoft Clarity to understand how sellers use the panel and make decisions accordingly. Added a switch so sellers who had used the old panel for 10–15 years could move between the old and new panel at any time if they missed something.",
       "Collaboration | Work closely with UI/UX designers, Product Managers, DevOps on DNS, Jenkins pipelines and DDoS attack protection, backend teams on API design (including a BFF pattern and custom tokenization to connect users with the frontend), and business leaders and the CPTO on seller pain points.",
     ],
@@ -84,6 +84,11 @@ export const experience: Company[] = [
       { value: "3", label: "Platforms led", target: "projects" },
       { value: "~32 → 97+", label: "Lighthouse score", target: "performance" },
       { value: "10–15 yrs", label: "Old apps modernized" },
+    ],
+    tech: [
+      { group: "Build", items: ["React", "Next.js 16", "TypeScript", "Vite", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "PWA", "Headless frontend", "Micro‑frontends", "SSR / SSG / RSC / CSR", "REST APIs", "BFF", "Razorpay"] },
+      { group: "Quality, security & Deploy", items: ["Jest", "ESLint", "Husky", "HSTS", "CSP", "Secure cookies", "XSS prevention", "DDoS protection (with DevOps)", "Git", "Jenkins", "DNS"] },
+      { group: "Tools & Tracking", items: ["Figma", "Microsoft Clarity", "In-house event tracking", "Kiro (AWS)", "Cursor", "Codex"] },
     ],
     projects: [
       {
@@ -119,7 +124,7 @@ export const experience: Company[] = [
           "Promotions, ads, reports and performance.",
           "In-app notifications, and support to raise and track queries.",
         ],
-        stack: ["React", "Next.js", "TypeScript", "TanStack Virtual", "Context API", "SSR / SSG / CSR / RSC", "Ant Design", "Recharts"],
+        stack: ["React", "Next.js 16", "TypeScript", "TanStack Virtual", "Context API", "SSR / SSG / CSR / RSC", "Ant Design", "Recharts", "Jest", "ESLint", "Husky"],
         // A screen recording of the seller panel, shown with test data.
         video: "/projects/snapdeal/seller-panel-v5.mp4",
         poster: "/projects/snapdeal/seller-panel-cover-v5.jpg",
@@ -166,7 +171,7 @@ export const experience: Company[] = [
           result: "More individual sellers use the platform, and they run their operations on their own. Sellers happily adopted it, and now create campaigns, add payments to run them, track them and download reports on their own, on a faster, modern panel.",
         },
         features: ["Campaign creation and management.", "KPI tracking: clicks, impressions, conversions, sales, spend and ROI.", "Smooth product lists, even with thousands of products.", "Razorpay payments to top up the ad balance."],
-        stack: ["React", "Next.js", "TypeScript", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Razorpay", "SSR / SSG / CSR / RSC"],
+        stack: ["React", "Next.js 16", "TypeScript", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Razorpay", "SSR / SSG / CSR / RSC", "Jest", "ESLint", "Husky"],
         // A screen recording of the ads panel, shown with test data.
         video: "/projects/snapdeal/adtech.mp4",
         poster: "/projects/snapdeal/adtech-thumb.jpg",
@@ -203,7 +208,7 @@ export const experience: Company[] = [
           result: "The business team runs campaign operations on their own, with no manual work and no waiting on other teams.",
         },
         features: ["New features built as micro-frontends.", "Inside the existing Ads Operations Portal.", "Bulk campaign creation and tracking in one place.", "Less manual work for business teams, with campaign operations moved from manual to digital."],
-        stack: ["React", "Vite", "TypeScript", "Micro-frontends"],
+        stack: ["React", "Vite", "TypeScript", "Micro-frontends", "Jest", "ESLint", "Husky"],
         // The bulk campaign page inside the Ads Operations Portal. The
         // portal's totals and user name at the top right are hidden.
         image: "/projects/snapdeal/adops-bulk-campaign.jpg",
@@ -285,18 +290,23 @@ export const experience: Company[] = [
     link: { url: "https://www.eazydiner.com", label: "Visit website" },
     summary: "Led the frontend of eazydiner.com from scratch across web and mobile, and delivered Postcard Resorts, Livetable and white-label dining platforms for Axis Bank and IndusInd Bank. Migrated the site from a PHP, Laravel and jQuery monolith to headless React and Next.js with SSR, SSG and CSR over REST APIs, focused on SEO and mobile performance, which sped up the site, boosted rankings and increased website bookings.",
     details: [
-      "Impact | **Post-migration**, SEO and security enhancements (Schema, meta tags, CSP, HSTS) raised the Lighthouse performance score from ~21 to 96+, and faster pages, better SEO and stronger overall performance increased search visibility, and organic search now brings 73% of new users. Website bookings grew by 55%+, adding around ₹6.5L in booking value per month.",
+      "Impact | **Post-migration**, SEO and security enhancements (Schema, meta tags, CSP, HSTS) raised the Lighthouse performance score from ~21 to 96+, and faster pages, better SEO and stronger overall performance increased search visibility, and organic search now brings 73% of new users. Website bookings grew by 68%+, from about ₹5.4L to ₹9.07L in booking value per month.",
       "Migration | Led the migration and deployment of the eazydiner.com frontend from a monolithic PHP/Laravel/jQuery system to React and Next.js 12, building a standalone headless frontend using SSR, SSG and CSR with REST APIs, while keeping existing SEO rankings, bookings and revenue safe.",
       "Platforms | Owned and delivered multiple production platforms: Postcard Resorts for online hotel bookings, Livetable for restaurant owners to manage bookings, deals and daily operations, and a white-label quick dining booking platform for Axis Bank and IndusInd Bank on web and m‑Site.",
       "White-label portals | Delivered the white-label dining portals for Axis Bank and IndusInd Bank on a one-week deadline, building the Laravel APIs and PHP routes that feed the frontend and hosting each portal on its own subdomain, so bank employees across India book restaurant tables for dining out.",
       "Payments & analytics | Integrated payment gateways (JusPay in India, Telr in Dubai) and analytics tools (WebEngage, Google Tag Manager, Microsoft Clarity, Google Search Console) to monitor user behavior and guide product improvements, so marketing and SEO teams decide with real data on users and traffic.",
-      "Components & code reviews | Built reusable components (Popups, Tabs, Accordions, Select Boxes, Inputs) to reduce third-party dependencies, deployed releases using Jenkins and ArgoCD, and conducted code reviews for interns and junior developers, focusing on best practices, code reusability and maintainability.",
+      "Components & code quality | Built reusable components (Popups, Tabs, Accordions, Select Boxes, Inputs) to reduce third-party dependencies, wrote Jest unit tests and set up Husky Git hooks for formatting files, validating commit messages, ESLint and tests, deployed releases using Jenkins and ArgoCD, and conducted code reviews for interns and junior developers, focusing on best practices, code reusability and maintainability.",
       "Collaboration | Collaborated closely with Product Managers on booking growth, Marketing teams on user behavior using WebEngage and Clarity, SEO teams on organic traffic using Search Console, UI/UX teams on production-ready interfaces, and Backend teams on API requirements.",
     ],
     stats: [
-      { value: "55%+", label: "More bookings" },
+      { value: "68%+", label: "More bookings" },
       { value: "~21 → 96+", label: "Lighthouse score", target: "performance" },
       { value: "4", label: "Platforms delivered", target: "projects" },
+    ],
+    tech: [
+      { group: "Build", items: ["React", "Next.js 12", "JavaScript", "Headless frontend", "SSR / SSG / CSR", "REST APIs", "PHP", "Laravel", "JusPay", "Telr"] },
+      { group: "Quality, SEO, security & Deploy", items: ["Jest", "ESLint", "Husky", "Schema", "Meta tags", "CSP", "HSTS", "Git", "Jenkins", "ArgoCD"] },
+      { group: "Tools & Tracking", items: ["Zeplin", "WebEngage", "Google Tag Manager", "Microsoft Clarity", "Google Search Console", "Cursor"] },
     ],
     projects: [
       {
@@ -324,7 +334,7 @@ export const experience: Company[] = [
             "Added WebEngage, Google Tag Manager, Clarity and Search Console so product decisions came from real data.",
             "Built reusable components to cut third-party libraries, and reviewed code for interns and junior developers.",
           ],
-          result: "Lighthouse score went from ~21 to 96+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 55%+.",
+          result: "Lighthouse score went from ~21 to 96+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 68%+.",
         },
         features: [
           "Built from scratch for web and mobile site (m-Site).",
@@ -332,7 +342,7 @@ export const experience: Company[] = [
           "SEO with schema and meta tags for search visibility.",
           "Payments with JusPay (India) and Telr (Dubai).",
         ],
-        stack: ["React", "Next.js", "JavaScript", "SSR / SSG / CSR", "REST APIs"],
+        stack: ["React", "Next.js 12", "JavaScript", "SSR / SSG / CSR", "REST APIs", "Jest", "ESLint", "Husky"],
         // A screen recording of eazydiner.com, then full pages of the site,
         // shown scrollable. Its Lighthouse reports are in the Page Speed
         // section further down, so they aren't repeated here.
@@ -370,7 +380,7 @@ export const experience: Company[] = [
           result: "Set up a subdomain for each bank, hosted the portals there and shared the links, so bank employees across India now book restaurant tables for dining out.",
         },
         features: ["Quick dining bookings for bank employees.", "Built for Axis Bank and IndusInd Bank.", "Delivered on web and mobile site (m-Site)."],
-        stack: ["React", "Next.js"],
+        stack: ["React", "Next.js 12", "SSR / SSG / CSR", "Jest", "ESLint", "Husky"],
         links: [
           { label: "Axis Bank", url: "https://dining.eazydiner.com/axisbank" },
           { label: "IndusInd Bank", url: "https://dining.eazydiner.com/indusind" },
@@ -413,7 +423,7 @@ export const experience: Company[] = [
           result: "The platform was rebuilt as a headless frontend, and restaurant owners now do their daily operations faster and more often.",
         },
         features: ["Manage restaurant bookings in one place.", "Create and manage deals.", "Run daily operations from a single panel."],
-        stack: ["React", "Next.js"],
+        stack: ["React", "Next.js 12", "SSR / SSG / CSR", "Jest", "ESLint", "Husky"],
         links: [{ label: "Visit site", url: "https://www.livetableapp.com/" }],
         // The whole home page of livetableapp.com, shown scrollable.
         image: "/projects/livetable/livetable-full-page.jpg",
@@ -470,7 +480,7 @@ export const experience: Company[] = [
         status: "Live",
         points: [
           "After the migration, pages load much faster on both mobile and desktop, with the Lighthouse score up from ~21 to 96+.",
-          "Faster pages and better SEO increased search visibility and lifted website bookings by 55%+.",
+          "Faster pages and better SEO increased search visibility and lifted website bookings by 68%+.",
           "Diners in India and Dubai pay online through JusPay and Telr, on both the website and the mobile site.",
           "Marketing and SEO teams guide decisions with WebEngage, Clarity and Search Console data on users and traffic.",
         ],
@@ -527,6 +537,10 @@ export const experience: Company[] = [
       { value: "8", label: "Client brands" },
       { value: "2 yrs", label: "At Ampersand" },
       { value: "WordPress", label: "Custom themes" },
+    ],
+    tech: [
+      { group: "Build", items: ["HTML", "CSS", "JavaScript", "jQuery", "Bootstrap", "PHP", "WordPress"] },
+      { group: "Tools", items: ["Zeplin"] },
     ],
     projects: [
       {
@@ -591,7 +605,7 @@ export const experience: Company[] = [
 
 // Skills, grouped.
 export const skills = [
-  { group: "Frontend", items: ["React", "Next.js 16", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "jQuery", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Jest"] },
+  { group: "Frontend", items: ["React", "Next.js 16", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "jQuery", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Jest", "ESLint", "Husky"] },
   { group: "Architecture & Performance", items: ["Headless architecture", "Micro-frontends", "REST API integration", "SSR / SSG / RSC / CSR", "Core Web Vitals", "Lighthouse"] },
   { group: "Analytics", items: ["WebEngage", "Microsoft Clarity", "Google Search Console", "Google Tag Manager"] },
   { group: "Frontend Security", items: ["HSTS", "CSP", "Clickjacking protection", "HttpOnly and secure cookies", "XSS prevention"] },
@@ -631,6 +645,9 @@ export interface Company {
   // Start a point with a short label like "Impact | the rest of the point" to show
   // the label above it in the popup. The popup shows the points in this order.
   details?: string[];
+  // All the tech and tools used here, shown in the last card of the "Key contributions" popup. Optional.
+  // One line per group. Join small groups under one name, e.g. "Design & AI tools".
+  tech?: { group: string; items: string[] }[];
   // Up to three headline numbers shown beside the summary. Optional.
   // A stat with a target scrolls to that section of the page when clicked:
   // "projects" for Featured Projects, "performance" for Page Speed.

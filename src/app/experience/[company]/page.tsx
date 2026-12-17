@@ -6,6 +6,7 @@ import CompanyLogo from "@components/CompanyLogo";
 import ProjectShowcase from "@components/ProjectShowcase";
 import MediaSlider from "@components/MediaSlider";
 import WorkDetails from "@components/WorkDetails";
+import TechTools from "@components/TechTools";
 import CtaBanner from "@components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "@components/Icons";
 import { experience, pages, pageMeta, type Company } from "@constant";
@@ -72,7 +73,7 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
                 {/* On the right: the kind of business, e.g. "E-commerce". */}
                 <span className={styles.titleBadge}>{job.industry}</span>
               </div>
-              <WorkDetails company={job.company} summary={job.summary} details={job.details} />
+              <WorkDetails company={job.company} summary={job.summary} details={job.details} tech={job.tech} />
             </div>
 
             {/* The headline numbers, filling the right side of the header. A
@@ -103,7 +104,10 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
       <section className={`section ${styles.companySection}`}>
         <div className={`container ${styles.insightGrid}`}>
           <div className={styles.card}>
-            <h2 className={styles.cardTitle}>{job.impact ? "How It Was Built & Impact" : "How It Was Built"}</h2>
+            <div className="flex items-center justify-between gap-12 flex-wrap">
+              <h2 className={styles.cardTitle}>{job.impact ? "How It Was Built & Impact" : "How It Was Built"}</h2>
+              {job.tech && <TechTools company={job.company} tech={job.tech} />}
+            </div>
             <div className={styles.archRow}>
               {job.architecture.map((step) => (
                 <div key={step.name} className={styles.archBox}>
