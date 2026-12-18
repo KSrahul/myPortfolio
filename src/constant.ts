@@ -77,7 +77,7 @@ export const experience: Company[] = [
       "Notifications & security | Added in-app notifications that alert sellers when an order is received, cancelled or returned, made the panel easy to use on desktop, mobile and as a PWA, and implemented frontend web security with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
       "AdOps micro-frontends | Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, added step by step without touching its core, so business teams create, run and track bulk campaign operations on one page, with no manual work and no waiting on the product and tech teams.",
       "Components & code quality | Designed reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) and custom hooks for data fetching across SSR/RSC and CSR, reducing dependency on external libraries and giving more control over the codebase, used across the whole app. Covered them with Jest unit tests, and set up Husky Git hooks that format files and validate commit messages on every commit, and run ESLint and the tests before every push.",
-      "Analytics & rollout | Implemented in-house event tracking and Microsoft Clarity to understand how sellers use the panel and make decisions accordingly. Added a switch so sellers who had used the old panel for 10–15 years could move between the old and new panel at any time if they missed something.",
+      "Analytics, monitoring & rollout | Implemented in-house event tracking and Microsoft Clarity to understand how sellers use the panel and make decisions accordingly, and used Grafana to monitor app logs and errors. Added a switch so sellers who had used the old panel for 10–15 years could move between the old and new panel at any time if they missed something.",
       "Collaboration | Work closely with UI/UX designers, Product Managers, DevOps on DNS, Jenkins pipelines and DDoS attack protection, backend teams on API design (including a BFF pattern and custom tokenization to connect users with the frontend), and business leaders and the CPTO on seller pain points.",
     ],
     stats: [
@@ -88,7 +88,7 @@ export const experience: Company[] = [
     tech: [
       { group: "Build", items: ["React", "Next.js 16", "TypeScript", "Vite", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "PWA", "Headless frontend", "Micro‑frontends", "SSR / SSG / RSC / CSR", "REST APIs", "BFF", "Razorpay"] },
       { group: "Quality, security & Deploy", items: ["Jest", "ESLint", "Husky", "HSTS", "CSP", "Secure cookies", "XSS prevention", "DDoS protection (with DevOps)", "Git", "Jenkins", "DNS"] },
-      { group: "Tools & Tracking", items: ["Figma", "Microsoft Clarity", "In-house event tracking", "Kiro (AWS)", "Cursor", "Codex"] },
+      { group: "Tools, AI & Tracking", items: ["Figma", "Microsoft Clarity", "In-house event tracking", "Grafana (log monitoring)", "Kiro (AWS)", "Cursor", "Codex"] },
     ],
     projects: [
       {
@@ -306,7 +306,7 @@ export const experience: Company[] = [
     tech: [
       { group: "Build", items: ["React", "Next.js 12", "JavaScript", "Headless frontend", "SSR / SSG / CSR", "REST APIs", "PHP", "Laravel", "JusPay", "Telr"] },
       { group: "Quality, SEO, security & Deploy", items: ["Jest", "ESLint", "Husky", "Schema", "Meta tags", "CSP", "HSTS", "Git", "Jenkins", "ArgoCD"] },
-      { group: "Tools & Tracking", items: ["Zeplin", "WebEngage", "Google Tag Manager", "Microsoft Clarity", "Google Search Console", "Cursor"] },
+      { group: "Tools, AI & Tracking", items: ["Zeplin", "WebEngage", "Google Tag Manager", "Microsoft Clarity", "Google Search Console", "Cursor"] },
     ],
     projects: [
       {
@@ -607,10 +607,10 @@ export const experience: Company[] = [
 export const skills = [
   { group: "Frontend", items: ["React", "Next.js 16", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS", "jQuery", "Ant Design", "Recharts", "TanStack Virtual", "Context API", "Jest", "ESLint", "Husky"] },
   { group: "Architecture & Performance", items: ["Headless architecture", "Micro-frontends", "REST API integration", "SSR / SSG / RSC / CSR", "Core Web Vitals", "Lighthouse"] },
-  { group: "Analytics", items: ["WebEngage", "Microsoft Clarity", "Google Search Console", "Google Tag Manager"] },
+  { group: "Analytics & Monitoring", items: ["WebEngage", "Microsoft Clarity", "Google Search Console", "Google Tag Manager", "Grafana"] },
   { group: "Frontend Security", items: ["HSTS", "CSP", "Clickjacking protection", "HttpOnly and secure cookies", "XSS prevention"] },
   { group: "Backend & Deployment", items: ["Git", "Jenkins", "ArgoCD", "WordPress", "PHP / Laravel (intermediate)"] },
-  { group: "Design & AI Tools", items: ["Figma", "Zeplin", "Cursor", "Kiro", "Codex"] },
+  { group: "Design & AI Tools", items: ["Figma", "Zeplin", "Cursor", "Kiro (AWS)", "Codex"] },
 ];
 
 // Ways to reach you.
