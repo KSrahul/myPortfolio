@@ -24,7 +24,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   // Raise the "v" number each time you upload a new resume, so visitors get the
   // new file straight away instead of an old saved copy.
-  resumeUrl: "/Rahul-Alam-Resume.pdf?v=4",
+  resumeUrl: "/Rahul-Alam-Resume.pdf?v=6",
   about: [
     "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
