@@ -12,7 +12,7 @@ import styles from "@components/portfolio.module.css";
 // With "large", it is a roomier popup for long lists, so they scroll less.
 // With "wide", it is a big popup, e.g. for the resume PDF. "actions" are
 // extra buttons shown beside the close button, e.g. "Download".
-export default function Modal({ title, onClose, narrow = false, side = false, wide = false, large = false, actions, children }: { title: string; onClose: () => void; narrow?: boolean; side?: boolean; wide?: boolean; large?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
+export default function Modal({ title, onClose, narrow = false, side = false, wide = false, large = false, compact = false, actions, children }: { title: string; onClose: () => void; narrow?: boolean; side?: boolean; wide?: boolean; large?: boolean; compact?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
   // For the big popup: show a small down arrow until the reader reaches the
   // bottom once. After that it stays hidden, even when scrolling back up.
   const [hasMore, setHasMore] = useState<boolean>();
@@ -20,7 +20,7 @@ export default function Modal({ title, onClose, narrow = false, side = false, wi
     <div className={`${styles.modalBackdrop} ${side ? styles.modalBackdropSide : ""}`} onClick={onClose}>
       {/* Focus moves into the popup when it opens, so Esc works straight away. */}
       <div
-        className={`${styles.modal} ${narrow ? styles.modalNarrow : ""} ${side ? styles.modalSide : ""} ${wide ? styles.modalWide : ""} ${large ? styles.modalLarge : ""}`}
+        className={`${styles.modal} ${narrow ? styles.modalNarrow : ""} ${side ? styles.modalSide : ""} ${wide ? styles.modalWide : ""} ${large ? styles.modalLarge : ""} ${compact ? styles.modalCompact : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}

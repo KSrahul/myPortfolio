@@ -42,6 +42,10 @@ export default function ThemeToggle() {
     const y = box.top + box.height / 2;
     const size = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.dataset.switching = "true";
+    // Lock the button until the circle has finished, so clicks and key presses
+    // during the animation do nothing.
+    const button = event.currentTarget;
+    button.disabled = true;
     const change = document.startViewTransition(apply);
     // The circle has a thin soft rim (see globals.css), so it grows a bit
     // past the corners to make sure the whole screen ends up fully covered.
@@ -55,7 +59,10 @@ export default function ThemeToggle() {
         { duration: 480, easing: "ease-in-out", fill: "forwards", pseudoElement: "::view-transition-new(root)" },
       );
     });
-    change.finished.finally(() => delete root.dataset.switching);
+    change.finished.finally(() => {
+      delete root.dataset.switching;
+      button.disabled = false;
+    });
   }
 
   // The mouse left the switch, so its hover highlight can show again next

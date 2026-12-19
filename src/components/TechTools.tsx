@@ -16,7 +16,7 @@ export default function TechTools({ company, tech }: { company: string; tech: No
       {open && (
         // Same look as the "Key contributions" popup: one card per group, with
         // a tick, a small purple label and the tools under it.
-        <Modal title={`Tech & Tools used at ${company}`} onClose={() => setOpen(false)}>
+        <Modal title={`Tech & Tools used at ${company}`} large compact onClose={() => setOpen(false)}>
           <ol className={styles.workList}>
             {tech.map((row) => (
               <li key={row.group} className={styles.workItem}>

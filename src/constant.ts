@@ -24,7 +24,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   // Raise the "v" number each time you upload a new resume, so visitors get the
   // new file straight away instead of an old saved copy.
-  resumeUrl: "/Rahul-Alam-Resume.pdf?v=6",
+  resumeUrl: "/Rahul-Alam-Resume.pdf?v=7",
   about: [
     "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
@@ -45,7 +45,7 @@ export const pages = {
   contact: "/#contact",
   // A blank test page: not in the menu or the sitemap, and
   // hidden from search engines.
-  practice: "/practice",
+  work: "/work",
 };
 
 // The Microsoft Clarity project ID, from the Clarity dashboard.
@@ -71,13 +71,13 @@ export const experience: Company[] = [
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
     summary: "Leading frontend engineering for the Seller, AdOps, and Ad-Tech web platforms, managing architecture, technical decisions, strategy, performance, and delivery. Collaborating with cross-functional teams and managing deployments. Migrated and redesigned the platforms from monolithic apps to headless frontend using React, Next.js 16 and TypeScript, resulting in faster, easier-to-use, interactive and modern platforms.",
     details: [
-      "Impact | **After the migration and redesign**, the Lighthouse score rose from ~32 to 97+ and listing, order and other seller business processes became 64% faster, and seller adoption grew by 78%, especially among new sellers, who now get a faster, easy‑to‑use, and modern platform on desktop, tablet, and mobile site, with in-app notifications for order updates (received, cancelled, returned).",
-      "Migration | Led the migration and redesign of 3 legacy monolithic apps (Ember.js, AngularJS, and Java), each 10–15 years old, into modern headless frontends using React, Next.js 16, and TypeScript. Built each from scratch in about 2 months, using SSR, SSG, RSC, CSR, with REST API integrations.",
-      "Seller features | Built seller-facing features for ad campaign creation, management and KPI tracking (Clicks, Impressions, Conversions, Sales, Spend, ROI) using Recharts, rendered thousands of products smoothly with TanStack Virtual, and integrated Razorpay so sellers pay for their ads online.",
-      "Notifications & security | Added in-app notifications that alert sellers when an order is received, cancelled or returned, made the panel easy to use on desktop, mobile and as a PWA, and implemented frontend web security with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention.",
-      "AdOps micro-frontends | Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, added step by step without touching its core, so business teams create, run and track bulk campaign operations on one page, with no manual work and no waiting on the product and tech teams.",
-      "Components & code quality | Designed reusable UI components (Popups, Tabs, Accordions, File Uploads, Select Boxes) and custom hooks for data fetching across SSR/RSC and CSR, reducing dependency on external libraries and giving more control over the codebase, used across the whole app. Covered them with Jest unit tests, and set up Husky Git hooks that format files and validate commit messages on every commit, and run ESLint and the tests before every push.",
-      "Analytics, monitoring & rollout | Implemented in-house event tracking and Microsoft Clarity to understand how sellers use the panel and make decisions accordingly, and used Grafana to monitor app logs and errors. Added a switch so sellers who had used the old panel for 10–15 years could move between the old and new panel at any time if they missed something.",
+      "Impact | **After the migration and redesign**, the apps became headless, standalone, and independently deployable, with fast, reliable delivery and easier maintenance and upgrades. Lighthouse rose from ~32 to 97+. Listing, orders, and other seller processes became 64% faster, and seller adoption grew by 78%, especially among new sellers, with real-time order alerts and responsive multi-device support in fast, modern web applications.",
+      "Migration | Led the migration and redesign of 3 legacy monolithic apps (10–15 years old), replacing the old frontend stack with modern headless frontends using React, Next.js 16, and TypeScript. Rebuilt each from scratch with full seller business continuity, utilizing REST APIs with SSR, SSG, RSC, and CSR.",
+      "Seller features | Built seller-facing features for ad campaign creation, management and KPI tracking (Clicks, performance, Impressions, Conversions, Sales, Spend, ROI) using Recharts, rendered thousands of products smoothly with TanStack Virtual, and integrated Razorpay so sellers can pay for their ads online.",
+      "Notifications & security | Added CTA and in-app notifications that alert sellers when an order is received, cancelled or returned, made the panel easy to use on desktop, tablet, mobile and as a PWA, and implemented frontend web security with HSTS, CSP, clickjacking protection, secure cookies and XSS attack prevention.",
+      "AdOps micro-frontends | Built micro-frontends with React and Vite inside the legacy Ads Operations Portal, added step by step without touching its core, so business teams create, run and track bulk campaign operations on one page, with no manual work and no waiting on the product and tech teams for changes.",
+      "Components & code quality | Designed custom reusable UI components and custom hooks for data fetching across SSR/RSC and CSR, reducing external dependencies, used across the app as core building blocks for faster delivery, with Jest unit tests and Husky hooks for formatting, commit messages, ESLint, and tests.",
+      "Analytics, monitoring & rollout | Implemented in-house event tracking and Microsoft Clarity to see how sellers use the panel, and Grafana to monitor app logs and errors. Added a switch so sellers who had used the old panel for 10–15 years could move between the old and new panel at any time if they missed something.",
       "Collaboration | Work closely with UI/UX designers, Product Managers, DevOps on DNS, Jenkins pipelines and DDoS attack protection, backend teams on API design (including a BFF pattern and custom tokenization to connect users with the frontend), and business leaders and the CPTO on seller pain points.",
     ],
     stats: [
@@ -98,14 +98,18 @@ export const experience: Company[] = [
         caseStudy: {
           challenge: "A legacy monolithic seller app (Ember.js, AngularJS, Java), tied up with a backend codebase on a different tech stack. 10–15 years old.",
           problems: [
-            "Confusing screens that slowed down everyday tasks like listing, order processing and other business operations, for existing and new sellers.",
-            "An old frontend tech stack, tightly coupled with a backend on a different tech stack, which made it difficult to upgrade and maintain the frontend application.",
-            "Outdated design, a laggy UI and slow page loads, with a Lighthouse score of only ~32. Sellers often complained, as the slow panel was hurting their business.",
+            "Sellers often complained that the platform was really confusing, which slowed down listing, order processing and other business operations.",
+            "Outdated design, a laggy UI and slow page loads, with a Lighthouse score of only ~32, hurt sellers' business.",
+            "An old frontend tech stack was tightly coupled to a separate backend on a different stack, which made it hard to maintain and upgrade.",
+            "New sellers wanted a fast-loading, modern platform with a mobile site alongside the desktop panel, so they could accept and process orders and handle other business operations on any platform.",
+            "Sellers who had used the old panel for 10–15 years needed to find things easily and keep working without help.",
           ],
           challenges: [
-            "Migrate and redesign the entire platform in one go, with very limited time: within 2 months, including backend changes, DevOps, QA and UAT.",
-            "Keep the existing business logic, impact and revenue untouched, and design the new screens carefully, so sellers who had used the old panel for 10–15 years could still find things easily and understand them without confusion.",
-            "Align all team members at the same time: discussions, backend changes for the frontend's needs (following the BFF pattern and tokenization), UI/UX mockups, DevOps for the Jenkins pipeline and frontend DNS, QA and UAT.",
+            "Move the whole panel in one go in 2 months, with backend, design and DevOps working together across desktop, tablet and mobile.",
+            "Test every seller flow with QA, UAT and business stakeholders before release, so all pages and business revenue worked properly, as before.",
+            "Keep business logic, seller revenue and daily work all intact while every screen was redesigned, so sellers could keep working.",
+            "Bring design, backend, QA and DevOps into one plan: BFF and tokenization for APIs, UI mockups, tests, and a separate DNS and Jenkins pipeline.",
+            "Add a switch button that clears the session and takes sellers back to the old panel if they hit a problem, especially sellers used to the old panel.",
           ],
           role: "Led the migration to React and Next.js 16 as a headless frontend, using the existing REST APIs with backend changes where needed, and redesigned the UI. Owned the entire frontend platform, from architecture and UI to deployments across all environments, working with backend teams, designers, product managers, business leaders and the CPTO.",
           decisions: [
@@ -116,7 +120,7 @@ export const experience: Company[] = [
             "Added a switch so sellers could move between the old and new panel at any time, if they missed something or got confused.",
             "Gave the frontend its own DNS and Jenkins pipeline, separate from the backend, working with DevOps.",
           ],
-          result: "Listing, order and other seller flows became 64% faster, and the Lighthouse score went from ~32 to 97+, driving higher seller adoption, especially among new sellers. It works on desktop, the mobile site or as a PWA.",
+          result: "The apps became headless, standalone, and independently deployable, with fast, reliable delivery and easier maintenance and upgrades. Lighthouse rose from ~32 to 97+. Listing, orders, and other seller processes became 64% faster, and seller adoption grew by 78%, especially among new sellers, with real-time order alerts and responsive multi-device support in fast, modern web applications.",
         },
         features: [
           "Dashboard with sales, orders and payments.",
@@ -151,14 +155,18 @@ export const experience: Company[] = [
         caseStudy: {
           challenge: "The Ads platform ran on a legacy monolithic architecture (Ember.js, AngularJS, Java).",
           problems: [
-            "Sellers complained that the screens were confusing, and they didn't know how to do their operations.",
-            "The panel was difficult to understand and slow to load.",
-            "Because of this, sellers asked the Snapdeal team to manage the panel for them.",
+            "Sellers had to ask the Snapdeal team to manage their campaigns for them before ads could go live.",
+            "The old panel was difficult to understand and slow to load, which made everyday campaign work frustrating.",
+            "Sellers found the campaign screens confusing and didn't know how to run their ad operations without help.",
+            "Thousands of products and KPI charts had to stay fast, accurate and easy to read, even with large product catalogues.",
+            "Sellers needed to create campaigns, add payments, track results and download reports on their own, without waiting on another team.",
           ],
           challenges: [
             "Rebuild a live ads platform within 2 months, while sellers kept running campaigns and paying for ads.",
-            "Keep thousands of products and KPI charts fast, smooth to scroll and accurate.",
-            "Turn confusing screens into a self-serve flow that sellers could use without help from the Snapdeal team.",
+            "Keep thousands of product rows and KPI charts smooth and accurate, using existing APIs with a BFF pattern and custom tokenization without disrupting live campaigns.",
+            "Turn confusing screens into a self-serve flow sellers could use without help.",
+            "Give sellers one place to create campaigns, add Razorpay payments and track results.",
+            "Add a switch button that clears the current session and returns sellers to the old panel if they hit an issue, especially long-time sellers.",
           ],
           role: "Redesigned and migrated it on my own, working with backend teams on the APIs, and with designers, product managers and business leaders on seller pain points.",
           decisions: [
@@ -290,13 +298,13 @@ export const experience: Company[] = [
     link: { url: "https://www.eazydiner.com", label: "Visit website" },
     summary: "Led the frontend of eazydiner.com from scratch across web and mobile, and delivered Postcard Resorts, Livetable and white-label dining platforms for Axis Bank and IndusInd Bank. Migrated the site from a PHP, Laravel and jQuery monolith to headless React and Next.js with SSR, SSG and CSR over REST APIs, focused on SEO and mobile performance, which sped up the site, boosted rankings and increased website bookings.",
     details: [
-      "Impact | **Post-migration**, SEO and security enhancements (Schema, meta tags, CSP, HSTS) raised the Lighthouse performance score from ~21 to 96+, and faster pages, better SEO and stronger overall performance increased search visibility, and organic search now brings 73% of new users. Website bookings grew by 68%+, from about ₹5.4L to ₹9.07L in booking value per month.",
-      "Migration | Led the migration and deployment of the eazydiner.com frontend from a monolithic PHP/Laravel/jQuery system to React and Next.js 12, building a standalone headless frontend using SSR, SSG and CSR with REST APIs, while keeping existing SEO rankings, bookings and revenue safe.",
-      "Platforms | Owned and delivered multiple production platforms: Postcard Resorts for online hotel bookings, Livetable for restaurant owners to manage bookings, deals and daily operations, and a white-label quick dining booking platform for Axis Bank and IndusInd Bank on web and m‑Site.",
-      "White-label portals | Delivered the white-label dining portals for Axis Bank and IndusInd Bank on a one-week deadline, building the Laravel APIs and PHP routes that feed the frontend and hosting each portal on its own subdomain, so bank employees across India book restaurant tables for dining out.",
+      "Impact | **Post-migration**, the app became a separate, self-contained frontend with independent releases, and much easier day-to-day updates, and bug fixes; SEO and security upgrades (Schema, meta tags, CSP, HSTS) raised Lighthouse from ~21 to 96+, bringing 73% of new users from search and growing monthly web bookings by 68%+ (from ~₹5.4L to ~₹9.07L), while making the mobile site look and feel like the EazyDiner native mobile app.",
+      "Migration | Led the migration and deployment of the eazydiner.com frontend from a monolithic PHP/Laravel/jQuery system to React and Next.js 12, building a standalone headless frontend using SSR, SSG and CSR with REST APIs, while keeping all existing SEO rankings, bookings and revenue safe.",
+      "Platforms | Owned and delivered multiple production platforms: Postcard Resorts for online hotel bookings, Livetable for restaurant owners to manage bookings, deals and daily operations, and a white-label quick dining booking platform for Axis Bank and IndusInd Bank on both web and m‑Site.",
+      "White-label portals | Delivered the white-label dining portals for Axis Bank and IndusInd Bank on a tight one-week deadline, building the Laravel APIs and PHP routes that feed the frontend and hosting each portal on its own subdomain, so bank employees across India book restaurant tables online for dining out.",
       "Payments & analytics | Integrated payment gateways (JusPay in India, Telr in Dubai) and analytics tools (WebEngage, Google Tag Manager, Microsoft Clarity, Google Search Console) to monitor user behavior and guide product improvements, so marketing and SEO teams decide with real data on users and traffic.",
-      "Components & code quality | Built reusable components (Popups, Tabs, Accordions, Select Boxes, Inputs) to reduce third-party dependencies, wrote Jest unit tests and set up Husky Git hooks for formatting files, validating commit messages, ESLint and tests, deployed releases using Jenkins and ArgoCD, and conducted code reviews for interns and junior developers, focusing on best practices, code reusability and maintainability.",
-      "Collaboration | Collaborated closely with Product Managers on booking growth, Marketing teams on user behavior using WebEngage and Clarity, SEO teams on organic traffic using Search Console, UI/UX teams on production-ready interfaces, and Backend teams on API requirements.",
+      "Components & code quality | Built reusable components (Popups, Tabs, Accordions, Select Boxes) with Jest unit tests, set up Husky hooks for formatting, commit messages, ESLint and tests, deployed releases using Jenkins and ArgoCD, and reviewed code for interns and junior developers on best practices.",
+      "Collaboration | Collaborated closely with Product Managers on booking growth, Marketing teams on user behavior using WebEngage and Clarity, SEO teams on organic traffic using Search Console, UI/UX teams on production-ready interfaces, and Backend teams on API requirements and integrations.",
     ],
     stats: [
       { value: "68%+", label: "More bookings" },
@@ -318,12 +326,14 @@ export const experience: Company[] = [
           problems: [
             "The website brought in little business, because slow page loads meant low visibility on search engines and more users leaving before they booked.",
             "Outdated designs with a Lighthouse score of only ~21, and a mobile site that didn't look or feel like the EazyDiner mobile app.",
-            "An old jQuery frontend, tightly coupled with the PHP / Laravel backend in one codebase, which made it difficult to upgrade and maintain. Without shared REST APIs, backend changes didn't reach every platform from one place, so the website often fell out of sync with the others.",
+            "An old jQuery frontend, tightly coupled with the PHP / Laravel backend in one codebase, which made it difficult to upgrade and maintain.",
+            "Without shared REST APIs, backend changes didn't reach every platform from one place, so the website often fell out of sync with the others.",
           ],
           challenges: [
             "Migrate and redesign the entire platform in one go, largely on my own, for both the website and the mobile site, including payments, SEO and analytics.",
             "Keep the existing business logic, bookings and revenue untouched, as the site was live and taking bookings every day.",
             "Keep the existing SEO rankings safe during the move, so search traffic and bookings didn't drop while the new site went live.",
+            "Make the mobile site look and feel like the EazyDiner native app, so the move felt familiar to users.",
           ],
           role: "Built the new frontend from scratch and led the migration to React and Next.js 12 as a headless frontend, using REST APIs shared with the other platforms, and redesigned the UI for the website and mobile site. Owned the entire frontend platform, from architecture and UI to SEO and payments, working with product managers on bookings, marketing and SEO teams on traffic, UI/UX teams on designs and backend teams on APIs.",
           decisions: [
@@ -334,7 +344,7 @@ export const experience: Company[] = [
             "Added WebEngage, Google Tag Manager, Clarity and Search Console so product decisions came from real data.",
             "Built reusable components to cut third-party libraries, and reviewed code for interns and junior developers.",
           ],
-          result: "Lighthouse score went from ~21 to 96+, and the mobile site now looks like the EazyDiner mobile app. Optimised meta titles, descriptions, schema, pages and URLs increased SEO visibility, which grew website bookings by 68%+.",
+          result: "The app became a separate, self-contained frontend with independent releases, and much easier day-to-day updates, and bug fixes; SEO and security upgrades (Schema, meta tags, CSP, HSTS) raised Lighthouse from ~21 to 96+, bringing 73% of new users from search and growing monthly web bookings by 68%+ (from ~₹5.4L to ~₹9.07L), while making the mobile site look and feel like the EazyDiner native mobile app.",
         },
         features: [
           "Built from scratch for web and mobile site (m-Site).",

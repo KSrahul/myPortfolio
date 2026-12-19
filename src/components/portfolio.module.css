@@ -157,6 +157,11 @@
 /* The light / dark switch: a pill with the sun on the left and the moon on
    the right. A round knob sits behind whichever one is on, and slides across
    when the theme changes. On phones it's a plain round button, to save room. */
+/* While the theme circle plays, the switch is locked (see ThemeToggle). */
+.themeSwitch:disabled {
+  cursor: default;
+}
+
 .themeSwitch {
   position: relative;
   display: flex;
@@ -732,6 +737,11 @@
   max-height: 90vh;
 }
 
+/* The Tech & Tools popup keeps the same look but the narrower width. */
+.modal.modalCompact {
+  width: min(680px, 100%);
+}
+
 /* In light mode the popup has a soft lavender background instead of plain white,
    so the white cards inside it stand out. */
 :global([data-theme="light"]) .modal.modalLarge {
@@ -803,7 +813,9 @@
   border: 1px solid var(--text-muted);
   border-radius: 12px;
   overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  /* Theme colours change at once, so the box doesn't flash when the theme
+     switches. Hover lift and shadow still animate. */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 
@@ -817,6 +829,9 @@
   border-radius: 0;
   background: none;
   color: var(--text);
+  /* Theme colours change at once. Animating them made the box flash on a
+     light/dark switch. Hover lift and shadow still animate. */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 /* Each half turns white when pointed at; the lift is on the whole button. */
@@ -2834,13 +2849,15 @@
 .drawer {
   display: flex;
   flex-direction: column;
-  width: min(720px, 100%);
+  width: min(920px, 100%);
   max-height: 90vh;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
   outline: none;
+  /* Every part of the case study is justified, so both edges line up. */
+  text-align: justify;
   animation: modalRise 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2881,6 +2898,90 @@
   /* border-left: 4px solid var(--tone); */
   border-radius: 12px;
   background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+
+/* The problem and the challenge sit side by side as two clean cards. */
+.drawerPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.drawerPair .drawerCard {
+  margin-top: 0;
+  border-color: color-mix(in srgb, var(--tone) 35%, var(--border));
+  /* A soft, solid tint fills the whole card, so it stands out without a
+     gradient or any loss of readability. */
+  background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+}
+
+.drawerPair .drawerHeading {
+  color: color-mix(in srgb, var(--tone) 65%, var(--text));
+}
+
+/* The story cards: a thin colour bar on top, a tinted heading with a small
+   icon badge, and clear text. My part and Key decisions use the same look. */
+.drawerCard {
+  position: relative;
+  margin-top: 14px;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--tone);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.drawerCard .drawerHeading {
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.drawerCard .drawerHeading::before {
+  content: "";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.toneRed.drawerCard .drawerHeading::before {
+  content: "!";
+}
+
+.toneAmber.drawerCard .drawerHeading::before {
+  content: "?";
+}
+
+/* My part and Key decisions don't need icon badges, just the coloured bar
+   and heading. */
+.tonePurple.drawerCard .drawerHeading::before,
+.toneCyan.drawerCard .drawerHeading::before {
+  content: none;
+}
+
+.drawerCard .checkList {
+  margin-top: 0;
+}
+
+.drawerCard .checkList li,
+.drawerCard .drawerText {
+  color: var(--text);
+  line-height: 1.65;
+}
+
+/* On a phone the two cards stack again. */
+@media (max-width: 640px) {
+  .drawerPair {
+    grid-template-columns: 1fr;
+  }
 }
 
 .drawerHeading {
@@ -2943,22 +3044,19 @@
   background: linear-gradient(rgba(34, 197, 139, 0.1), rgba(34, 197, 139, 0.1)), var(--surface);
 }
 
-/* A small green dot before "The result", with the same soft pulse as the
-   "Live" dot on the impact cards. */
+/* A green tick badge before "The result", matching the story card icons. */
 .drawerResult .drawerHeading::before {
-  /* content: ""; */
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c58b;
-  animation: statusPulse 2s ease-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .drawerResult .drawerHeading::before {
-    animation: none;
-    box-shadow: 0 0 0 3px rgba(34, 197, 139, 0.2);
-  }
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(34, 197, 139, 0.14);
+  color: #22c58b;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .drawerResult .drawerHeading {

@@ -1054,8 +1054,8 @@ html[data-switching] .theme-knob {
   .night-sky::before,
   .night-sky::after,
   .night-sky b,
-  [data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky)) > header::before,
-  [data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky)) > header::after {
+  [data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky))>header::before,
+  [data-theme="dark"] body:has(.night-sky):not(:has([style*="display: none"] .night-sky))>header::after {
     animation: none;
   }
 

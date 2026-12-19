@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { profile, pages } from "@constant";
 import useActiveLink from "@components/useActiveLink";
 import NavResume from "@components/NavResume";
@@ -14,7 +15,10 @@ import styles from "@components/portfolio.module.css";
 export default function Navbar() {
   // The link of the page, or the part of the home page, you are on is purple.
   const active = useActiveLink();
+  const pathname = usePathname();
   const linkClass = (href: string) => (active === href ? styles.navActive : "");
+  // The test page has no top bar.
+  if (pathname === pages.work) return null;
   return (
     <header className={styles.navbar}>
       <nav className="container flex items-center justify-between">

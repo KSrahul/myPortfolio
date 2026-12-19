@@ -41,30 +41,32 @@ export default function CaseStudyDrawer({ project, onClose }: { project: Project
             <p className={`${styles.drawerText} text-muted`}>{story.challenge}</p>
           </section>
 
-          {story.problems && (
-            <section className={`${styles.drawerSection} ${styles.toneRed}`}>
-              <h3 className={styles.drawerHeading}>The problem</h3>
-              <ul className={styles.checkList}>
-                {story.problems.map((problem, i) => <li key={i} className="flex items-center gap-8"><CrossIcon /> {problem}</li>)}
-              </ul>
-            </section>
-          )}
+          <div className={styles.drawerPair}>
+            {story.problems && (
+              <section className={`${styles.drawerSection} ${styles.toneRed} ${styles.drawerCard}`}>
+                <h3 className={styles.drawerHeading}>The problems</h3>
+                <ul className={styles.checkList}>
+                  {story.problems.map((problem, i) => <li key={i} className="flex items-center gap-8"><CrossIcon /> {problem}</li>)}
+                </ul>
+              </section>
+            )}
 
-          {story.challenges && (
-            <section className={`${styles.drawerSection} ${styles.toneAmber}`}>
-              <h3 className={styles.drawerHeading}>The challenge</h3>
-              <ul className={styles.checkList}>
-                {story.challenges.map((challenge, i) => <li key={i} className="flex items-center gap-8"><WarningIcon /> {challenge}</li>)}
-              </ul>
-            </section>
-          )}
+            {story.challenges && (
+              <section className={`${styles.drawerSection} ${styles.toneAmber} ${styles.drawerCard}`}>
+                <h3 className={styles.drawerHeading}>The challenges</h3>
+                <ul className={styles.checkList}>
+                  {story.challenges.map((challenge, i) => <li key={i} className="flex items-center gap-8"><WarningIcon /> {challenge}</li>)}
+                </ul>
+              </section>
+            )}
+          </div>
 
-          <section className={`${styles.drawerSection} ${styles.tonePurple}`}>
+          <section className={`${styles.drawerSection} ${styles.tonePurple} ${styles.drawerCard}`}>
             <h3 className={styles.drawerHeading}>My part</h3>
             <p className={`${styles.drawerText} text-muted`}>{story.role}</p>
           </section>
 
-          <section className={`${styles.drawerSection} ${styles.toneCyan}`}>
+          <section className={`${styles.drawerSection} ${styles.toneCyan} ${styles.drawerCard}`}>
             <h3 className={styles.drawerHeading}>Key decisions</h3>
             <ul className={styles.checkList}>
               {story.decisions.map((decision, i) => <li key={i} className="flex items-center gap-8"><CheckIcon /> {decision}</li>)}
