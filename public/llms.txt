@@ -1,13 +1,13 @@
 # Rahul Alam
 
-> Senior Frontend Engineer with 9+ years of experience, based in Gurgaon, India. Builds web applications from scratch and leads platform modernization, migration and revamp projects with React, Next.js 16 and TypeScript, using headless architecture and REST APIs. Currently at Snapdeal (AceVector Group).
+> Senior Frontend Engineer with 9+ years of full-time experience since 2017, based in Gurgaon, India. Builds web applications from scratch and leads platform modernization, migration and revamp projects with React, Next.js 16 and TypeScript, using headless architecture and REST APIs. Currently at Snapdeal (AceVector Group).
 
 Rahul is strongest at headless architecture, REST API integration, performance optimization (Core Web Vitals, Lighthouse), frontend security and reusable component systems. He works closely with designers, product managers, backend teams and business leaders.
 Industries worked in: e-commerce, food-tech, design agency, banking, insurance and education.
 
 Key results:
-- Snapdeal: rebuilt 3 legacy monolithic apps (Ember.js, AngularJS, Java), 10–15 years old, as headless React / Next.js 16 frontends. Seller flows became 64% faster and the Lighthouse score rose from ~32 to 97+.
-- EazyDiner: led the frontend of eazydiner.com from scratch and migrated it from a PHP / Laravel / jQuery monolith to headless React and Next.js. The Lighthouse score rose from ~21 to 96+ and website bookings grew 68%+.
+- Snapdeal: rebuilt 3 legacy monolithic apps, 10–15 years old, as headless React / Next.js 16 frontends. Seller flows became 64% faster, seller adoption grew 78%, ad creation and tracking became 67% faster, and the Lighthouse score rose from ~32 to 97+.
+- EazyDiner: built the frontend of eazydiner.com from scratch and migrated it from a PHP / Laravel / jQuery monolith to headless React and Next.js. The Lighthouse score rose from ~21 to 96+, 73% of new users came from search, and monthly web bookings grew 68%+.
 - Delivered white-label dining platforms for Axis Bank and IndusInd Bank, plus Livetable and Postcard Resorts.
 
 ## Experience
@@ -18,7 +18,8 @@ Key results:
 
 ## Skills
 
-- Frontend: React, Next.js 16, TypeScript, JavaScript, HTML, CSS, SCSS, jQuery, Ant Design, Recharts, TanStack Virtual, Context API, Jest
+- Frontend: React, Next.js 16, TypeScript, JavaScript, HTML, CSS, SCSS, jQuery, Ant Design, Recharts, TanStack Virtual, Context API, Jest, ESLint, Husky
+- Monitoring: Grafana
 - Architecture and performance: headless architecture, micro-frontends, REST API integration, SSR / SSG / RSC / CSR, Core Web Vitals, Lighthouse
 - Analytics: WebEngage, Microsoft Clarity, Google Search Console, Google Tag Manager
 - Frontend security: HSTS, CSP, clickjacking protection, HttpOnly and secure cookies, XSS prevention
@@ -43,4 +44,4 @@ Key results:
 
 ## Optional
 
-- Education: Bachelor of Computer Applications, Subharti University, 2021 – 2024
+- Education: Bachelor of Computer Applications, Swami Vivekanand Subharti University, 2021 – 2024

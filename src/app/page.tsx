@@ -39,16 +39,27 @@ export default function Home() {
   );
 }
 
+// Three linked parts: the website, this page as your profile page, and you.
+// Google and AI tools read them to know the site is about you and who you are.
 const person = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.role,
-  url: siteUrl,
-  image: `${siteUrl}${profile.photoLight}`,
-  email: `mailto:${contact.email}`,
-  worksFor: { "@type": "Organization", name: experience[0].company },
-  address: { "@type": "PostalAddress", addressLocality: "Gurgaon", addressCountry: "IN" },
-  sameAs: [contact.linkedin],
-  knowsAbout: skills.flatMap((group) => group.items),
+  "@graph": [
+    { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: profile.name, inLanguage: "en" },
+    { "@type": "ProfilePage", "@id": `${siteUrl}/#profile`, url: siteUrl, name: `${profile.name} | ${profile.role}`, isPartOf: { "@id": `${siteUrl}/#website` }, mainEntity: { "@id": `${siteUrl}/#person` } },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: profile.name,
+      jobTitle: profile.role,
+      description: profile.about[0],
+      url: siteUrl,
+      image: `${siteUrl}${profile.photoLight}`,
+      email: `mailto:${contact.email}`,
+      worksFor: { "@type": "Organization", name: experience[0].company, url: experience[0].link.url },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Swami Vivekanand Subharti University" },
+      address: { "@type": "PostalAddress", addressLocality: "Gurgaon", addressCountry: "IN" },
+      sameAs: [contact.linkedin],
+      knowsAbout: skills.flatMap((group) => group.items),
+    },
+  ],
 };

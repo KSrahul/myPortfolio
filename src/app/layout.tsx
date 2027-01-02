@@ -74,8 +74,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${profile.name} | ${profile.role}`, template: `%s | ${profile.name}` },
   description,
+  // The words people search for, and who wrote the site.
+  keywords: [profile.name, profile.role, "Frontend Engineer Gurgaon", "React Developer", "Next.js Developer", "TypeScript", "Headless Architecture", "Frontend Portfolio"],
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  // Lets Google show the large share picture and full text snippets in results.
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   alternates: { canonical: siteUrl },
-  openGraph: { type: "profile", siteName: profile.name, url: siteUrl, title: `${profile.name} | ${profile.role}`, description },
+  openGraph: { type: "profile", siteName: profile.name, url: siteUrl, locale: "en_IN", title: `${profile.name} | ${profile.role}`, description },
   // The large share picture is app/opengraph-image.png.
   twitter: { card: "summary_large_image", title: `${profile.name} | ${profile.role}`, description },
 };

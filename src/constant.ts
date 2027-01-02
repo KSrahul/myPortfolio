@@ -24,7 +24,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   // Raise the "v" number each time you upload a new resume, so visitors get the
   // new file straight away instead of an old saved copy.
-  resumeUrl: "/Rahul-Alam-Resume.pdf?v=9",
+  resumeUrl: "/Rahul-Alam-Resume.pdf?v=10",
   about: [
     "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
@@ -101,11 +101,11 @@ export const experience: Company[] = [
             "Sellers often complained that the platform was really confusing, which slowed down listing, order processing and other business operations.",
             "Outdated design, a laggy UI and slow page loads, with a Lighthouse score of only ~32, hurt sellers' business.",
             "An old frontend tech stack was tightly coupled to a separate backend on a different stack, which made it hard to maintain and upgrade.",
-            "New sellers wanted a fast-loading, modern platform with a mobile site alongside the desktop panel, so they could accept and process orders and handle other business operations on any platform.",
+            "New sellers wanted a fast-loading, modern platform with a mobile site alongside the desktop panel, so they could accept and process orders and handle other business operations on any device.",
             "Sellers who had used the old panel for 10–15 years needed to find things easily and keep working without help.",
           ],
           challenges: [
-            "Move the whole panel in one go in 2 months, with backend, design and DevOps working together across desktop, tablet and mobile.",
+            "Move the whole platform in one go in 2 months, with backend, design and DevOps working together across desktop, tablet and mobile.",
             "Test every seller flow with QA, UAT and business stakeholders before release, so all pages and business revenue worked properly, as before.",
             "Keep business logic, seller revenue and daily work all intact while every screen was redesigned, so sellers could keep working.",
             "Bring design, backend, QA and DevOps into one plan: BFF and tokenization for APIs, UI mockups, tests, and a separate DNS and Jenkins pipeline.",
@@ -259,17 +259,19 @@ export const experience: Company[] = [
         group: "Seller Panel",
         status: "Live",
         points: [
-          "Migrated and redesigned the entire 10–15-year-old platform from scratch into a modern, fast-loading headless frontend.",
-          "Listing, orders, reports, and other seller flows became 64% faster, driving higher seller adoption, especially among new sellers.",
+          "Migrated and fully redesigned the entire 10–15-year-old platform from scratch into a headless web frontend that is new, modern, fast-loading and easy for all sellers to use.",
+          "Listing, orders, reports, and other seller flows became 64% faster, and total seller adoption grew by 78%, especially among new sellers, with real-time order alerts.",
           "Easier business operations on desktop, tablet, the mobile site or as a PWA, with in-app notifications for orders received, cancelled or returned.",
-          "A safer panel, with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention, plus DDoS attack protection set up with the DevOps team.",
+          "Made the platform safer, with HSTS, CSP, clickjacking protection, secure cookies and XSS prevention, plus DDoS protection set up by working with the DevOps team.",
+          "Safe releases with Jest unit tests, ESLint, Husky checks and Grafana log monitoring.",
         ],
       },
       {
         group: "Ad-tech",
         status: "Live",
         points: [
-          "Migrated and redesigned the entire 10–15-year-old platform from scratch into a modern, fast-loading headless frontend.",
+          "Fully rebuilt the entire 10–15-year-old ads platform from the very start as a headless web frontend that is fresh, modern, quick to load and simple for every seller to use.",
+          "The ad creation, management, tracking and launch process became 67% faster on an easy-to-use, clean and fast platform, with higher adoption by individual sellers.",
           "Sellers no longer ask the Snapdeal team to manage their ads: they create campaigns and track clicks, sales, spend and ROI on their own.",
           "Product lists stay smooth to scroll, even with thousands of products across many pages.",
           "Sellers pay for their ads online through Razorpay, adding money to their ad balance to keep campaigns running.",
@@ -282,7 +284,8 @@ export const experience: Company[] = [
           "Shipped new modern pages and features as micro-frontends built with React and Vite, rebuilding the live Ads Operations Portal step by step.",
           "Internal campaign operations went from manual to digital, with less manual work for business teams.",
           "Business teams create, run and track all their campaign operations in one place, on a modern, easy-to-use page.",
-          "Bulk campaign operations no longer wait on the product and tech teams, so business teams work on their own.",
+          "Bulk campaign operations no longer wait on the product and tech teams, so business teams now make bulk changes on their own, any time they need to.",
+          "Each new part was added inside the legacy portal without touching its core, so live campaign work for sellers never had to stop.",
         ],
       },
     ],

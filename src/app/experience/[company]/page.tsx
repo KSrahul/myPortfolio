@@ -9,7 +9,7 @@ import WorkDetails from "@components/WorkDetails";
 import TechTools from "@components/TechTools";
 import CtaBanner from "@components/CtaBanner";
 import { ArrowIcon, CheckIcon } from "@components/Icons";
-import { experience, pages, pageMeta, type Company } from "@constant";
+import { experience, pages, pageMeta, siteUrl, type Company } from "@constant";
 import styles from "@components/portfolio.module.css";
 
 // One company's page (e.g. /experience/snapdeal): the role, the projects as
@@ -40,9 +40,21 @@ async function CompanyContent({ params }: { params: PageProps<"/experience/[comp
   if (!job) notFound();
   // Whether this is the job you're in now (its dates end in "Present").
   const current = job.period.endsWith("Present");
+  // Tells Google where this page sits (Home › Experience › company), so the
+  // search result shows that path instead of the plain address.
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Experience", item: `${siteUrl}${pages.experience}` },
+      { "@type": "ListItem", position: 3, name: job.company, item: `${siteUrl}${pages.company(job.id)}` },
+    ],
+  };
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
       <section>
         <div className="container">
           <div className={styles.companyHeader}>
