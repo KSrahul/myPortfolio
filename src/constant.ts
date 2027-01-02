@@ -24,7 +24,7 @@ export const profile = {
   // Your CV in /public. The file name is what visitors get when they download it.
   // Raise the "v" number each time you upload a new resume, so visitors get the
   // new file straight away instead of an old saved copy.
-  resumeUrl: "/Rahul-Alam-Resume.pdf?v=10",
+  resumeUrl: "/Rahul-Alam-Resume.pdf?v=12",
   about: [
     "I'm a senior frontend engineer with 9+ years of experience building web applications from scratch and leading platform migrations and revamps with React and Next.js 16.",
     "I'm strongest at headless architecture, REST API integration, performance optimization and building reusable components, and I like working closely with designers, product managers and backend teams to ship things people enjoy using.",
@@ -69,7 +69,7 @@ export const experience: Company[] = [
     demoNote: "Demo recordings use dummy test data. Seller names, order values, numbers and product images are not real.",
     logo: "/logos/snapdeal.jpg",
     link: { url: "https://www.snapdeal.com", label: "Visit website" },
-    summary: "Leading frontend engineering for the Seller, AdOps, and Ad-Tech web platforms, managing architecture, technical decisions, strategy, performance, and delivery. Collaborating with cross-functional teams and managing deployments. Migrated and redesigned the platforms from monolithic apps to headless frontend using React, Next.js 16 and TypeScript, resulting in faster, easier-to-use, interactive and modern platforms.",
+    summary: "Leading the frontend for the Seller, AdOps, and Ad-Tech web platforms, managing architecture, technical decisions, strategy, growth, and end-to-end ownership. Collaborating with cross-functional teams and managing deployments. Migrated and redesigned the platforms from monolithic apps to headless frontend using React, Next.js 16 and TypeScript, resulting in faster, easier-to-use, interactive and modern platforms.",
     details: [
       "Impact | **After the migration and redesign**, the apps became headless, standalone, and independently deployable, with fast, reliable delivery and easier maintenance and upgrades. Lighthouse rose from ~32 to 97+. Listing, orders, and other seller processes became 64% faster, and seller adoption grew by 78%, especially among new sellers, with real-time order alerts and responsive multi-device support in fast, modern web applications.",
       "Migration | Led the migration and redesign of 3 legacy monolithic apps (10–15 years old), replacing the old frontend stack with modern headless frontends using React, Next.js 16, and TypeScript. Rebuilt each from scratch with full seller business continuity, utilizing REST APIs with SSR, SSG, RSC, and CSR.",
